@@ -34,7 +34,7 @@ Kiểm tra SDK đã cài bằng `dotnet --list-sdks`. Danh sách cần có một
 Clone repo rồi mở terminal tại thư mục chứa `CampusMate.Backend.slnx`.
 
 ```powershell
-git clone https://github.com/BACKEND_OWNER/campusmate-backend.git
+git clone https://github.com/quocthai07/campusmate-backend.git
 cd campusmate-backend
 ```
 
