@@ -6,6 +6,9 @@
 # dotenv files
 .env
 
+# Local project notes
+/CAMPUSMATE_CONTEXT.txt
+
 # User-specific files
 *.rsuser
 *.suo
