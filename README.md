@@ -30,7 +30,7 @@ campusmate/
 │   │   ├── Modules/           # Sáu module nghiệp vụ
 │   │   └── Persistence/       # Cấu hình lưu trữ
 │   └── CampusMate.slnx
-└── frontend/
+└── mobile/
     ├── assets/
     └── src/
         ├── app/              # Route và layout của Expo Router
@@ -75,8 +75,8 @@ Trên điện thoại, mở Expo Go và quét mã QR khi điện thoại và má
 | Thư mục chạy | Lệnh | Mục đích |
 | --- | --- | --- |
 | Thư mục gốc | `dotnet build backend/Api/CampusMate.Api.csproj` | Biên dịch API |
-| `frontend/` | `npm run typecheck` | Kiểm tra kiểu TypeScript |
-| `frontend/` | `npm run lint` | Kiểm tra quy tắc mã nguồn |
+| `mobile/` | `npm run typecheck` | Kiểm tra kiểu TypeScript |
+| `mobile/` | `npm run lint` | Kiểm tra quy tắc mã nguồn |
 
 Khi các tính năng tương ứng sẵn sàng, nghiệm thu trên APK và máy chủ HTTPS. Các bài kiểm tra chính của Identity và Materials gồm đăng nhập trên điện thoại thật, tạo cơ sở dữ liệu mới từ migration, mở PDF sau khi xóa tệp gốc trên điện thoại và xác nhận tài khoản khác nhận HTTP `404` khi yêu cầu tải tệp.
 
