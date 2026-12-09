@@ -6,6 +6,9 @@
 # dotenv files
 .env
 
+# postgres password file
+.pgpass
+
 # Local project notes
 /CAMPUSMATE_CONTEXT.txt
 
