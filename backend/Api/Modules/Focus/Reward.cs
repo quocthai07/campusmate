@@ -4,6 +4,8 @@ namespace CampusMate.Api.Modules.Focus;
 
 public class Reward : IUserOwned
 {
+    public const int NameMaxLength = 200;
+
     public Guid Id { get; private set; }
     public Guid UserId { get; private set; }
     public string Name { get; private set; } = string.Empty;
@@ -36,7 +38,7 @@ public class Reward : IUserOwned
         if (ClaimedAt is not null)
             return;
         if (!IsUnlocked(totalPoints))
-            throw new InvalidOperationException("Not enough points to claim this reward.");
+            throw new InvalidOperationException($"Not enough points to claim this reward: {RequiredPoints - totalPoints} more points needed.");
         ClaimedAt = now.ToUniversalTime();
     }
 }

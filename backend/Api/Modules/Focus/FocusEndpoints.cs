@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace CampusMate.Api.Modules.Focus;
 
@@ -19,8 +20,8 @@ public static class FocusEndpoints
 
         group.MapPost("/pomodoro-sessions", async (RecordFocusSessionRequest request, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
         {
-            var session = await service.RecordSessionAsync(UserId(user), request, ct);
-            return TypedResults.Created($"/api/v1/pomodoro-sessions/{session.Id}", session);
+            var result = await service.RecordSessionAsync(UserId(user), request, ct);
+            return TypedResults.Created($"/api/v1/pomodoro-sessions/{result.Session.Id}", result);
         });
 
         group.MapGet("/points", async (ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
@@ -35,17 +36,20 @@ public static class FocusEndpoints
             return TypedResults.Created($"/api/v1/rewards/{reward.Id}", reward);
         });
 
-        group.MapPut("/rewards/{id:guid}", async (Guid id, SaveRewardRequest request, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
-            TypedResults.Ok(await service.UpdateRewardAsync(UserId(user), id, request, ct)));
+        group.MapPut("/rewards/{id:guid}", async Task<Results<Ok<RewardResponse>, NotFound>> (Guid id, SaveRewardRequest request, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+            await service.UpdateRewardAsync(UserId(user), id, request, ct) is { } reward
+                ? TypedResults.Ok(reward)
+                : TypedResults.NotFound());
 
-        group.MapDelete("/rewards/{id:guid}", async (Guid id, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
-        {
-            await service.DeleteRewardAsync(UserId(user), id, ct);
-            return TypedResults.NoContent();
-        });
+        group.MapDelete("/rewards/{id:guid}", async Task<Results<NoContent, NotFound>> (Guid id, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+            await service.DeleteRewardAsync(UserId(user), id, ct)
+                ? TypedResults.NoContent()
+                : TypedResults.NotFound());
 
-        group.MapPost("/rewards/{id:guid}/claim", async (Guid id, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
-            TypedResults.Ok(await service.ClaimRewardAsync(UserId(user), id, ct)));
+        group.MapPost("/rewards/{id:guid}/claim", async Task<Results<Ok<RewardResponse>, NotFound>> (Guid id, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+            await service.ClaimRewardAsync(UserId(user), id, ct) is { } reward
+                ? TypedResults.Ok(reward)
+                : TypedResults.NotFound());
 
         return app;
     }
