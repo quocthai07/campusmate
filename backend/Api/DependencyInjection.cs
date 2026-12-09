@@ -9,10 +9,12 @@ public static class DependencyInjection
     {
         public IServiceCollection AddCampusMateServices(IConfiguration configuration)
         {
+            services.AddHealthChecks().AddDbContextCheck<AppDbContext>();
+            
             services.AddAppDbContext(configuration);
 
             services.AddFocusModule();
-            
+
             return services;
         }
     }
