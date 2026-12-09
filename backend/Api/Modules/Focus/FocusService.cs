@@ -1,6 +1,6 @@
 namespace CampusMate.Api.Modules.Focus;
 
-public class FocusService : IFocusService
+public class FocusService
 {
     public Task<FocusSettingsResponse> GetSettingsAsync(Guid userId, CancellationToken ct) =>
         throw new NotImplementedException();
@@ -17,18 +17,18 @@ public class FocusService : IFocusService
     public Task<FocusPointsResponse> GetPointsAsync(Guid userId, CancellationToken ct) =>
         throw new NotImplementedException();
 
-    public Task<IReadOnlyList<FocusRewardResponse>> GetRewardsAsync(Guid userId, CancellationToken ct) =>
+    public Task<IReadOnlyList<RewardResponse>> GetRewardsAsync(Guid userId, CancellationToken ct) =>
         throw new NotImplementedException();
 
-    public Task<FocusRewardResponse> CreateRewardAsync(Guid userId, SaveFocusRewardRequest request, CancellationToken ct) =>
+    public Task<RewardResponse> CreateRewardAsync(Guid userId, SaveRewardRequest request, CancellationToken ct) =>
         throw new NotImplementedException();
 
-    public Task<FocusRewardResponse?> UpdateRewardAsync(Guid userId, Guid rewardId, SaveFocusRewardRequest request, CancellationToken ct) =>
+    public Task<RewardResponse> UpdateRewardAsync(Guid userId, Guid rewardId, SaveRewardRequest request, CancellationToken ct) =>
         throw new NotImplementedException();
 
-    public Task<bool> DeleteRewardAsync(Guid userId, Guid rewardId, CancellationToken ct) =>
+    public Task DeleteRewardAsync(Guid userId, Guid rewardId, CancellationToken ct) =>
         throw new NotImplementedException();
 
-    public Task<ClaimRewardResult> ClaimRewardAsync(Guid userId, Guid rewardId, CancellationToken ct) =>
+    public Task<RewardResponse> ClaimRewardAsync(Guid userId, Guid rewardId, CancellationToken ct) =>
         throw new NotImplementedException();
 }

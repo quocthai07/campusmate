@@ -1,0 +1,55 @@
+using System.Security.Claims;
+
+namespace CampusMate.Api.Modules.Focus;
+
+public static class FocusEndpoints
+{
+    public static IEndpointRouteBuilder MapFocusEndpoints(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup("/api/v1").WithTags("Focus").RequireAuthorization();
+
+        group.MapGet("/focus-settings", async (ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+            TypedResults.Ok(await service.GetSettingsAsync(UserId(user), ct)));
+
+        group.MapPut("/focus-settings", async (UpdateFocusSettingsRequest request, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+            TypedResults.Ok(await service.UpdateSettingsAsync(UserId(user), request, ct)));
+
+        group.MapGet("/pomodoro-sessions", async (ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+            TypedResults.Ok(await service.GetSessionsAsync(UserId(user), ct)));
+
+        group.MapPost("/pomodoro-sessions", async (RecordFocusSessionRequest request, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+        {
+            var session = await service.RecordSessionAsync(UserId(user), request, ct);
+            return TypedResults.Created($"/api/v1/pomodoro-sessions/{session.Id}", session);
+        });
+
+        group.MapGet("/points", async (ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+            TypedResults.Ok(await service.GetPointsAsync(UserId(user), ct)));
+
+        group.MapGet("/rewards", async (ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+            TypedResults.Ok(await service.GetRewardsAsync(UserId(user), ct)));
+
+        group.MapPost("/rewards", async (SaveRewardRequest request, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+        {
+            var reward = await service.CreateRewardAsync(UserId(user), request, ct);
+            return TypedResults.Created($"/api/v1/rewards/{reward.Id}", reward);
+        });
+
+        group.MapPut("/rewards/{id:guid}", async (Guid id, SaveRewardRequest request, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+            TypedResults.Ok(await service.UpdateRewardAsync(UserId(user), id, request, ct)));
+
+        group.MapDelete("/rewards/{id:guid}", async (Guid id, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+        {
+            await service.DeleteRewardAsync(UserId(user), id, ct);
+            return TypedResults.NoContent();
+        });
+
+        group.MapPost("/rewards/{id:guid}/claim", async (Guid id, ClaimsPrincipal user, FocusService service, CancellationToken ct) =>
+            TypedResults.Ok(await service.ClaimRewardAsync(UserId(user), id, ct)));
+
+        return app;
+    }
+
+    private static Guid UserId(ClaimsPrincipal user) =>
+        Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
+}

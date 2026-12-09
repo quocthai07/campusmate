@@ -1,24 +1,15 @@
 namespace CampusMate.Api.Modules.Focus;
 
-public record FocusSettingsResponse(int FocusMinutes, int PointsPerSession);
+public sealed record FocusSettingsResponse(int FocusMinutes, int PointsPerSession);
 
-public record UpdateFocusSettingsRequest(int FocusMinutes, int PointsPerSession);
+public sealed record UpdateFocusSettingsRequest(int FocusMinutes, int PointsPerSession);
 
-public record RecordFocusSessionRequest(Guid SessionId, DateTimeOffset StartedAt, DateTimeOffset EndedAt);
+public sealed record RecordFocusSessionRequest(Guid Id, int Minutes, int Points, DateTimeOffset StartedAt, DateTimeOffset EndedAt);
 
-public record FocusSessionResponse(Guid SessionId, DateTimeOffset StartedAt, DateTimeOffset EndedAt, int PointsEarned);
+public sealed record FocusSessionResponse(Guid Id, int Minutes, int Points, DateTimeOffset StartedAt, DateTimeOffset EndedAt);
 
-public record FocusPointsResponse(int TotalPoints);
+public sealed record FocusPointsResponse(int TotalPoints);
 
-public record SaveFocusRewardRequest(string Title, int RequiredPoints);
+public sealed record SaveRewardRequest(string Name, int RequiredPoints);
 
-public record FocusRewardResponse(Guid Id, string Title, int RequiredPoints, DateTimeOffset? ClaimedAt);
-
-public enum ClaimRewardStatus
-{
-    Claimed,
-    NotFound,
-    NotEnoughPoints
-}
-
-public record ClaimRewardResult(ClaimRewardStatus Status, FocusRewardResponse? Reward);
+public sealed record RewardResponse(Guid Id, string Name, int RequiredPoints, DateTimeOffset? ClaimedAt);

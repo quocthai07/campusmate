@@ -16,16 +16,18 @@ public class FocusSessionConfiguration : IEntityTypeConfiguration<FocusSession>
     public void Configure(EntityTypeBuilder<FocusSession> builder)
     {
         builder.HasKey(x => x.Id);
-        builder.HasIndex(x => new { x.UserId, x.SessionId }).IsUnique();
+        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.HasIndex(x => x.UserId);
     }
 }
 
-public class FocusRewardConfiguration : IEntityTypeConfiguration<FocusReward>
+public class RewardConfiguration : IEntityTypeConfiguration<Reward>
 {
-    public void Configure(EntityTypeBuilder<FocusReward> builder)
+    public void Configure(EntityTypeBuilder<Reward> builder)
     {
         builder.HasKey(x => x.Id);
-        builder.Property(x => x.Title).HasMaxLength(200).IsRequired();
+        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Name).HasMaxLength(200).IsRequired();
         builder.HasIndex(x => x.UserId);
     }
 }
