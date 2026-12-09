@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace CampusMate.Api.Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261209164157_Initialize")]
+    [Migration("20261209183651_Initialize")]
     partial class Initialize
     {
         /// <inheritdoc />
