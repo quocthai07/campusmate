@@ -1,6 +1,8 @@
+using CampusMate.Api.Common;
+
 namespace CampusMate.Api.Modules.Focus;
 
-public class Reward
+public class Reward : IUserOwned
 {
     public Guid Id { get; private set; }
     public Guid UserId { get; private set; }

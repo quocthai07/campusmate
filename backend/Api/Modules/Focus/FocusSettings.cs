@@ -1,6 +1,8 @@
+using CampusMate.Api.Common;
+
 namespace CampusMate.Api.Modules.Focus;
 
-public class FocusSettings
+public class FocusSettings : IUserOwned
 {
     public const int MinFocusMinutes = 5;
     public const int MaxFocusMinutes = 120;
