@@ -19,6 +19,9 @@ internal sealed class SubjectCatalogService(AppDbContext db, CurrentUser current
     public Task<SubjectResponse?> GetSubjectAsync(Guid id, CancellationToken ct) =>
         SubjectResponses(Subjects.Where(row => row.Id == id)).SingleOrDefaultAsync(ct);
 
+    public Task<SubjectDeletionImpactResponse?> GetDeletionImpactAsync(Guid id, CancellationToken ct) =>
+        db.ReadSubjectDeletionImpactAsync(id, ct);
+
     private IQueryable<SubjectResponse> SubjectResponses(IQueryable<Subject> subjects) =>
         subjects.AsNoTracking().Select(subject => new SubjectResponse(
             subject.Id, subject.Name, subject.Color, subject.Code, subject.Credits, subject.Lecturer,

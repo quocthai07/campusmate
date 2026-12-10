@@ -18,6 +18,13 @@ public static class SubjectCatalogModule
             TypedResults.Ok(await service.ListSubjectsAsync(ct)));
         group.MapGet("/subjects/{id:guid}", async (Guid id, SubjectCatalogService service, CancellationToken ct) =>
             Found(await service.GetSubjectAsync(id, ct)));
+        group.MapGet("/subjects/{id:guid}/deletion-impact",
+            async (Guid id, SubjectCatalogService service, HttpContext context, CancellationToken ct) =>
+            {
+                context.Response.Headers.CacheControl = "no-store";
+                var impact = await service.GetDeletionImpactAsync(id, ct);
+                return Found(impact);
+            });
         group.MapPost("/subjects", async Task<IResult> (SaveSubjectRequest input, SubjectCatalogService service, CancellationToken ct) =>
         {
             var errors = ValidateSubject(input);

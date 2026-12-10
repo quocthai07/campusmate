@@ -5,6 +5,8 @@ public sealed record SaveSubjectRequest(string? Name, string? Color, string? Cod
 public sealed record SubjectResponse(Guid Id, string Name, string Color, string? Code, int? Credits, string? Lecturer,
     int ScheduleCount);
 
+public sealed record SubjectDeletionImpactResponse(int ScheduleCount, int TaskCount, int NoteCount, int DocumentCount);
+
 public sealed record SaveScheduleRequest(string? Weekday, DateOnly? StartsOn, DateOnly? EndsOn,
     TimeOnly? StartsAt, TimeOnly? EndsAt, string? Room, string? Mode);
 

@@ -4,7 +4,9 @@ using System.Security.Claims;
 using System.Text.Encodings.Web;
 using CampusMate.Api.Common;
 using CampusMate.Api.Modules.Identity;
+using CampusMate.Api.Modules.Materials;
 using CampusMate.Api.Modules.Subjects;
+using CampusMate.Api.Modules.Tasks;
 using CampusMate.Api.Persistence;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
@@ -69,6 +71,13 @@ public sealed class SubjectCatalogEndpointTests
         Assert.Equal(HttpStatusCode.Created, subjectResult.StatusCode);
         var subject = (await subjectResult.Content.ReadFromJsonAsync<SubjectResponse>())!;
         var subjectUrl = "/api/v1/subjects/" + subject.Id;
+        var impactUrl = subjectUrl + "/deletion-impact";
+        Assert.Equal(new DeletionImpact(0, 0, 0, 0), await owner.GetFromJsonAsync<DeletionImpact>(impactUrl));
+        using var guestImpact = await guest.GetAsync(impactUrl);
+        Assert.Equal(HttpStatusCode.Unauthorized, guestImpact.StatusCode);
+        using var strangerImpact = await stranger.GetAsync(impactUrl);
+        Assert.Equal(HttpStatusCode.NotFound, strangerImpact.StatusCode);
+
         var scheduleInput = new SaveScheduleRequest("Monday", new(2026, 12, 7), new(2026, 12, 14),
             new(8, 0), new(9, 30), "A101", "inPerson");
         using var scheduleResult = await owner.PostAsJsonAsync(subjectUrl + "/schedules", scheduleInput);
@@ -83,8 +92,30 @@ public sealed class SubjectCatalogEndpointTests
         Assert.Equal(HttpStatusCode.NotFound, foreignSubject.StatusCode);
         Assert.Empty((await stranger.GetFromJsonAsync<SubjectResponse[]>("/api/v1/subjects"))!);
 
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var now = DateTimeOffset.UnixEpoch;
+            var unrelated = Subject.Create(ownerAccount.Id, "Môn khác", "#087E72");
+            var task = TaskItem.Create(ownerAccount.Id, "Bài tập", now);
+            task.AssignToSubject(subject.Id);
+            db.AddRange(unrelated, task,
+                Note.Create(ownerAccount.Id, subject.Id, "Ghi chú 1", "Nội dung", now),
+                Note.Create(ownerAccount.Id, subject.Id, "Ghi chú 2", "Nội dung", now),
+                Note.Create(ownerAccount.Id, unrelated.Id, "Ghi chú môn khác", "Nội dung", now),
+                Document.Create(ownerAccount.Id, subject.Id, "1.pdf", "application/pdf", 1, "test/1", now),
+                Document.Create(ownerAccount.Id, subject.Id, "2.pdf", "application/pdf", 1, "test/2", now),
+                Document.Create(ownerAccount.Id, subject.Id, "3.pdf", "application/pdf", 1, "test/3", now));
+            await db.SaveChangesAsync();
+        }
+
+        using var preview = await owner.GetAsync(impactUrl);
+        Assert.Equal(HttpStatusCode.OK, preview.StatusCode);
+        Assert.True(preview.Headers.CacheControl?.NoStore);
+        Assert.Equal(new DeletionImpact(1, 1, 2, 3), await preview.Content.ReadFromJsonAsync<DeletionImpact>());
+
         var listed = await owner.GetFromJsonAsync<SubjectResponse[]>("/api/v1/subjects");
-        var listedSubject = Assert.Single(listed!);
+        var listedSubject = Assert.Single(listed!, row => row.Id == subject.Id);
         Assert.Equal(1, listedSubject.ScheduleCount);
         Assert.Equal("Âm nhạc dân gian", listedSubject.Name);
         Assert.Equal("Đặng Thị Nhã", listedSubject.Lecturer);
@@ -118,11 +149,21 @@ public sealed class SubjectCatalogEndpointTests
 
         using var deleted = await owner.DeleteAsync(subjectUrl);
         Assert.Equal(HttpStatusCode.NoContent, deleted.StatusCode);
+        using var deletedImpact = await owner.GetAsync(impactUrl);
+        Assert.Equal(HttpStatusCode.NotFound, deletedImpact.StatusCode);
         Assert.Empty((await owner.GetFromJsonAsync<ClassSessionResponse[]>(day))!);
         using var command = connection.CreateCommand();
-        command.CommandText = "SELECT COUNT(*) FROM ClassSchedule";
-        Assert.Equal(0L, await command.ExecuteScalarAsync());
+        command.CommandText = """
+            SELECT (SELECT COUNT(*) FROM ClassSchedule), (SELECT COUNT(*) FROM TaskItem),
+                   (SELECT COUNT(*) FROM Note), (SELECT COUNT(*) FROM Document)
+            """;
+        await using var remaining = await command.ExecuteReaderAsync();
+        Assert.True(await remaining.ReadAsync());
+        Assert.Equal((0L, 0L, 1L, 0L),
+            (remaining.GetInt64(0), remaining.GetInt64(1), remaining.GetInt64(2), remaining.GetInt64(3)));
     }
+
+    private sealed record DeletionImpact(int ScheduleCount, int TaskCount, int NoteCount, int DocumentCount);
 
     private sealed record ReaderProbe(bool Exists, SubjectSession[] Sessions);
 

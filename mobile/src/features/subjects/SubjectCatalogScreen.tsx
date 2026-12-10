@@ -1,10 +1,12 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import {
-  ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 
-import type { Schedule, ScheduleInput, Subject, SubjectCatalogClient, SubjectInput } from '@/api/subjects/catalog';
+import type {
+  Schedule, ScheduleInput, Subject, SubjectCatalogClient, SubjectDeletionImpact, SubjectInput,
+} from '@/api/subjects/catalog';
 
 import { dayOfWeekForDate, displayDate, initialScheduleDates, normalizeScheduleDate, shiftDate } from './scheduleInput';
 import { lastSchoolPeriod, schoolPeriodRange, schoolPeriodSelection } from './weekGridLayout';
@@ -97,16 +99,26 @@ function SubjectList({ client, open, edit, changed }: {
 }) {
   const list = useList(client.listSubjects);
   const action = useAction();
+  const [pendingDeletion, setPendingDeletion] = useState<{ subject: Subject; impact: SubjectDeletionImpact }>();
 
-  function confirmDelete(subject: Subject) {
-    Alert.alert('Xóa môn học?', subject.name + ' và ' + subject.scheduleCount + ' lịch học lặp sẽ bị xóa.', [
-      { text: 'Hủy', style: 'cancel' },
-      { text: 'Xóa môn', style: 'destructive', onPress: () => void action.run(async () => {
-        await client.deleteSubject(subject.id);
-        list.refresh();
-        changed?.();
-      }) },
-    ]);
+  function previewDeletion(subject: Subject) {
+    void action.run(async () => {
+      const impact = await client.getSubjectDeletionImpact(subject.id);
+      setPendingDeletion({ subject, impact });
+    });
+  }
+
+  function dismissDeletion() {
+    setPendingDeletion(undefined);
+  }
+
+  function deleteSubject(id: string) {
+    dismissDeletion();
+    void action.run(async () => {
+      await client.deleteSubject(id);
+      list.refresh();
+      changed?.();
+    });
   }
 
   return (
@@ -125,10 +137,30 @@ function SubjectList({ client, open, edit, changed }: {
           <View style={styles.row}>
             <Action title="Lịch học" label={'Lịch học ' + subject.name} onPress={() => open(subject)} />
             <Action title="Sửa môn" label={'Sửa môn ' + subject.name} onPress={() => edit(subject)} />
-            <Action title="Xóa môn" label={'Xóa môn ' + subject.name} danger disabled={action.busy} onPress={() => confirmDelete(subject)} />
+            <Action title="Xóa môn" label={'Xóa môn ' + subject.name} danger disabled={action.busy} onPress={() => previewDeletion(subject)} />
           </View>
         </View>
       ))}
+      {pendingDeletion && (
+        <Modal transparent animationType="fade" onRequestClose={dismissDeletion}>
+          <View style={styles.modalOverlay}>
+            <ScrollView style={styles.modalCard} contentContainerStyle={styles.modalContent} accessibilityViewIsModal>
+              <Text accessibilityRole="header" style={styles.sectionTitle}>Xóa môn học?</Text>
+              <Text style={styles.secondary}>Môn {pendingDeletion.subject.name} sẽ bị xóa cùng các mục sau.</Text>
+              <View style={styles.field}>
+                <Text style={styles.label}>{pendingDeletion.impact.scheduleCount} lịch lặp</Text>
+                <Text style={styles.label}>{pendingDeletion.impact.taskCount} bài tập</Text>
+                <Text style={styles.label}>{pendingDeletion.impact.noteCount} ghi chú</Text>
+                <Text style={styles.label}>{pendingDeletion.impact.documentCount} tài liệu</Text>
+              </View>
+              <View style={styles.row}>
+                <Action title="Hủy" onPress={dismissDeletion} />
+                <Action title="Xóa môn" danger onPress={() => deleteSubject(pendingDeletion.subject.id)} />
+              </View>
+            </ScrollView>
+          </View>
+        </Modal>
+      )}
     </>
   );
 }
@@ -453,6 +485,9 @@ const styles = StyleSheet.create({
   cardTitle: { fontSize: 17, fontWeight: '700', color: '#13264B' },
   secondary: { fontSize: 14, color: '#405478' },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  modalOverlay: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20, backgroundColor: '#13264B80' },
+  modalCard: { flexGrow: 0, width: '100%', maxWidth: 420, maxHeight: '90%', borderRadius: 12, backgroundColor: '#FFFFFF' },
+  modalContent: { padding: 18, gap: 12 },
   scheduleContext: { borderLeftWidth: 4, backgroundColor: '#FFFFFF', padding: 12, gap: 4, borderRadius: 10 },
   formSection: { padding: 12, gap: 12, backgroundColor: '#FFFFFF', borderRadius: 10 },
   sectionTitle: { color: '#13264B', fontSize: 17, fontWeight: '700' },

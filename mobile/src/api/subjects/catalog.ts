@@ -8,6 +8,13 @@ export type SubjectInput = {
 
 export type Subject = SubjectInput & { id: string; scheduleCount: number };
 
+export type SubjectDeletionImpact = {
+  scheduleCount: number;
+  taskCount: number;
+  noteCount: number;
+  documentCount: number;
+};
+
 export type ScheduleInput = {
   weekday: string;
   startsOn: string;
@@ -41,6 +48,7 @@ export function createSubjectCatalogClient(request: (path: string, init?: Reques
       send<Subject>(id ? '/subjects/' + id : '/subjects', json(id ? 'PUT' : 'POST', input)),
     saveSchedule: (subjectId: string, input: ScheduleInput, id?: string) =>
       send<Schedule>(id ? '/schedules/' + id : '/subjects/' + subjectId + '/schedules', json(id ? 'PUT' : 'POST', input)),
+    getSubjectDeletionImpact: (id: string) => send<SubjectDeletionImpact>('/subjects/' + id + '/deletion-impact'),
     deleteSubject: (id: string) => send<void>('/subjects/' + id, { method: 'DELETE' }),
     deleteSchedule: (id: string) => send<void>('/schedules/' + id, { method: 'DELETE' }),
   };
