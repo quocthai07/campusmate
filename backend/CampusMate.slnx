@@ -2,4 +2,5 @@
   <Folder Name="/Api/">
     <Project Path="Api/CampusMate.Api.csproj" />
   </Folder>
+  <Project Path="Tests/CampusMate.Tests.csproj" />
 </Solution>
