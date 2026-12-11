@@ -37,6 +37,36 @@ public static class TaskEndpoints
         tasks.MapGet("/{id:guid}", async (Guid id, TaskService service, CancellationToken ct) =>
             TypedResults.Ok(await service.GetAsync(id, ct)));
 
+        // TD-04: tiến độ theo môn. Ràng buộc :guid ở các route khác nên "/progress" không bị nhầm thành id.
+        tasks.MapGet("/progress", async (TaskService service, CancellationToken ct) =>
+            TypedResults.Ok(await service.GetProgressBySubjectAsync(ct)));
+
+        tasks.MapPut("/{id:guid}", async Task<Results<Ok<TaskResponse>, ValidationProblem>> (
+            Guid id, UpdateTaskRequest request, TaskService service, CancellationToken ct) =>
+        {
+            var errors = request.Validate();
+            if (errors.Count > 0)
+                return ValidationFailed(errors);
+
+            return TypedResults.Ok(await service.UpdateAsync(id, request, ct));
+        });
+
+        tasks.MapDelete("/{id:guid}", async (Guid id, TaskService service, CancellationToken ct) =>
+        {
+            await service.DeleteAsync(id, ct);
+            return TypedResults.NoContent();
+        });
+
+        tasks.MapPut("/{id:guid}/progress", async Task<Results<Ok<TaskResponse>, ValidationProblem>> (
+            Guid id, UpdateProgressRequest request, TaskService service, CancellationToken ct) =>
+        {
+            var errors = request.Validate();
+            if (errors.Count > 0)
+                return ValidationFailed(errors);
+
+            return TypedResults.Ok(await service.SetProgressAsync(id, request.ProgressPercent!.Value, ct));
+        });
+
         tasks.MapPost("/{id:guid}/complete", async (Guid id, TaskService service, CancellationToken ct) =>
             TypedResults.Ok(await service.CompleteAsync(id, ct)));
 
