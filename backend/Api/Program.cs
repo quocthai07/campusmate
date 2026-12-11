@@ -1,5 +1,4 @@
 using CampusMate.Api;
-using CampusMate.Api.Modules.Identity;
 using CampusMate.Api.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
@@ -31,6 +30,7 @@ app.UseAuthorization();
 
 app.MapHealthChecks("/health")
     .AllowAnonymous();
-app.MapIdentityEndpoints();
+
+app.MapEndpoints();
 
 app.Run();
