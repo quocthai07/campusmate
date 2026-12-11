@@ -1,8 +1,9 @@
+using CampusMate.Api.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace CampusMate.Api.Modules.Focus;
 
-public class FocusService(DbContext db, TimeProvider time)
+public class FocusService(AppDbContext db, TimeProvider time)
 {
     public async Task<FocusSettingsResponse> GetSettingsAsync(Guid userId, CancellationToken ct)
     {
