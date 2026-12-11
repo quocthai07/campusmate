@@ -1,15 +1,7 @@
 using System.Net.Mail;
+using CampusMate.Api.Common;
 
 namespace CampusMate.Api.Modules.Identity;
-
-/// <summary>Mã lỗi của từng ô nhập. Frontend dịch các mã này sang câu hiển thị.</summary>
-public static class FieldErrorCodes
-{
-    public const string Required = "required";
-    public const string TooShort = "too_short";
-    public const string TooLong = "too_long";
-    public const string InvalidFormat = "invalid_format";
-}
 
 public sealed record RegisterRequest(string? FullName, string? Email, string? Password)
 {

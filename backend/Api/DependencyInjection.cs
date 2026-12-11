@@ -2,6 +2,7 @@ using CampusMate.Api.Common;
 using CampusMate.Api.Modules.Focus;
 using CampusMate.Api.Modules.Identity;
 using CampusMate.Api.Modules.Subjects;
+using CampusMate.Api.Modules.Tasks;
 using CampusMate.Api.Persistence;
 
 namespace CampusMate.Api;
@@ -28,7 +29,8 @@ public static class DependencyInjection
             services
                 .AddIdentityModule(configuration)
                 .AddFocusModule()
-                .AddSubjectCatalogModule();
+                .AddSubjectCatalogModule()
+                .AddTasksModule();
 
             services.AddAuthentication();
             services.AddAuthorizationBuilder().AddPolicy(CurrentUser.Policy, policy => policy
