@@ -1,4 +1,5 @@
 using CampusMate.Api;
+using CampusMate.Api.Modules.Identity;
 using CampusMate.Api.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,6 +11,9 @@ builder.Services.AddCampusMateServices(builder.Configuration);
 
 var app = builder.Build();
 
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -19,8 +23,11 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapHealthChecks("/health")
     .AllowAnonymous();
+app.MapIdentityEndpoints();
 
 app.Run();
