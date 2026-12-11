@@ -1,0 +1,217 @@
+# CampusMate – Backend
+
+API của ứng dụng CampusMate, viết bằng ASP.NET Core (.NET 10) và PostgreSQL. Toàn bộ backend nằm trong một project `CampusMate.Api`, chia module theo thư mục.
+
+> README này viết theo mã nguồn ngày 10/12/2026. Ai đổi cách cấu hình hoặc cách chạy thì sửa luôn file này.
+
+## 1. Trạng thái hiện tại
+
+**Đã chạy được**
+
+- `GET /health`: kiểm tra API và kết nối tới PostgreSQL.
+- `GET /openapi/v1.json`: tài liệu OpenAPI (chỉ ở môi trường Development).
+- Khi chạy ở Development, API tự áp migration `Initialize` và tạo 9 bảng: `User`, `Subject`, `ClassSchedule`, `TaskItem`, `Note`, `Document`, `FocusSettings`, `FocusSession`, `Reward`.
+
+**Chưa có**
+
+- Endpoint nghiệp vụ `/api/v1/...`, nên gọi vào sẽ nhận 404. `FocusEndpoints` đã viết nhưng chưa được gắn trong `Program.cs`, còn `FocusService` vẫn ném `NotImplementedException`.
+- Xác thực (đăng ký, đăng nhập, JWT).
+
+## 2. Cần cài trước
+
+| Công cụ | Phiên bản | Kiểm tra |
+|---|---|---|
+| .NET SDK | 10.x | `dotnet --version` |
+| Docker và Docker Compose v2 | bản mới | `docker compose version` |
+| dotnet-ef (chỉ người tạo migration) | 10.0.16 | `dotnet ef --version` |
+
+Cài dotnet-ef:
+
+```bash
+dotnet tool install --global dotnet-ef --version 10.0.16
+```
+
+## 3. Cấu trúc thư mục
+
+```text
+backend/
+├── CampusMate.slnx
+└── Api/
+    ├── Program.cs              # khởi động, gắn endpoint, tự migrate khi Development
+    ├── DependencyInjection.cs  # đăng ký service của các module
+    ├── Common/                 # IUserOwned
+    ├── Modules/                # Identity, Subjects, Tasks, Reminders, Materials, Focus
+    ├── Persistence/            # AppDbContext và Migrations
+    ├── appsettings.json
+    ├── compose.yaml
+    ├── Dockerfile
+    ├── .env.example
+    └── .pgpass.example
+```
+
+## 4. Cấu hình lần đầu
+
+Làm một lần sau khi clone:
+
+```bash
+cd backend/Api
+cp .env.example .env
+cp .pgpass.example .pgpass
+```
+
+Rồi sửa hai file vừa tạo:
+
+- `.pgpass`: chỉ có một dòng, là mật khẩu PostgreSQL bạn tự đặt cho máy mình, ví dụ `campusmate123`.
+- `.env`: sửa dòng `PGPASS=` thành **đúng mật khẩu đó**. Giữ nguyên hai dòng còn lại.
+
+Hai file này dùng để làm gì:
+
+- `.pgpass`: container Postgres đọc file này ở **lần khởi động đầu tiên** để tạo user `campus_mate_user` và database `campus_mate`.
+- `.env`: container backend đọc file này. `${PGPASS}` được thay vào chuỗi kết nối. `Host=postgres` là tên service trong `compose.yaml`, không phải `localhost`.
+
+Lưu ý:
+
+- Mật khẩu chỉ nên gồm chữ và số. Các ký tự `$`, `;`, `"` sẽ làm hỏng chuỗi kết nối.
+- `.env` và `.pgpass` là bí mật của riêng máy bạn, **không commit**. Chạy `git status` mà thấy hai file này là phải dừng lại kiểm tra `.gitignore`.
+- Không ghi mật khẩu thật vào `appsettings.json`, vì file đó được commit.
+
+## 5. Cách A: chạy cả backend bằng Docker
+
+Dành cho người làm mobile hoặc ai chỉ cần có API để gọi. Không cần cài .NET SDK.
+
+```bash
+cd backend/Api
+docker compose up -d --build
+docker compose ps
+```
+
+Chờ đến khi cả `postgres` và `backend` đều báo `healthy`, rồi kiểm tra:
+
+```bash
+curl http://localhost:8080/health
+```
+
+Kết quả đúng là `Healthy`.
+
+- Lần đầu build sẽ lâu vì phải tải image .NET và Postgres.
+- `.env` đặt `ASPNETCORE_ENVIRONMENT=Development`, nên container tự migrate và có `http://localhost:8080/openapi/v1.json`.
+- Sau mỗi lần `git pull` có code backend mới, chạy lại `docker compose up -d --build`.
+- Xem log: `docker compose logs -f backend`
+- Dừng và giữ dữ liệu: `docker compose down`
+- Dừng và **xóa sạch database**: `docker compose down -v`
+
+## 6. Cách B: chạy API bằng dotnet, chỉ Postgres trong Docker
+
+Dành cho người viết backend, để chạy nhanh và debug trong Rider hoặc VS Code.
+
+**Bước 1.** Bật Postgres:
+
+```bash
+cd backend/Api
+docker compose up -d postgres
+```
+
+**Bước 2.** Đặt chuỗi kết nối. `appsettings.json` chỉ có mật khẩu giả và chưa ghi `Database=`, nên hãy ghi đè bằng biến môi trường, đừng sửa file.
+
+Linux, macOS (bash, zsh):
+
+```bash
+export ConnectionStrings__Postgres="Host=127.0.0.1;Port=5432;Database=campus_mate;Username=campus_mate_user;Password=<mật khẩu trong .pgpass>"
+dotnet run --launch-profile http
+```
+
+Windows PowerShell:
+
+```powershell
+$env:ConnectionStrings__Postgres="Host=127.0.0.1;Port=5432;Database=campus_mate;Username=campus_mate_user;Password=<mật khẩu trong .pgpass>"
+dotnet run --launch-profile http
+```
+
+Biến này chỉ có hiệu lực trong terminal vừa đặt. Mở terminal mới thì phải đặt lại.
+
+Trong Rider: **Run → Edit Configurations → Environment variables**, thêm `ConnectionStrings__Postgres` với giá trị như trên.
+
+**Bước 3.** Kiểm tra:
+
+```bash
+curl http://localhost:5146/health
+```
+
+Ghi chú:
+
+- Nên dùng profile `http`. Profile `https` (`https://localhost:7124`) cần chứng chỉ dev: `dotnet dev-certs https --trust`.
+- Khi chạy profile `http`, log có cảnh báo `Failed to determine the https port for redirect`. Cảnh báo này vô hại.
+
+**Tóm tắt địa chỉ**
+
+| Thành phần | Địa chỉ |
+|---|---|
+| API chạy bằng Docker | `http://localhost:8080` |
+| API chạy bằng `dotnet run`, profile `http` | `http://localhost:5146` |
+| API chạy bằng `dotnet run`, profile `https` | `https://localhost:7124` |
+| PostgreSQL | `127.0.0.1:5432`, database `campus_mate`, user `campus_mate_user` |
+
+## 7. Gọi API từ app mobile
+
+| App chạy trên | Backend chạy bằng Docker | Backend chạy bằng `dotnet run` |
+|---|---|---|
+| Máy ảo Android | `http://10.0.2.2:8080` | `http://10.0.2.2:5146` |
+| Điện thoại thật, cùng Wi-Fi | `http://<IP LAN của máy chạy backend>:8080` | Chạy `dotnet run --launch-profile http --urls http://0.0.0.0:5146`, rồi dùng `http://<IP LAN>:5146` |
+
+- Trên máy ảo Android, `localhost` là chính máy ảo, không phải máy tính của bạn. Phải dùng `10.0.2.2`.
+- Xem IP LAN bằng `ip addr` (Linux) hoặc `ipconfig` (Windows). Nếu điện thoại vẫn không gọi được, kiểm tra tường lửa có chặn cổng không.
+- HTTP chỉ dùng khi phát triển. APK bản release chặn HTTP, nên phải trỏ tới server HTTPS đã deploy.
+
+## 8. Migration
+
+- Ở Development, API tự áp migration mỗi lần khởi động. Thành viên khác chỉ cần pull code về và chạy, không phải gõ lệnh migration.
+- **Mỗi lúc chỉ một người tạo migration** (quy tắc R-23), tránh hai migration xung đột nhau.
+
+Người phụ trách migration làm như sau (dừng API trước):
+
+```bash
+cd backend/Api
+dotnet ef migrations add <TenMigration> --output-dir Persistence/Migrations
+```
+
+- Đặt tên theo nội dung thay đổi, ví dụ `AddTaskIndexes`.
+- Đọc lại file sinh ra trước khi commit, và commit cả `AppDbContextModelSnapshot.cs`.
+- Lỡ tạo sai mà chưa push thì gỡ bằng `dotnet ef migrations remove`.
+- Các lệnh `dotnet ef` đọc chuỗi kết nối giống `dotnet run`, nên hãy đặt biến `ConnectionStrings__Postgres` như mục 6 trước khi chạy.
+
+## 9. Xem dữ liệu trong database
+
+```bash
+cd backend/Api
+docker compose exec postgres psql -U campus_mate_user -d campus_mate
+```
+
+Trong `psql`:
+
+- `\dt` liệt kê các bảng.
+- Tên bảng có chữ hoa nên phải đặt trong ngoặc kép, ví dụ `SELECT * FROM "TaskItem";`. Viết `SELECT * FROM TaskItem;` sẽ báo lỗi không tìm thấy bảng.
+- `\q` để thoát.
+
+Nếu dùng DBeaver hoặc tab Database của Rider: host `127.0.0.1`, port `5432`, database `campus_mate`, user `campus_mate_user`, mật khẩu trong `.pgpass`.
+
+## 10. Khi thêm một module
+
+1. Viết mã trong `Api/Modules/<TênModule>/`.
+2. Đăng ký service: thêm `services.AddXxxModule();` vào `AddCampusMateServices` trong `Api/DependencyInjection.cs`.
+3. Gắn endpoint: thêm `app.MapXxxEndpoints();` vào `Program.cs`, sau `builder.Build()`. Endpoint có `RequireAuthorization()` chỉ dùng được sau khi module Identity cấu hình xác thực xong.
+4. Entity mới cần một lớp `IEntityTypeConfiguration<T>`. `AppDbContext` tự nhận lớp này qua `ApplyConfigurationsFromAssembly`. Sau đó báo người phụ trách migration.
+
+Quy tắc viết mã đầy đủ nằm ở tab **Quy tắc triển khai** trong tài liệu đặc tả.
+
+## 11. Lỗi thường gặp
+
+| Triệu chứng | Nguyên nhân | Cách xử lý |
+|---|---|---|
+| `Bind for 0.0.0.0:5432 failed: port is already allocated` (hoặc cổng `8080`) | PostgreSQL cài sẵn trên máy, hoặc một container khác, đang chiếm cổng | Linux: `sudo systemctl stop postgresql`. Windows: dừng service PostgreSQL trong Services. |
+| Log báo `password authentication failed for user "campus_mate_user"` | `PGPASS` trong `.env` khác nội dung `.pgpass`, hoặc bạn đã đổi `.pgpass` sau lần chạy đầu. Postgres chỉ đọc mật khẩu khi tạo volume lần đầu. | Đặt lại mật khẩu cũ, hoặc `docker compose down -v` rồi chạy lại (mất dữ liệu). |
+| `/health` trả `Unhealthy` khi chạy `dotnet run` | Chưa đặt biến `ConnectionStrings__Postgres`, nên API dùng mật khẩu giả trong `appsettings.json` | Làm lại bước 2 ở mục 6, trong cùng terminal với `dotnet run`. |
+| Khởi động báo `Missing Postgres connection configuration.` | Không tìm thấy `ConnectionStrings:Postgres` ở đâu cả | Kiểm tra `.env` (khi chạy Docker) hoặc biến môi trường (khi chạy `dotnet run`). |
+| Container `postgres` tắt ngay, log nhắc tới `/var/lib/postgresql/18/docker` | Volume cũ do Postgres 18 tạo, còn image hiện tại là Postgres 19 | `docker compose down -v` rồi chạy lại (mất dữ liệu cũ). |
+| `Unable to configure HTTPS endpoint` khi chạy profile `https` | Máy chưa có chứng chỉ dev | Dùng `--launch-profile http`, hoặc chạy `dotnet dev-certs https --trust`. |
+| Gọi `/api/v1/...` nhận 404 | Endpoint chưa được gắn (xem mục 1) | Chờ module tương ứng được gắn vào `Program.cs`. |
+| App trên máy ảo Android báo `Network request failed` | App gọi `localhost` thay vì `10.0.2.2` | Xem mục 7. |

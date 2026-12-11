@@ -1,0 +1,43 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - 8080:8080
+    healthcheck:
+      test: curl -sSL 127.0.0.1:8080/health
+      timeout: 5s
+      interval: 5s
+      retries: 10
+      start_period: 5s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    
+  postgres:
+    image: postgres:19
+    environment:
+      - POSTGRES_USER=campus_mate_user
+      - POSTGRES_DB=campus_mate
+      - POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER:-postgres}" -d "$${POSTGRES_DB:-postgres}"
+      timeout: 5s
+      interval: 5s
+      start_period: 5s
+    ports:
+      - 5432:5432
+    volumes:
+      - pg_data:/var/lib/postgresql
+    secrets:
+      - postgres_password
+
+volumes:
+  pg_data:
+
+secrets:
+  postgres_password:
+    file: .pgpass
