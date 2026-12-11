@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1408" viewBox="0 0 1440 1408" role="img" aria-labelledby="components-title components-desc">
+<title id="components-title">CampusMate — Thư viện thành phần</title>
+<desc id="components-desc">Bảng tham chiếu vector cho Android 412 × 892 dp. Thành phần dùng token Blue Study, trạng thái có nhãn rõ ràng, vùng chạm tối thiểu 48 dp.</desc>
+<rect x="0" y="0" width="1440" height="1408" rx="0" fill="#F4F7FC"/>
+<g id="components-001-header">
+<text x="48" y="50" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#245BC1">CAMPUSMATE / BLUE STUDY</text>
+<text x="48" y="98" font-family="Inter, Segoe UI, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#162743">Thư viện thành phần</text>
+<text x="48" y="132" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#52647D">Một nhịp thị giác nhất quán cho việc học mỗi ngày.</text>
+<rect x="1056" y="44" width="336" height="40" rx="20" fill="#E8F0FF"/>
+<text x="1224" y="69" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#245BC1">ANDROID · 412 × 892 DP</text>
+</g>
+<g id="components-002-card-01">
+<rect x="48" y="176" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="72" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Bảng màu sáng</text>
+<text x="72" y="236" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Vai trò màu · dùng token theo giao diện</text>
+<text x="456" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">01</text>
+<path d="M72 256h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="72" y="276" width="44" height="40" rx="10" fill="#245BC1" stroke="#D9E2EF" stroke-width="1"/>
+<text x="128" y="290" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#162743">Chủ đạo</text>
+<text x="128" y="310" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">#245BC1</text>
+<rect x="268" y="276" width="44" height="40" rx="10" fill="#F3C565" stroke="#D9E2EF" stroke-width="1"/>
+<text x="324" y="290" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#162743">Nhấn</text>
+<text x="324" y="310" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">#F3C565</text>
+<rect x="72" y="336" width="44" height="40" rx="10" fill="#F4F7FC" stroke="#D9E2EF" stroke-width="1"/>
+<text x="128" y="350" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#162743">Nền trang</text>
+<text x="128" y="370" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">#F4F7FC</text>
+<rect x="268" y="336" width="44" height="40" rx="10" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="324" y="350" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#162743">Bề mặt</text>
+<text x="324" y="370" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">#FFFFFF</text>
+<rect x="72" y="396" width="44" height="40" rx="10" fill="#162743" stroke="#D9E2EF" stroke-width="1"/>
+<text x="128" y="410" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#162743">Chữ chính</text>
+<text x="128" y="430" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">#162743</text>
+<rect x="268" y="396" width="44" height="40" rx="10" fill="#52647D" stroke="#D9E2EF" stroke-width="1"/>
+<text x="324" y="410" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#162743">Chữ phụ</text>
+<text x="324" y="430" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">#52647D</text>
+<rect x="72" y="456" width="44" height="40" rx="10" fill="#B42332" stroke="#D9E2EF" stroke-width="1"/>
+<text x="128" y="470" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#162743">Lỗi</text>
+<text x="128" y="490" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">#B42332</text>
+<rect x="268" y="456" width="44" height="40" rx="10" fill="#D9E2EF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="324" y="470" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#162743">Đường viền</text>
+<text x="324" y="490" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">#D9E2EF</text>
+</g>
+<g id="components-003-card-02">
+<rect x="504" y="176" width="432" height="352" rx="20" fill="#19283F" stroke="#3A4F6F" stroke-width="1"/>
+<text x="528" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#EDF3FF">Bảng màu tối</text>
+<text x="528" y="236" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#B4C3D9">Vai trò màu · dùng token theo giao diện</text>
+<text x="912" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#A2B4CE">02</text>
+<path d="M528 256h384" fill="none" stroke="#3A4F6F" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="528" y="276" width="44" height="40" rx="10" fill="#A7C7FF" stroke="#3A4F6F" stroke-width="1"/>
+<text x="584" y="290" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#EDF3FF">Chủ đạo</text>
+<text x="584" y="310" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#B4C3D9">#A7C7FF</text>
+<rect x="724" y="276" width="44" height="40" rx="10" fill="#F3C565" stroke="#3A4F6F" stroke-width="1"/>
+<text x="780" y="290" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#EDF3FF">Nhấn</text>
+<text x="780" y="310" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#B4C3D9">#F3C565</text>
+<rect x="528" y="336" width="44" height="40" rx="10" fill="#101B2D" stroke="#3A4F6F" stroke-width="1"/>
+<text x="584" y="350" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#EDF3FF">Nền trang</text>
+<text x="584" y="370" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#B4C3D9">#101B2D</text>
+<rect x="724" y="336" width="44" height="40" rx="10" fill="#19283F" stroke="#3A4F6F" stroke-width="1"/>
+<text x="780" y="350" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#EDF3FF">Bề mặt</text>
+<text x="780" y="370" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#B4C3D9">#19283F</text>
+<rect x="528" y="396" width="44" height="40" rx="10" fill="#EDF3FF" stroke="#3A4F6F" stroke-width="1"/>
+<text x="584" y="410" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#EDF3FF">Chữ chính</text>
+<text x="584" y="430" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#B4C3D9">#EDF3FF</text>
+<rect x="724" y="396" width="44" height="40" rx="10" fill="#B4C3D9" stroke="#3A4F6F" stroke-width="1"/>
+<text x="780" y="410" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#EDF3FF">Chữ phụ</text>
+<text x="780" y="430" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#B4C3D9">#B4C3D9</text>
+<rect x="528" y="456" width="44" height="40" rx="10" fill="#FFB5BC" stroke="#3A4F6F" stroke-width="1"/>
+<text x="584" y="470" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#EDF3FF">Lỗi</text>
+<text x="584" y="490" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#B4C3D9">#FFB5BC</text>
+<rect x="724" y="456" width="44" height="40" rx="10" fill="#3A4F6F" stroke="#3A4F6F" stroke-width="1"/>
+<text x="780" y="470" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#EDF3FF">Đường viền</text>
+<text x="780" y="490" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#B4C3D9">#3A4F6F</text>
+</g>
+<g id="components-004-card-03">
+<rect x="960" y="176" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="984" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Kiểu chữ</text>
+<text x="984" y="236" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Inter · dự phòng Segoe UI · hỗ trợ tiếng Việt</text>
+<text x="1368" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">03</text>
+<path d="M984 256h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="984" y="294" font-family="Inter, Segoe UI, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#162743">Học tập có nhịp.</text>
+<text x="984" y="338" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#162743">Tiêu đề màn hình</text>
+<text x="984" y="380" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Tiêu đề khối nội dung</text>
+<text x="984" y="422" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#162743">Nội dung chính · 16/24</text>
+<text x="984" y="462" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#162743">Thêm công việc · 14/20</text>
+<text x="984" y="498" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#162743">Chú thích · 12/16</text>
+</g>
+<g id="components-005-card-04">
+<rect x="48" y="552" width="432" height="456" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="72" y="588" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Nút hành động</text>
+<text x="72" y="612" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Cao 52 dp · vùng chạm giữ nguyên giữa trạng thái</text>
+<text x="456" y="588" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">04</text>
+<path d="M72 632h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="644" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#52647D">Mặc định</text>
+<g id="components-006-button-primary">
+<rect x="72" y="656" width="384" height="52" rx="16" fill="#245BC1"/>
+<g id="components-007-icon-plus">
+<g transform="translate(92 670) scale(1.0)">
+<path d="M12 5v14M5 12h14" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="274.0" y="688" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#FFFFFF">Thêm công việc</text>
+</g>
+<text x="72" y="728" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#52647D">Đang nhấn</text>
+<g id="components-008-button-pressed">
+<rect x="72" y="740" width="384" height="52" rx="16" fill="#194595"/>
+<g id="components-009-icon-plus">
+<g transform="translate(92 754) scale(1.0)">
+<path d="M12 5v14M5 12h14" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="274.0" y="772" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#FFFFFF">Thêm công việc</text>
+</g>
+<text x="72" y="812" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#52647D">Vô hiệu · thiếu dữ liệu bắt buộc</text>
+<g id="components-010-button-disabled">
+<rect x="72" y="824" width="384" height="52" rx="16" fill="#E1E8F2"/>
+<text x="264.0" y="856" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#63738B">Lưu thay đổi</text>
+</g>
+<text x="72" y="896" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#52647D">Đang xử lý · ngăn gửi trùng</text>
+<g id="components-011-button-primary">
+<rect x="72" y="908" width="384" height="52" rx="16" fill="#245BC1"/>
+<g id="components-012-icon-spinner">
+<g transform="translate(92 922) scale(1.0)">
+<path d="M20 12a8 8 0 1 1-8-8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="274.0" y="940" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#FFFFFF">Đang lưu…</text>
+</g>
+</g>
+<g id="components-013-card-05">
+<rect x="504" y="552" width="432" height="456" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="528" y="588" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Trường nhập liệu</text>
+<text x="528" y="612" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Nhãn luôn hiện · trợ giúp và lỗi đặt cạnh trường</text>
+<text x="912" y="588" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">05</text>
+<path d="M528 632h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="528" y="664" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#162743">Tên công việc *</text>
+<rect x="528" y="680" width="384" height="52" rx="12" fill="#FFFFFF" stroke="#7C8FA9" stroke-width="1"/>
+<text x="544" y="712" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#162743">Ôn chương 3</text>
+<text x="528" y="756" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Bắt buộc.</text>
+<text x="528" y="812" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#162743">Tên môn học *</text>
+<rect x="528" y="828" width="384" height="52" rx="12" fill="#FFFFFF" stroke="#B42332" stroke-width="1"/>
+<text x="544" y="860" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#5C6C82">Nhập tên môn học</text>
+<g id="components-014-icon-alert">
+<g transform="translate(528 896) scale(0.8333333333333334)">
+<path d="M12 3 2 21h20L12 3Z" fill="none" stroke="#B42332" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 9v5M12 18v.1" fill="none" stroke="#B42332" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="556" y="912" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#B42332">Vui lòng nhập tên môn học.</text>
+<text x="528" y="960" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Lỗi có nội dung cụ thể, không chỉ đổi màu.</text>
+</g>
+<g id="components-015-card-06">
+<rect x="960" y="552" width="432" height="456" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="984" y="588" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Trạng thái và tiến độ</text>
+<text x="984" y="612" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Quá hạn là dấu hiệu riêng, không thay trạng thái</text>
+<text x="1368" y="588" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">06</text>
+<path d="M984 632h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="components-016-badge-neutral">
+<rect x="984" y="652" width="104" height="32" rx="16" fill="#ECF1F8"/>
+<text x="1036.0" y="673" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#52647D">Chưa làm</text>
+</g>
+<g id="components-017-badge-doing">
+<rect x="1096" y="652" width="112" height="32" rx="16" fill="#EAF1FF"/>
+<text x="1152.0" y="673" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#2E5CA2">Đang làm</text>
+</g>
+<g id="components-018-badge-success">
+<rect x="1216" y="652" width="128" height="32" rx="16" fill="#E7F1EA"/>
+<text x="1280.0" y="673" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#206C50">Hoàn thành</text>
+</g>
+<g id="components-019-badge-error">
+<rect x="984" y="700" width="104" height="32" rx="16" fill="#FDECEE"/>
+<text x="1036.0" y="721" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#B42332">Quá hạn</text>
+</g>
+<text x="1104" y="721" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Có thể đi cùng Đang làm</text>
+<text x="984" y="778" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#162743">Ứng dụng di động</text>
+<text x="984" y="806" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">2/5 bài tập đã xong</text>
+<text x="1368" y="806" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="end" fill="#245BC1">40%</text>
+<rect x="984" y="822" width="384" height="8" rx="4" fill="#ECF1F8"/>
+<rect x="984" y="822" width="153.60000000000002" height="8" rx="4" fill="#245BC1"/>
+<text x="984" y="880" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#162743">Công nghệ phần mềm</text>
+<text x="984" y="908" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Chưa có bài tập</text>
+<text x="984" y="944" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Chưa có dữ liệu để tính tiến độ.</text>
+</g>
+<g id="components-020-card-07">
+<rect x="48" y="1032" width="888" height="296" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="72" y="1068" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Điều hướng dưới</text>
+<text x="72" y="1092" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">5 đích chính · trạng thái chọn có nền, biểu tượng và nhãn</text>
+<text x="912" y="1068" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">07</text>
+<path d="M72 1112h840" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="1140" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">412 dp · Hôm nay đang chọn</text>
+<rect x="72" y="1152" width="412" height="80" rx="16" fill="#F4F7FC" stroke="#D9E2EF" stroke-width="1"/>
+<rect x="81.2" y="1160" width="64" height="32" rx="16" fill="#E8F0FF"/>
+<g id="components-021-icon-home">
+<g transform="translate(101.2 1164) scale(1.0)">
+<path d="M3 10 12 3l9 7" fill="none" stroke="#245BC1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 9v12h5v-7h4v7h5V9" fill="none" stroke="#245BC1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="113.2" y="1216" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#245BC1">Hôm nay</text>
+<g id="components-022-icon-calendar">
+<g transform="translate(183.60000000000002 1164) scale(1.0)">
+<path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2M8 18h2" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="195.60000000000002" y="1216" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#52647D">Lịch</text>
+<g id="components-023-icon-tasks">
+<g transform="translate(266.0 1164) scale(1.0)">
+<path d="M9 6h12M9 12h12M9 18h12" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="m3 6 1 1 2-3m-3 8 1 1 2-3m-3 8 1 1 2-3" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="278.0" y="1216" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#52647D">Công việc</text>
+<g id="components-024-icon-book">
+<g transform="translate(348.40000000000003 1164) scale(1.0)">
+<path d="M12 5v16" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 4c4-1 6 0 9 1 3-1 5-2 9-1v15c-4-1-6 0-9 2-3-2-5-3-9-2Z" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="360.40000000000003" y="1216" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#52647D">Môn học</text>
+<g id="components-025-icon-timer">
+<g transform="translate(430.8 1164) scale(1.0)">
+<path d="M9 2h6M12 2v3M18 5l2-2M12 9v5l3 2" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="442.8" y="1216" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#52647D">Tập trung</text>
+<text x="500" y="1140" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">412 dp · Công việc đang chọn</text>
+<rect x="500" y="1152" width="412" height="80" rx="16" fill="#F4F7FC" stroke="#D9E2EF" stroke-width="1"/>
+<g id="components-026-icon-home">
+<g transform="translate(529.2 1164) scale(1.0)">
+<path d="M3 10 12 3l9 7" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 9v12h5v-7h4v7h5V9" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="541.2" y="1216" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#52647D">Hôm nay</text>
+<g id="components-027-icon-calendar">
+<g transform="translate(611.6 1164) scale(1.0)">
+<path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2M8 18h2" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="623.6" y="1216" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#52647D">Lịch</text>
+<rect x="674.0" y="1160" width="64" height="32" rx="16" fill="#E8F0FF"/>
+<g id="components-028-icon-tasks">
+<g transform="translate(694.0 1164) scale(1.0)">
+<path d="M9 6h12M9 12h12M9 18h12" fill="none" stroke="#245BC1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="m3 6 1 1 2-3m-3 8 1 1 2-3m-3 8 1 1 2-3" fill="none" stroke="#245BC1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="706.0" y="1216" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#245BC1">Công việc</text>
+<g id="components-029-icon-book">
+<g transform="translate(776.4000000000001 1164) scale(1.0)">
+<path d="M12 5v16" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 4c4-1 6 0 9 1 3-1 5-2 9-1v15c-4-1-6 0-9 2-3-2-5-3-9-2Z" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="788.4000000000001" y="1216" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#52647D">Môn học</text>
+<g id="components-030-icon-timer">
+<g transform="translate(858.8000000000001 1164) scale(1.0)">
+<path d="M9 2h6M12 2v3M18 5l2-2M12 9v5l3 2" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" fill="none" stroke="#52647D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="870.8000000000001" y="1216" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#52647D">Tập trung</text>
+<text x="72" y="1264" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Hai trạng thái chọn · các đích còn lại giữ trạng thái chưa chọn</text>
+<text x="72" y="1296" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Biểu tượng 24 dp · vùng chạm tối thiểu 48 × 48 dp · thanh tab 80 dp</text>
+</g>
+<g id="components-031-card-08">
+<rect x="960" y="1032" width="432" height="296" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="984" y="1068" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Nhịp khoảng cách</text>
+<text x="984" y="1092" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Lưới 4/8 dp · chọn khoảng cách theo cấp nội dung</text>
+<text x="1368" y="1068" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">08</text>
+<path d="M984 1112h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="984" y="1149" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">4 dp</text>
+<rect x="1048" y="1136" width="16" height="16" rx="4" fill="#E8F0FF"/>
+<rect x="1048" y="1136" width="4" height="16" rx="2" fill="#245BC1"/>
+<text x="984" y="1177" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">8 dp</text>
+<rect x="1048" y="1164" width="32" height="16" rx="4" fill="#E8F0FF"/>
+<rect x="1048" y="1164" width="4" height="16" rx="2" fill="#245BC1"/>
+<text x="984" y="1205" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">16 dp</text>
+<rect x="1048" y="1192" width="64" height="16" rx="4" fill="#E8F0FF"/>
+<rect x="1048" y="1192" width="4" height="16" rx="2" fill="#245BC1"/>
+<text x="984" y="1233" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">24 dp</text>
+<rect x="1048" y="1220" width="96" height="16" rx="4" fill="#E8F0FF"/>
+<rect x="1048" y="1220" width="4" height="16" rx="2" fill="#245BC1"/>
+<text x="984" y="1261" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">32 dp</text>
+<rect x="1048" y="1248" width="128" height="16" rx="4" fill="#E8F0FF"/>
+<rect x="1048" y="1248" width="4" height="16" rx="2" fill="#245BC1"/>
+<text x="984" y="1289" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">48 dp</text>
+<rect x="1048" y="1276" width="192" height="16" rx="4" fill="#E8F0FF"/>
+<rect x="1048" y="1276" width="4" height="16" rx="2" fill="#245BC1"/>
+</g>
+<text x="48" y="1376" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Nguồn duy nhất: tokens.json · màu có vai trò · chữ nhỏ nhất 12 px</text>
+<text x="1392" y="1376" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#52647D">SVG tĩnh · lớp vector có tên</text>
+</svg>

@@ -18,9 +18,9 @@ CampusMate là đồ án cuối kỳ môn Phát triển ứng dụng trên thi�
 ## Kiến trúc và trạng thái mã nguồn
 
 - **Backend** dùng ASP.NET Core trên .NET 10. Kiến trúc thiết kế gồm sáu module trong một API, dùng EF Core và PostgreSQL. Máy chủ xử lý nghiệp vụ và lưu dữ liệu. API nghiệp vụ dùng tiền tố `/api/v1` theo thiết kế.
-- **Frontend** dùng React Native, Expo SDK 58, Expo Router và TypeScript. Ứng dụng hiển thị dữ liệu từ API và đặt lịch nhắc với hệ điều hành.
+- **Mobile** dùng React Native, Expo SDK 58, Expo Router và TypeScript, giao diện Blue Study và năm tab: Hôm nay, Lịch, Công việc, Môn học, Tập trung.
 
-Nhánh `subjects/integration` có hai tab Môn học và Thời khóa biểu kết nối với API dùng chung và PostgreSQL. API tự áp dụng migration sẵn có khi khởi động ở môi trường Development. Các mục còn lại trong bảng là phạm vi dự kiến của bản nộp.
+Mã hiện tại đã gắn endpoint **Identity, Subjects và Focus**: đăng ký/đăng nhập email, môn học/lịch lặp và Pomodoro/điểm/mốc quà. API tự áp dụng migration sẵn có khi khởi động ở môi trường Development. **Tasks, Materials và Reminders chưa có endpoint nghiệp vụ**; giao diện mẫu của các phần này chỉ đọc và có nhãn demo. Chưa có contract nhắc từ máy chủ nên chưa thể khẳng định luồng đồng bộ/đặt nhắc đã hoạt động. Bảng phía trên là phạm vi yêu cầu, không phải bảng nghiệm thu đã hoàn tất.
 
 ```text
 campusmate/
@@ -30,80 +30,31 @@ campusmate/
 │   │   ├── Modules/           # Sáu module nghiệp vụ
 │   │   └── Persistence/       # Cấu hình lưu trữ
 │   └── CampusMate.slnx
+├── docs/
+│   ├── README.md              # Mục lục tài liệu
+│   ├── FRONTEND_GUIDE.md      # Hướng dẫn cho thành viên và AI
+│   ├── VERIFICATION.md        # Kết quả kiểm tra
+│   ├── design/                # SVG, quy tắc và script thiết kế
+│   └── rules/                # Bản sao đặc tả và quy tắc trong repository
 └── mobile/
     ├── assets/
     └── src/
-        ├── app/              # Route và layout của Expo Router
-        ├── components/       # Thành phần giao diện dùng lại
-        ├── navigation/       # Điều hướng theo nền tảng
-        └── screens/          # Giao diện theo màn hình
+        ├── app/              # Root Stack và năm route trong (tabs)
+        ├── api/              # Mọi lời gọi máy chủ
+        ├── components/       # UI và icon dùng chung
+        ├── features/         # auth, subjects, tasks, reminders, materials, focus
+        └── theme/            # Token Blue Study
 ```
 
-## Chạy trên máy phát triển
+## Bắt đầu làm việc
 
-### Công cụ cần có
+- [Tài liệu chung](docs/README.md): mục lục duy nhất cho phát triển, thiết kế và kiểm tra.
+- [Chạy backend](backend/README.md): cấu hình PostgreSQL/JWT và API.
+- [Chạy mobile](docs/FRONTEND_GUIDE.md#2-chạy-sau-khi-clone): Android Studio, URL API, demo và web.
+- [Thiết kế/Figma](docs/design/README.md): SVG và cách tạo lại từ nguồn token chung.
+- [Kiểm tra đã thực hiện](docs/VERIFICATION.md): kết quả và phần cần nghiệm thu tiếp.
 
-- .NET SDK 10.
-- Node.js 22.13+ thuộc dòng 22, 24.3+ thuộc dòng 24, hoặc dòng 26, cùng npm.
-- Android Studio và máy ảo Android, hoặc điện thoại Android có Expo Go tương thích với SDK của dự án.
-
-### Khởi động backend
-
-Từ thư mục gốc, chạy dự án API trực tiếp.
-
-```powershell
-dotnet dev-certs https --trust
-dotnet run --project backend/Api/CampusMate.Api.csproj --launch-profile https
-```
-
-Khi API đang chạy, mở [tài liệu OpenAPI trên localhost](https://localhost:7124/openapi/v1.json).
-
-### Khởi động frontend
-
-Mở terminal thứ hai tại thư mục gốc.
-
-```powershell
-cd mobile
-npm ci
-npm start
-```
-
-Trên điện thoại, mở Expo Go và quét mã QR khi điện thoại và máy tính cùng mạng Wi-Fi. Với máy ảo, khởi động máy từ Android Studio rồi nhấn `a` trong terminal Expo. Bạn cũng có thể dùng `npm run android` để khởi động Expo và mở ứng dụng trên Android.
-
-### Chạy thử Subjects trên Android qua ADB
-
-Cấu hình chuỗi kết nối PostgreSQL local bằng `ConnectionStrings__Postgres` theo [hướng dẫn backend](backend/README.md). Chạy từ thư mục gốc trong PowerShell.
-
-```powershell
-$env:ASPNETCORE_ENVIRONMENT = 'Development'
-$env:SubjectsPreview__Enabled = 'true'
-dotnet run --project backend/Api/CampusMate.Api.csproj --no-launch-profile --urls http://127.0.0.1:5184
-```
-
-Trong terminal thứ hai, kết nối máy ảo hoặc điện thoại Android qua ADB.
-
-```powershell
-adb reverse tcp:5184 tcp:5184
-adb reverse tcp:8084 tcp:8084
-cd mobile
-npm ci
-$env:EXPO_PUBLIC_API_URL = 'http://127.0.0.1:5184'
-$env:EXPO_PUBLIC_SUBJECTS_PREVIEW = '1'
-npm start -- --localhost --port 8084 --android --go
-```
-
-Mở tab **Môn học** để thêm môn và lịch lặp, rồi chuyển sang **Thời khóa biểu** để xem theo ngày hoặc tuần. Phiên demo chỉ được cấp khi bật cấu hình Development và gọi API qua loopback. Bản dùng chung cần phiên do luồng đăng nhập của Identity cấp.
-
-## Kiểm tra trước khi gửi pull request
-
-| Thư mục chạy | Lệnh | Mục đích |
-| --- | --- | --- |
-| Thư mục gốc | `dotnet build backend/Api/CampusMate.Api.csproj` | Biên dịch API |
-| Thư mục gốc | `dotnet test backend/CampusMate.slnx` | Kiểm tra API Subjects và lịch lặp |
-| `mobile/` | `npm run typecheck` | Kiểm tra kiểu TypeScript |
-| `mobile/` | `npm run lint` | Kiểm tra quy tắc mã nguồn |
-
-Khi các tính năng tương ứng sẵn sàng, nghiệm thu trên APK và máy chủ HTTPS. Các bài kiểm tra chính của Identity và Materials gồm đăng nhập trên điện thoại thật, tạo cơ sở dữ liệu mới từ migration, mở PDF sau khi xóa tệp gốc trên điện thoại và xác nhận tài khoản khác nhận HTTP `404` khi yêu cầu tải tệp.
+AI đọc [AGENTS.md](AGENTS.md), sau đó hướng dẫn của thư mục đang sửa. Cách làm frontend, contract và checklist PR được duy trì tại [FRONTEND_GUIDE.md](docs/FRONTEND_GUIDE.md).
 
 ## Nhóm tác giả
 

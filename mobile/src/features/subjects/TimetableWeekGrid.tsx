@@ -1,6 +1,9 @@
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useMemo } from 'react';
 
 import type { ClassSession } from '@/api/subjects/timetable';
+import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
 import {
   buildWeekScale, currentLinePosition, formatMinutes, placeOverlappingSessions, yAt,
@@ -8,7 +11,7 @@ import {
 import type { GridRow, WeekGridMode } from './weekGridLayout';
 
 const weekdays = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
-const railWidth = 72;
+const railWidth = 84;
 
 export default function TimetableWeekGrid({ days, sessions, mode, now }: {
   days: string[];
@@ -16,8 +19,10 @@ export default function TimetableWeekGrid({ days, sessions, mode, now }: {
   mode: WeekGridMode;
   now: { date: string; minute: number };
 }) {
+  const theme = useTheme();
+  const styles = useMemo(() => createStyles(theme), [theme]);
   const { width } = useWindowDimensions();
-  const columnWidth = Math.max(92, Math.floor((width - 36 - railWidth) / 7));
+  const columnWidth = Math.max(104, Math.floor((width - Spacing.gutter * 2 - railWidth) / 7));
   const rows = buildWeekScale(mode, sessions, days.includes(now.date) ? now.minute : undefined);
 
   return (
@@ -78,6 +83,8 @@ export default function TimetableWeekGrid({ days, sessions, mode, now }: {
 }
 
 function ScaleLabel({ row }: { row: GridRow }) {
+  const theme = useTheme();
+  const styles = useMemo(() => createStyles(theme), [theme]);
   return (
     <View style={[
       styles.scaleLabel, { height: row.height },
@@ -97,7 +104,9 @@ function ScaleLabel({ row }: { row: GridRow }) {
 function SessionCard({ session, top, left, width, height }: {
   session: ClassSession; top: number; left: number; width: number; height: number;
 }) {
-  const color = /^#[a-f\d]{6}$/i.test(session.subjectColor) ? session.subjectColor : '#5271A5';
+  const theme = useTheme();
+  const styles = useMemo(() => createStyles(theme), [theme]);
+  const color = /^#[a-f\d]{6}$/i.test(session.subjectColor) ? session.subjectColor : theme.primary;
   const time = session.startsAt.slice(0, 5) + '–' + session.endsAt.slice(0, 5);
   const details = session.room ? time + ' · ' + session.room : time;
 
@@ -106,7 +115,7 @@ function SessionCard({ session, top, left, width, height }: {
       accessibilityRole="button"
       accessibilityLabel={session.subjectName + ', ' + details}
       onPress={() => Alert.alert(session.subjectName, shortDate(session.date) + ' · ' + details)}
-      style={[styles.event, { top, left, width, height, borderLeftColor: color, backgroundColor: mixWithWhite(color) }]}>
+      style={({ pressed }) => [styles.event, { top, left, width, height, borderLeftColor: color, backgroundColor: mixWithSurface(color, theme.surface) }, pressed && styles.pressed]}>
       {height >= 14 && <Text numberOfLines={height >= 45 ? 2 : 1} style={styles.eventName}>{session.subjectName}</Text>}
       {height >= 54 && <Text numberOfLines={1} style={styles.eventTime}>{time}</Text>}
       {height >= 75 && session.room && <Text numberOfLines={1} style={styles.eventTime}>{session.room}</Text>}
@@ -114,8 +123,8 @@ function SessionCard({ session, top, left, width, height }: {
   );
 }
 
-function mixWithWhite(color: string) {
-  const channels = [1, 3, 5].map(offset => Math.round(255 - (255 - parseInt(color.slice(offset, offset + 2), 16)) * 0.2));
+function mixWithSurface(color: string, surface: string) {
+  const channels = [1, 3, 5].map(offset => Math.round(parseInt(surface.slice(offset, offset + 2), 16) * .85 + parseInt(color.slice(offset, offset + 2), 16) * .15));
   return 'rgb(' + channels.join(',') + ')';
 }
 
@@ -123,36 +132,37 @@ function shortDate(date: string) {
   return date.slice(8, 10) + '/' + date.slice(5, 7);
 }
 
-const styles = StyleSheet.create({
-  panel: { flexDirection: 'row', overflow: 'hidden', borderRadius: 12, backgroundColor: '#FFFFFF', borderColor: '#D3DFF2', borderWidth: 1 },
-  rail: { width: railWidth, backgroundColor: '#F7F9FD', zIndex: 2 },
+const createStyles = (c: typeof Colors.light) => StyleSheet.create({
+  panel: { flexDirection: 'row', overflow: 'hidden', borderRadius: Radius.card, backgroundColor: c.surface, borderColor: c.border, borderWidth: 1 },
+  rail: { width: railWidth, backgroundColor: c.surfaceSecondary, zIndex: 2 },
   horizontal: { flex: 1 },
   columns: { flexDirection: 'row' },
-  header: { height: 47, justifyContent: 'center', alignItems: 'center', backgroundColor: '#E7EEF9',
-    borderBottomWidth: 1, borderRightWidth: StyleSheet.hairlineWidth, borderColor: '#CBD8ED' },
-  railHeader: { paddingHorizontal: 4 },
-  railTitle: { fontSize: 12, fontWeight: '700', color: '#223D68', textAlign: 'center' },
-  dayName: { fontSize: 13, fontWeight: '700', color: '#13264B' },
-  dayDate: { fontSize: 11, color: '#425D87' },
-  todayText: { color: '#FFFFFF' },
-  todayHeader: { backgroundColor: '#2156BE' },
+  header: { minHeight: 56, justifyContent: 'center', alignItems: 'center', backgroundColor: c.surfaceSecondary,
+    borderBottomWidth: 1, borderRightWidth: StyleSheet.hairlineWidth, borderColor: c.border },
+  railHeader: { paddingHorizontal: Spacing.xs },
+  railTitle: { fontFamily: Fonts.semibold, fontSize: 12, fontWeight: '600', color: c.text, textAlign: 'center' },
+  dayName: { fontFamily: Fonts.semibold, fontSize: 14, lineHeight: 20, fontWeight: '600', color: c.text },
+  dayDate: { fontFamily: Fonts.sans, fontSize: 12, lineHeight: 18, color: c.textSecondary },
+  todayText: { color: c.onPrimary },
+  todayHeader: { backgroundColor: c.primary },
   dayBody: { position: 'relative', overflow: 'hidden' },
-  cell: { borderBottomWidth: StyleSheet.hairlineWidth, borderRightWidth: StyleSheet.hairlineWidth, borderColor: '#D6E1F2' },
-  todayCell: { backgroundColor: '#F2F6FF' },
-  breakCell: { backgroundColor: '#E7ECF4' },
-  scaleLabel: { borderBottomWidth: StyleSheet.hairlineWidth, borderRightWidth: 1, borderColor: '#D6E1F2',
-    justifyContent: 'center', paddingHorizontal: 4 },
-  morningRail: { backgroundColor: '#FFF3DA' },
-  afternoonRail: { backgroundColor: '#E8F1FF' },
-  scaleGroup: { color: '#344F78', fontWeight: '700', fontSize: 10 },
-  scaleTime: { color: '#263E66', fontSize: 12, fontVariant: ['tabular-nums'], fontWeight: '600' },
-  period: { fontSize: 11, fontWeight: '700', color: '#21395D' },
-  periodTime: { fontSize: 9, color: '#344F78', fontVariant: ['tabular-nums'] },
-  event: { position: 'absolute', borderLeftWidth: 3, borderRadius: 5, overflow: 'hidden', paddingHorizontal: 3, justifyContent: 'center' },
-  eventName: { fontSize: 12, lineHeight: 15, fontWeight: '700', color: '#17294A' },
-  eventTime: { fontSize: 9, color: '#31466A' },
-  nowLine: { position: 'absolute', left: 0, right: 0, height: 2, backgroundColor: '#C33635', zIndex: 3 },
-  nowDot: { position: 'absolute', left: 0, top: -3, width: 8, height: 8, borderRadius: 4, backgroundColor: '#C33635' },
-  nowTime: { position: 'absolute', fontSize: 10, fontWeight: '700', right: 0, top: -11, paddingHorizontal: 3, borderRadius: 3,
-    color: '#FFFFFF', backgroundColor: '#A72A29' },
+  cell: { borderBottomWidth: StyleSheet.hairlineWidth, borderRightWidth: StyleSheet.hairlineWidth, borderColor: c.border },
+  todayCell: { backgroundColor: c.primarySubtle },
+  breakCell: { backgroundColor: c.surfaceSecondary },
+  scaleLabel: { borderBottomWidth: StyleSheet.hairlineWidth, borderRightWidth: 1, borderColor: c.border,
+    justifyContent: 'center', paddingHorizontal: Spacing.xs },
+  morningRail: { backgroundColor: c.warningSurface },
+  afternoonRail: { backgroundColor: c.primarySubtle },
+  scaleGroup: { fontFamily: Fonts.semibold, color: c.textSecondary, fontWeight: '600', fontSize: 12 },
+  scaleTime: { fontFamily: Fonts.semibold, color: c.text, fontSize: 12, fontVariant: ['tabular-nums'], fontWeight: '600' },
+  period: { fontFamily: Fonts.semibold, fontSize: 12, fontWeight: '600', color: c.text },
+  periodTime: { fontFamily: Fonts.sans, fontSize: 12, color: c.textSecondary, fontVariant: ['tabular-nums'] },
+  event: { position: 'absolute', borderLeftWidth: 3, borderRadius: Radius.input, overflow: 'hidden', paddingHorizontal: Spacing.xs, justifyContent: 'center' },
+  eventName: { fontFamily: Fonts.semibold, fontSize: 12, lineHeight: 16, fontWeight: '600', color: c.text },
+  eventTime: { fontFamily: Fonts.sans, fontSize: 12, lineHeight: 16, color: c.textSecondary },
+  pressed: { opacity: .72 },
+  nowLine: { position: 'absolute', left: 0, right: 0, height: 2, backgroundColor: c.error, zIndex: 3 },
+  nowDot: { position: 'absolute', left: 0, top: -3, width: 8, height: 8, borderRadius: Radius.pill, backgroundColor: c.error },
+  nowTime: { fontFamily: Fonts.semibold, position: 'absolute', fontSize: 12, fontWeight: '600', right: 0, top: -16, paddingHorizontal: Spacing.xs, borderRadius: Spacing.xs,
+    color: c.onPrimary, backgroundColor: c.error },
 });

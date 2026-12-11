@@ -39,3 +39,10 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## CampusMate project instructions
+
+- Follow [the root AGENTS](../AGENTS.md) and [the frontend guide](../docs/FRONTEND_GUIDE.md). The guide is the canonical source for module structure, API status, offline/auth/Focus behavior, submission scope and review workflow; update it rather than copying its rules here.
+- Read [design rules](../docs/design/DESIGN_RULES.md) for visual conventions. `src/theme/tokens.json` is the only token source; design scripts read it directly. Regenerate SVGs using [the design README](../docs/design/README.md) when tokens change.
+- Keep Expo Router files in `src/app` thin. Reuse shared UI and the existing Subjects module, including schedule/time-zone helpers and tests.
+- Run `npm run typecheck`, `npm run lint`, and relevant behavior tests before handoff. `npm test` runs the current Subjects and Focus suites. Record actual validation results in [VERIFICATION.md](../docs/VERIFICATION.md), distinguishing HTTP mocks, bundles and real-device/backend testing.
