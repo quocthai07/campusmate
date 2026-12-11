@@ -58,7 +58,7 @@ public sealed class TaskService(
             .ThenBy(row => row.CreatedAt)
             .ToListAsync(cancellationToken);
 
-        return rows.Select(ToResponse).ToList();
+        return rows.ConvertAll(ToResponse);
     }
 
     public async Task<TaskResponse> CompleteAsync(Guid taskId, CancellationToken cancellationToken)

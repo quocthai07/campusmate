@@ -24,7 +24,7 @@ public sealed record CreateTaskRequest(
         else if (Title.Trim().Length > MaxTitleLength)
             errors["title"] = [FieldErrorCodes.TooLong];
 
-        if (Description is not null && Description.Trim().Length > MaxDescriptionLength)
+        if (Description?.Trim().Length > MaxDescriptionLength)
             errors["description"] = [FieldErrorCodes.TooLong];
 
         if (Priority is not null && !TaskEnums.TryParse<TaskPriority>(Priority, out _))
