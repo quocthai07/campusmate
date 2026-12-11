@@ -18,7 +18,8 @@ public class ClassSchedule : IUserOwned
 
     private ClassSchedule() { }
 
-    public static ClassSchedule Create(Subject subject, DayOfWeek day, TimeOnly start, TimeOnly end, DateOnly from, DateOnly to)
+    public static ClassSchedule Create(Subject subject, DayOfWeek day, TimeOnly start, TimeOnly end, DateOnly from,
+        DateOnly to, string? room = null, ClassMode mode = ClassMode.OnSite)
     {
         ArgumentNullException.ThrowIfNull(subject);
         var schedule = new ClassSchedule
@@ -28,7 +29,7 @@ public class ClassSchedule : IUserOwned
             SubjectId = subject.Id,
             Subject = subject
         };
-        schedule.Update(day, start, end, from, to, null, ClassMode.OnSite);
+        schedule.Update(day, start, end, from, to, room, mode);
         return schedule;
     }
 
@@ -54,15 +55,18 @@ public class ClassSchedule : IUserOwned
 
     public IReadOnlyList<ClassSession> GetSessions(DateOnly from, DateOnly to)
     {
+        if (to < from)
+            throw new ArgumentOutOfRangeException(nameof(to), "The end date must be on or after the start date.");
+
         var start = from > EffectiveFrom ? from : EffectiveFrom;
         var end = to < EffectiveTo ? to : EffectiveTo;
         var sessions = new List<ClassSession>();
         if (end < start)
             return sessions;
 
-        var first = start.AddDays(((int)DayOfWeek - (int)start.DayOfWeek + 7) % 7);
-        for (var date = first; date <= end; date = date.AddDays(7))
-            sessions.Add(new ClassSession(Id, SubjectId, Subject.Name, date, StartTime, EndTime, Room));
+        var first = start.DayNumber + ((int)DayOfWeek - (int)start.DayOfWeek + 7) % 7;
+        for (var day = first; day <= end.DayNumber; day += 7)
+            sessions.Add(new ClassSession(Id, SubjectId, Subject.Name, DateOnly.FromDayNumber(day), StartTime, EndTime, Room));
 
         return sessions;
     }

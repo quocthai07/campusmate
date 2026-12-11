@@ -20,7 +20,7 @@ CampusMate là đồ án cuối kỳ môn Phát triển ứng dụng trên thi�
 - **Backend** dùng ASP.NET Core trên .NET 10. Kiến trúc thiết kế gồm sáu module trong một API, dùng EF Core và PostgreSQL. Máy chủ xử lý nghiệp vụ và lưu dữ liệu. API nghiệp vụ dùng tiền tố `/api/v1` theo thiết kế.
 - **Frontend** dùng React Native, Expo SDK 58, Expo Router và TypeScript. Ứng dụng hiển thị dữ liệu từ API và đặt lịch nhắc với hệ điều hành.
 
-Mã nguồn hiện tại có khung API với OpenAPI trong môi trường Development và hai màn hình mẫu Home, Explore. Bảng trên mô tả phạm vi dự kiến. PostgreSQL, migration, API nghiệp vụ và luồng APK kết nối máy chủ sẽ được bổ sung trong quá trình triển khai.
+Nhánh `subjects/integration` có hai tab Môn học và Thời khóa biểu kết nối với API dùng chung và PostgreSQL. API tự áp dụng migration sẵn có khi khởi động ở môi trường Development. Các mục còn lại trong bảng là phạm vi dự kiến của bản nộp.
 
 ```text
 campusmate/
@@ -63,18 +63,43 @@ Khi API đang chạy, mở [tài liệu OpenAPI trên localhost](https://localho
 Mở terminal thứ hai tại thư mục gốc.
 
 ```powershell
-cd frontend
+cd mobile
 npm ci
 npm start
 ```
 
 Trên điện thoại, mở Expo Go và quét mã QR khi điện thoại và máy tính cùng mạng Wi-Fi. Với máy ảo, khởi động máy từ Android Studio rồi nhấn `a` trong terminal Expo. Bạn cũng có thể dùng `npm run android` để khởi động Expo và mở ứng dụng trên Android.
 
+### Chạy thử Subjects trên Android qua ADB
+
+Cấu hình chuỗi kết nối PostgreSQL local bằng `ConnectionStrings__Postgres` theo [hướng dẫn backend](backend/README.md). Chạy từ thư mục gốc trong PowerShell.
+
+```powershell
+$env:ASPNETCORE_ENVIRONMENT = 'Development'
+$env:SubjectsPreview__Enabled = 'true'
+dotnet run --project backend/Api/CampusMate.Api.csproj --no-launch-profile --urls http://127.0.0.1:5184
+```
+
+Trong terminal thứ hai, kết nối máy ảo hoặc điện thoại Android qua ADB.
+
+```powershell
+adb reverse tcp:5184 tcp:5184
+adb reverse tcp:8084 tcp:8084
+cd mobile
+npm ci
+$env:EXPO_PUBLIC_API_URL = 'http://127.0.0.1:5184'
+$env:EXPO_PUBLIC_SUBJECTS_PREVIEW = '1'
+npm start -- --localhost --port 8084 --android --go
+```
+
+Mở tab **Môn học** để thêm môn và lịch lặp, rồi chuyển sang **Thời khóa biểu** để xem theo ngày hoặc tuần. Phiên demo chỉ được cấp khi bật cấu hình Development và gọi API qua loopback. Bản dùng chung cần phiên do luồng đăng nhập của Identity cấp.
+
 ## Kiểm tra trước khi gửi pull request
 
 | Thư mục chạy | Lệnh | Mục đích |
 | --- | --- | --- |
 | Thư mục gốc | `dotnet build backend/Api/CampusMate.Api.csproj` | Biên dịch API |
+| Thư mục gốc | `dotnet test backend/CampusMate.slnx` | Kiểm tra API Subjects và lịch lặp |
 | `mobile/` | `npm run typecheck` | Kiểm tra kiểu TypeScript |
 | `mobile/` | `npm run lint` | Kiểm tra quy tắc mã nguồn |
 

@@ -14,10 +14,11 @@ public class Subject : IUserOwned
 
     private Subject() { }
 
-    public static Subject Create(Guid userId, string name, string color)
+    public static Subject Create(Guid userId, string name, string color, string? code = null,
+        int? credits = null, string? lecturer = null)
     {
         var subject = new Subject { Id = Guid.NewGuid(), UserId = userId };
-        subject.Update(name, color, null, null, null);
+        subject.Update(name, color, code, credits, lecturer);
         return subject;
     }
 

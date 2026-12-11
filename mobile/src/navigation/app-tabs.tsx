@@ -27,6 +27,15 @@ export default function AppTabs() {
           renderingMode="template"
         />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="subjects">
+        <NativeTabs.Trigger.Label>Môn học</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="books.vertical.fill" md="school" />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="timetable">
+        <NativeTabs.Trigger.Label>Thời khóa biểu</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="calendar" md="calendar_month" />
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }
