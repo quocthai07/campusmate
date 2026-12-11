@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
 namespace CampusMate.Api.Modules.Focus;
@@ -15,7 +14,7 @@ public sealed record RecordFocusSessionResponse(FocusSessionResponse Session, Fo
 
 public sealed record FocusPointsResponse(int TotalPoints, RewardResponse? NextReward);
 
-public sealed record SaveRewardRequest([Required, MaxLength(Reward.NameMaxLength)] string Name, int RequiredPoints);
+public sealed record SaveRewardRequest(string Name, int RequiredPoints);
 
 public sealed record RewardResponse(Guid Id, string Name, int RequiredPoints, RewardStatus Status, int MissingPoints, DateTimeOffset? ClaimedAt);
 
