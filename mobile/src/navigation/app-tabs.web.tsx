@@ -30,6 +30,12 @@ export default function AppTabs() {
           <TabTrigger name="explore" href="/explore" asChild>
             <TabButton>Explore</TabButton>
           </TabTrigger>
+          <TabTrigger name="subjects" href="/subjects" asChild>
+            <TabButton>Môn học</TabButton>
+          </TabTrigger>
+          <TabTrigger name="timetable" href="/timetable" asChild>
+            <TabButton>Thời khóa biểu</TabButton>
+          </TabTrigger>
         </CustomTabList>
       </TabList>
     </Tabs>

@@ -1,6 +1,7 @@
 using CampusMate.Api.Common;
 using CampusMate.Api.Modules.Focus;
 using CampusMate.Api.Modules.Identity;
+using CampusMate.Api.Modules.Subjects;
 using CampusMate.Api.Persistence;
 
 namespace CampusMate.Api;
@@ -12,20 +13,28 @@ public static class DependencyInjection
         public IServiceCollection AddCampusMateServices(IConfiguration configuration)
         {
             services.AddHealthChecks().AddDbContextCheck<AppDbContext>();
-            
+
             services.AddAppDbContext(configuration);
 
             services.AddSingleton(TimeProvider.System);
             services.AddHttpContextAccessor();
-            services.AddScoped<CurrentUser>();
-            services.AddScoped<ICurrentUser>(provider => provider.GetRequiredService<CurrentUser>());
-            services.AddProblemDetails();
+
+            services
+                .AddScoped<CurrentUser>()
+                .AddScoped<ICurrentUser>(provider => provider.GetRequiredService<CurrentUser>());
+
             services.AddExceptionHandler<GlobalExceptionHandler>();
+
+            services
+                .AddIdentityModule(configuration)
+                .AddFocusModule()
+                .AddSubjectCatalogModule();
+
+            services.AddAuthentication();
             services.AddAuthorizationBuilder().AddPolicy(CurrentUser.Policy, policy => policy
                 .RequireAuthenticatedUser().RequireAssertion(context => CurrentUser.GetId(context.User).HasValue));
 
-            services.AddIdentityModule(configuration);
-            services.AddFocusModule();
+            services.AddProblemDetails();
 
             return services;
         }

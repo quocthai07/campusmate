@@ -15,6 +15,8 @@ public class FocusSession : IUserOwned
 
     public static FocusSession Record(Guid id, Guid userId, int minutes, int points, DateTimeOffset startedAt, DateTimeOffset endedAt)
     {
+        if (id == Guid.Empty)
+            throw new ArgumentException("Session id is required.", nameof(id));
         FocusSettings.EnsureValid(minutes, points);
         if (endedAt - startedAt < TimeSpan.FromMinutes(minutes))
             throw new ArgumentException("The session ended before its full duration.", nameof(endedAt));

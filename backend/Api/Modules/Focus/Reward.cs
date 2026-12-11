@@ -1,9 +1,12 @@
+using System.ComponentModel.DataAnnotations;
 using CampusMate.Api.Common;
 
 namespace CampusMate.Api.Modules.Focus;
 
 public class Reward : IUserOwned
 {
+    public const int NameMaxLength = 200;
+
     public Guid Id { get; private set; }
     public Guid UserId { get; private set; }
     public string Name { get; private set; } = string.Empty;
@@ -24,7 +27,7 @@ public class Reward : IUserOwned
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(requiredPoints);
         if (ClaimedAt is not null && requiredPoints != RequiredPoints)
-            throw new InvalidOperationException("Required points cannot change after the reward is claimed.");
+            throw new ValidationException("Mốc đã tự thưởng nên không đổi được số điểm cần đạt.");
         Name = name.Trim();
         RequiredPoints = requiredPoints;
     }
@@ -36,7 +39,7 @@ public class Reward : IUserOwned
         if (ClaimedAt is not null)
             return;
         if (!IsUnlocked(totalPoints))
-            throw new InvalidOperationException("Not enough points to claim this reward.");
+            throw new ValidationException($"Chưa đủ điểm để tự thưởng, còn thiếu {RequiredPoints - totalPoints} điểm.");
         ClaimedAt = now.ToUniversalTime();
     }
 }

@@ -1,4 +1,6 @@
-﻿using CampusMate.Api.Modules.Identity;
+﻿using CampusMate.Api.Modules.Focus;
+using CampusMate.Api.Modules.Identity;
+using CampusMate.Api.Modules.Subjects;
 
 namespace CampusMate.Api;
 
@@ -8,7 +10,11 @@ public static class Endpoints
     {
         public IEndpointRouteBuilder MapEndpoints()
         {
-            app.MapIdentityEndpoints();
+            app
+                .MapIdentityEndpoints()
+                .MapFocusEndpoints()
+                .MapSubjectCatalogEndpoints()
+                .MapSubjectTimetableEndpoints();
 
             return app;
         }
