@@ -4,7 +4,7 @@ namespace CampusMate.Api.Modules.Subjects;
 
 public static class SubjectCatalogModule
 {
-    public static IServiceCollection AddSubjectCatalog(this IServiceCollection services)
+    public static IServiceCollection AddSubjectCatalogModule(this IServiceCollection services)
     {
         services.AddScoped<SubjectCatalogService>();
         return services.AddScoped<ISubjectReader>(sp => sp.GetRequiredService<SubjectCatalogService>());

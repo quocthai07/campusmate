@@ -10,7 +10,6 @@ using CampusMate.Api.Modules.Tasks;
 using CampusMate.Api.Persistence;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.Sqlite;
@@ -34,7 +33,7 @@ public sealed class SubjectCatalogEndpointTests
         builder.Services.AddHttpContextAccessor();
         builder.Services.AddScoped<CurrentUser>();
         builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(connection));
-        builder.Services.AddSubjectCatalog();
+        builder.Services.AddSubjectCatalogModule();
         builder.Services.AddAuthentication("CatalogTest").AddScheme<AuthenticationSchemeOptions, CatalogTestAuthentication>("CatalogTest", _ => { });
         builder.Services.AddAuthorizationBuilder().AddPolicy(CurrentUser.Policy, policy => policy
             .RequireAuthenticatedUser().RequireAssertion(context => CurrentUser.GetId(context.User).HasValue));

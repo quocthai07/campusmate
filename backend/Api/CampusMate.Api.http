@@ -1,6 +1,27 @@
-@CampusMate.Api_HostAddress = http://localhost:5146
+@host = http://localhost:5146
 
-GET {{CampusMate.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Đăng ký
+POST {{host}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Nguyen Van A",
+  "email": "a@example.com",
+  "password": "matkhau123"
+}
+
+### Đăng nhập: copy accessToken trong kết quả vào biến @token bên dưới
+POST {{host}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "a@example.com",
+  "password": "matkhau123"
+}
 
 ###
+@token = paste_access_token_here
+
+### Thông tin tài khoản đang đăng nhập
+GET {{host}}/api/v1/me
+Authorization: Bearer {{token}}
