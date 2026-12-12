@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type Props
 import { configureApiSession, setApiOnline } from '@/api/client';
 import { clearUserCache, setCacheNamespace } from '@/api/cache';
 import * as identity from '@/api/identity';
-import { clearReminders, refreshReminders } from '@/features/reminders/notifications';
+import { clearReminders, initializeReminders, refreshReminders, setReminderAccount } from '@/features/reminders/notifications';
 import { readSession, saveSession } from './session-storage';
 
 type Session = { ready: boolean; mode: 'signedOut' | 'live' | 'demo'; user: identity.User | null; isOnline: boolean;
@@ -25,30 +25,33 @@ export function SessionProvider({ children }: PropsWithChildren) {
     await saveSession(response);
     setCacheNamespace(`${process.env.EXPO_PUBLIC_API_URL ?? ''}:${response.user.id}`);
     configureApiSession(response.accessToken, () => { void signOut().catch(() => undefined); });
+    setReminderAccount(response.user.id);
     setState({ ready: true, mode: 'live', user: response.user });
-    void refreshReminders();
   }, [signOut]);
   useEffect(() => {
     let cancelled = false;
     void readSession().then(async session => {
       if (cancelled) return;
       if (session && Date.parse(session.expiresAt) > Date.now()) await accept(session);
-      else { await Promise.all([saveSession(null), clearUserCache()]); if (!cancelled) setState({ ready: true, mode: 'signedOut', user: null }); }
+      else await signOut();
     }).catch(() => { if (!cancelled) setState({ ready: true, mode: 'signedOut', user: null }); });
     return () => { cancelled = true; };
-  }, [accept]);
+  }, [accept, signOut]);
   useEffect(() => { setApiOnline(isOnline); }, [isOnline]);
   useEffect(() => {
     if (state.mode !== 'live') return;
+    void initializeReminders();
+    if (isOnline) void refreshReminders();
     const subscription = AppState.addEventListener('change', value => { if (value === 'active' && isOnline) void refreshReminders(); });
     return () => subscription.remove();
-  }, [state.mode, isOnline]);
+  }, [state.mode, state.user?.id, isOnline]);
   const value: Session = { ...state, isOnline, signOut,
     signIn: async (email, password) => accept(await identity.signIn(email, password)),
     register: async (name, email, password) => accept(await identity.register(name, email, password)),
     enterDemo: () => {
       if (!demoAllowed) return;
       configureApiSession(null); setCacheNamespace('demo');
+      void clearReminders().catch(() => undefined);
       setState({ ready: true, mode: 'demo', user: { id: 'demo', fullName: 'Nguyễn Hoàng Long', email: 'long@student.edu.vn', timeZoneId: 'Asia/Ho_Chi_Minh' } });
     },
   };

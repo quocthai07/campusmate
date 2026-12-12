@@ -8,7 +8,7 @@
 - UI hiện dùng Blue Study, Expo SDK 58, Expo Router và Inter. Nguồn token duy nhất là `mobile/src/theme/tokens.json`; script trong [docs/design](docs/design/README.md) đọc trực tiếp file này để tạo SVG. Không tạo bản sao token hoặc thêm bước đồng bộ.
 - Dùng `useTheme`, các token và component trong `mobile/src/components/ui`; không tạo bảng màu hoặc API client riêng cho từng màn hình.
 - Chia theo sáu module trong `features`: auth, subjects, tasks, reminders, materials, focus. Mọi HTTP đi qua `src/api`.
-- Kiểm tra endpoint và contract trong backend thật. Identity, Subjects và Focus đã có API; Tasks, Materials, Reminders chưa có endpoint. Dữ liệu mẫu phải được ghi nhãn và chỉ đọc; không báo lưu, cộng điểm hoặc đặt nhắc thành công giả.
+- Kiểm tra endpoint và contract trong backend thật. Identity, Subjects, Focus và Reminders đã có API. Tasks và Materials chưa có endpoint. Dữ liệu mẫu phải được ghi nhãn và chỉ đọc, với phản hồi giao diện khớp kết quả thực tế.
 - Giữ các chức năng Subjects đã có: CRUD, lịch theo giờ/tiết, VLE, nhân bản, lịch một buổi, xác nhận tác động khi xóa, lưới ngày/tuần.
 - Chạy `npm run typecheck`, `npm run lint`, `npm test` trong `mobile` trước khi bàn giao. Kiểm tra giao diện, trạng thái mất mạng và nội dung biểu mẫu khi lỗi.
 

@@ -2,7 +2,7 @@ using System.Security.Claims;
 
 namespace CampusMate.Api.Common;
 
-public sealed class CurrentUser(IHttpContextAccessor accessor) : ICurrentUser
+public sealed class CurrentUser(IHttpContextAccessor accessor)
 {
     /// <summary>Policy yêu cầu đã đăng nhập và token có UserId hợp lệ.</summary>
     public const string Policy = "CampusMateAccount";

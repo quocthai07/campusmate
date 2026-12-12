@@ -20,7 +20,7 @@ CampusMate là đồ án cuối kỳ môn Phát triển ứng dụng trên thi�
 - **Backend** dùng ASP.NET Core trên .NET 10. Kiến trúc thiết kế gồm sáu module trong một API, dùng EF Core và PostgreSQL. Máy chủ xử lý nghiệp vụ và lưu dữ liệu. API nghiệp vụ dùng tiền tố `/api/v1` theo thiết kế.
 - **Mobile** dùng React Native, Expo SDK 58, Expo Router và TypeScript, giao diện Blue Study và năm tab: Hôm nay, Lịch, Công việc, Môn học, Tập trung.
 
-Mã hiện tại đã gắn endpoint **Identity, Subjects và Focus**: đăng ký/đăng nhập email, môn học/lịch lặp và Pomodoro/điểm/mốc quà. API tự áp dụng migration sẵn có khi khởi động ở môi trường Development. **Tasks, Materials và Reminders chưa có endpoint nghiệp vụ**; giao diện mẫu của các phần này chỉ đọc và có nhãn demo. Chưa có contract nhắc từ máy chủ nên chưa thể khẳng định luồng đồng bộ/đặt nhắc đã hoạt động. Bảng phía trên là phạm vi yêu cầu, không phải bảng nghiệm thu đã hoàn tất.
+Mã hiện tại đã gắn endpoint **Identity, Subjects, Focus và Reminders**. Mobile lấy danh sách nhắc 14 ngày từ API và đặt thông báo cục bộ. **Tasks và Materials** vẫn dùng giao diện demo chỉ đọc do chưa có endpoint nghiệp vụ. API tự áp dụng migration sẵn có khi khởi động ở môi trường Development. Kết quả kiểm tra được ghi ở [VERIFICATION.md](docs/VERIFICATION.md).
 
 ```text
 campusmate/

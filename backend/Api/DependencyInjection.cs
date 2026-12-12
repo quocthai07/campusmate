@@ -1,7 +1,9 @@
 using CampusMate.Api.Common;
 using CampusMate.Api.Modules.Focus;
 using CampusMate.Api.Modules.Identity;
+using CampusMate.Api.Modules.Reminders;
 using CampusMate.Api.Modules.Subjects;
+using CampusMate.Api.Modules.Tasks;
 using CampusMate.Api.Persistence;
 
 namespace CampusMate.Api;
@@ -19,16 +21,16 @@ public static class DependencyInjection
             services.AddSingleton(TimeProvider.System);
             services.AddHttpContextAccessor();
 
-            services
-                .AddScoped<CurrentUser>()
-                .AddScoped<ICurrentUser>(provider => provider.GetRequiredService<CurrentUser>());
+            services.AddScoped<CurrentUser>();
 
             services.AddExceptionHandler<GlobalExceptionHandler>();
 
             services
                 .AddIdentityModule(configuration)
                 .AddFocusModule()
-                .AddSubjectCatalogModule();
+                .AddSubjectCatalogModule()
+                .AddTaskReader()
+                .AddReminderModule();
 
             services.AddAuthentication();
             services.AddAuthorizationBuilder().AddPolicy(CurrentUser.Policy, policy => policy

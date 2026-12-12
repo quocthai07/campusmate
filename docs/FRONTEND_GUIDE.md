@@ -15,7 +15,7 @@ Tài liệu này dành cho thành viên nhóm và AI làm giao diện trong `mob
 | Focus | Có cài đặt tập trung, ghi nhận phiên, tổng điểm và mốc quà. Chỉ cập nhật điểm/quà sau phản hồi máy chủ. |
 | Tasks | Chưa có endpoint nghiệp vụ trong backend hiện tại. Giao diện mẫu/demo là chỉ đọc và phải được ghi nhãn; biểu mẫu không báo đã lưu giả. |
 | Materials | Chưa có endpoint ghi chú/tài liệu. Không báo tải lên hoặc lưu ghi chú thành công. Giới hạn 10 MB là yêu cầu để tích hợp sau. |
-| Reminders | Chưa có hợp đồng/API danh sách nhắc. Chưa thể nghiệm thu đồng bộ và đặt nhắc đúng theo dữ liệu máy chủ. Việc cài `expo-notifications` không đồng nghĩa luồng này đã hoạt động. |
+| Reminders | Có `GET /api/v1/reminders?days=14` và luồng đặt thông báo cục bộ bằng `expo-notifications`. Các ca mất mạng và khởi động lại cần kiểm tra trên APK Android. |
 
 Các endpoint thực tế được gắn tại `backend/Api/Endpoints.cs`. Mọi thay đổi trạng thái tích hợp cần cập nhật bảng này và README; không coi một entity/database table là endpoint đã có.
 
@@ -125,8 +125,8 @@ Khi giao việc cho AI, nêu rõ màn hình/module, mã R/QT liên quan, hành v
 - Mỗi danh sách có bốn trạng thái R-38; offline là trạng thái kết nối bổ sung, không biến cache thành danh sách trống.
 - Offline hiển thị dữ liệu đã tải cùng thời điểm cập nhật khi có; khóa thêm, sửa, xóa. Giữ thời điểm lần tải thật, không đóng dấu thời gian mới chỉ vì đọc lại cache. Lưu lỗi giữ nội dung và cho Thử lại (DB-04, DB-06, R-39).
 - Native cất token trong SecureStore; cache dùng SQLite key-value. Web giữ token trong bộ nhớ, không persist vào localStorage; tải lại trang cần đăng nhập lại. Cache không phải nguồn dữ liệu gốc (R-41, spec §1.3).
-- Đăng xuất xóa token và dữ liệu đệm của tài khoản. Khi luồng nhắc được tích hợp, phải hủy nhắc đã đặt theo R-41; hiện tại chưa có danh sách nhắc từ server để xác minh luồng đồng bộ này.
-- Sau thay đổi công việc/lịch học phải tải lại nhắc; tải thành công rồi mới thay nhắc cũ (R-40). Đây là điều kiện tích hợp Reminders, chưa được coi là hoàn tất khi contract chưa có.
+- Đăng xuất xóa token, dữ liệu đệm và lịch thông báo nhắc đã đặt trên thiết bị (R-41).
+- Mobile tải nhắc khi khôi phục phiên, đưa ứng dụng lên màn hình, có mạng trở lại hoặc lưu thay đổi Subjects thành công. Danh sách đã đặt chỉ thay đổi sau khi nhận dữ liệu máy chủ thành công (R-40). Khi tích hợp thao tác ghi Tasks, gọi cập nhật nhắc sau phản hồi lưu thành công.
 
 ### Đăng nhập
 

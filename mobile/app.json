@@ -11,6 +11,7 @@
       "icon": "./assets/images/campusmate-icon.png"
     },
     "android": {
+      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"],
       "adaptiveIcon": {
         "backgroundColor": "#245BC1",
         "foregroundImage": "./assets/images/campusmate-adaptive.png"
@@ -31,6 +32,7 @@
           "imageWidth": 76
         }
       ],
+      "expo-notifications",
       "expo-secure-store",
       "expo-sqlite"
     ],
