@@ -19,4 +19,8 @@ public static class TaskQueries
         TaskItemStatus.InProgress => task => task.CompletedAt == null && task.ProgressPercent > 0,
         _ => task => task.CompletedAt == null && task.ProgressPercent == 0
     };
+
+    /// <summary>QT-12: tỉ lệ hoàn thành = số đã xong ÷ tổng số × 100, làm tròn đến số nguyên (2/3 = 67%).</summary>
+    public static int CompletionPercent(int completed, int total) =>
+        total <= 0 ? 0 : (int)Math.Round(completed * 100.0 / total, MidpointRounding.AwayFromZero);
 }

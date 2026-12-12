@@ -12,30 +12,78 @@ public sealed record CreateTaskRequest(
     DateOnly? DueDate,
     TimeOnly? DueTime)
 {
-    public const int MaxTitleLength = 200;
-    public const int MaxDescriptionLength = 2000;
+    public const int MaxTitleLength = TaskInput.MaxTitleLength;
+    public const int MaxDescriptionLength = TaskInput.MaxDescriptionLength;
+
+    public Dictionary<string, string[]> Validate() => TaskInput.Validate(Title, Description, Priority);
+
+    /// <summary>Mức ưu tiên đã đọc từ chuỗi; mặc định Medium khi không gửi. Gọi sau khi Validate() không có lỗi.</summary>
+    public TaskPriority GetPriority() => TaskInput.ParsePriority(Priority);
+}
+
+/// <summary>Sửa công việc: gửi lại đủ các trường như khi tạo; trường để trống sẽ bị xóa giá trị.</summary>
+public sealed record UpdateTaskRequest(
+    string? Title,
+    string? Description,
+    string? Priority,
+    Guid? SubjectId,
+    DateOnly? PlannedDate,
+    DateOnly? DueDate,
+    TimeOnly? DueTime)
+{
+    public Dictionary<string, string[]> Validate() => TaskInput.Validate(Title, Description, Priority);
+
+    /// <summary>Mức ưu tiên đã đọc từ chuỗi; mặc định Medium khi không gửi. Gọi sau khi Validate() không có lỗi.</summary>
+    public TaskPriority GetPriority() => TaskInput.ParsePriority(Priority);
+}
+
+/// <summary>TD-02: công việc không có việc con thì sinh viên tự chọn tiến độ, mỗi nấc 10%.</summary>
+public sealed record UpdateProgressRequest(int? ProgressPercent)
+{
+    public const int Step = 10;
 
     public Dictionary<string, string[]> Validate()
     {
         var errors = new Dictionary<string, string[]>();
 
-        if (string.IsNullOrWhiteSpace(Title))
+        if (ProgressPercent is null)
+            errors["progressPercent"] = [FieldErrorCodes.Required];
+        else if (ProgressPercent is < 0 or > 100 || ProgressPercent % Step != 0)
+            errors["progressPercent"] = [FieldErrorCodes.InvalidValue];
+
+        return errors;
+    }
+}
+
+/// <summary>TD-04, QT-12: tiến độ bài tập của một môn. Môn chưa có bài tập thì không có trong danh sách.</summary>
+public sealed record SubjectProgressResponse(Guid SubjectId, int TotalTasks, int CompletedTasks, int CompletionPercent);
+
+/// <summary>Kiểm tra định dạng dùng chung cho tạo và sửa công việc.</summary>
+public static class TaskInput
+{
+    public const int MaxTitleLength = 200;
+    public const int MaxDescriptionLength = 2000;
+
+    public static Dictionary<string, string[]> Validate(string? title, string? description, string? priority)
+    {
+        var errors = new Dictionary<string, string[]>();
+
+        if (string.IsNullOrWhiteSpace(title))
             errors["title"] = [FieldErrorCodes.Required];
-        else if (Title.Trim().Length > MaxTitleLength)
+        else if (title.Trim().Length > MaxTitleLength)
             errors["title"] = [FieldErrorCodes.TooLong];
 
-        if (Description?.Trim().Length > MaxDescriptionLength)
+        if (description?.Trim().Length > MaxDescriptionLength)
             errors["description"] = [FieldErrorCodes.TooLong];
 
-        if (Priority is not null && !TaskEnums.TryParse<TaskPriority>(Priority, out _))
+        if (priority is not null && !TaskEnums.TryParse<TaskPriority>(priority, out _))
             errors["priority"] = [FieldErrorCodes.InvalidValue];
 
         return errors;
     }
 
-    /// <summary>Mức ưu tiên đã đọc từ chuỗi; mặc định Medium khi không gửi. Gọi sau khi Validate() không có lỗi.</summary>
-    public TaskPriority GetPriority() =>
-        Priority is null ? TaskPriority.Medium : TaskEnums.Parse<TaskPriority>(Priority);
+    public static TaskPriority ParsePriority(string? priority) =>
+        priority is null ? TaskPriority.Medium : TaskEnums.Parse<TaskPriority>(priority);
 }
 
 public sealed record TaskListQuery(DateOnly? Date, TaskItemStatus? Status, Guid? SubjectId);
