@@ -16,6 +16,9 @@ public sealed class JwtOptions
     [Required, MinLength(32, ErrorMessage = "Jwt:SigningKey must be at least 32 characters.")]
     public string SigningKey { get; set; } = string.Empty;
 
-    [Range(1, 30)]
-    public int ExpiryDays { get; set; } = 7;
+    [Range(1, 60)]
+    public int AccessMinutes { get; set; } = 15;
+
+    [Range(1, 90)]
+    public int RefreshDays { get; set; } = 30;
 }

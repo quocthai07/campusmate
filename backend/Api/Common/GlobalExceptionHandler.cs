@@ -11,6 +11,14 @@ public sealed class GlobalExceptionHandler(IProblemDetailsService problemDetails
         {
             NotFoundException notFound => (StatusCodes.Status404NotFound, notFound.Code, notFound.Message),
             ConflictException conflict => (StatusCodes.Status409Conflict, conflict.Code, conflict.Message),
+            DomainException { Code: "invalid_google_token" or "invalid_refresh_token" } invalid =>
+                (StatusCodes.Status401Unauthorized, invalid.Code, invalid.Message),
+            DomainException { Code: "email_not_verified" } unverified =>
+                (StatusCodes.Status403Forbidden, unverified.Code, unverified.Message),
+            DomainException { Code: "rate_limited" } limited =>
+                (StatusCodes.Status429TooManyRequests, limited.Code, limited.Message),
+            DomainException { Code: "google_unavailable" or "email_unavailable" } unavailable =>
+                (StatusCodes.Status503ServiceUnavailable, unavailable.Code, unavailable.Message),
             DomainException domain => (StatusCodes.Status400BadRequest, domain.Code, domain.Message),
             BadHttpRequestException badRequest => (badRequest.StatusCode, "invalid_request_body", "The request body could not be read."),
             _ => null

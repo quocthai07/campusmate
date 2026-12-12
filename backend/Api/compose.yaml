@@ -5,6 +5,8 @@ services:
       dockerfile: Dockerfile
     env_file:
       - .env
+    environment:
+      Smtp__Host: ${Smtp__Host:-mailpit}
     ports:
       - 8080:8080
     healthcheck:
@@ -17,6 +19,13 @@ services:
       postgres:
         condition: service_healthy
     
+  mailpit:
+    image: axllent/mailpit:v1.27
+    profiles: ["dev-mail"]
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+
   postgres:
     image: postgres:19
     environment:

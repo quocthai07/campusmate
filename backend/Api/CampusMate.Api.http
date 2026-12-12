@@ -1,27 +1,101 @@
-@host = http://localhost:5146
+# Chạy trong Docker với profile dev-mail. Nếu chạy dotnet bằng profile http, đổi cổng thành 5146.
+# Xem ../../docs/IDENTITY_TESTING.md. Đọc mã tại http://localhost:8025 trên máy tính.
+# Đặt password, newPassword, verificationCode, resetCode và googleIdToken trong môi trường riêng của HTTP client.
+# Sau mỗi lần nhận phiên, cập nhật accessToken và refreshToken trong môi trường đó.
+# Không ghi mật khẩu, mã hoặc token thật vào file này.
+@host = http://localhost:8080
+@email = sinhvien@example.test
 
-### Đăng ký
+### Kiểm tra API và PostgreSQL
+GET {{host}}/health
+
+### Đăng ký. Mong đợi 201 và requiresEmailVerification = true
 POST {{host}}/api/v1/auth/register
 Content-Type: application/json
 
 {
-  "fullName": "Nguyen Van A",
-  "email": "a@example.com",
-  "password": "matkhau123"
+  "fullName": "Nguyễn Văn A",
+  "email": "{{email}}",
+  "password": "{{password}}"
 }
 
-### Đăng nhập: copy accessToken trong kết quả vào biến @token bên dưới
+### Gửi lại mã khi cần. Chờ ít nhất 60 giây từ lần gửi gần nhất
+POST {{host}}/api/v1/auth/resend-verification
+Content-Type: application/json
+
+{
+  "email": "{{email}}"
+}
+
+### Xác thực bằng mã 6 chữ số mới nhất để nhận phiên đầu tiên
+POST {{host}}/api/v1/auth/verify-email
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "code": "{{verificationCode}}"
+}
+
+### Đăng nhập bằng email đã xác thực
 POST {{host}}/api/v1/auth/login
 Content-Type: application/json
 
 {
-  "email": "a@example.com",
-  "password": "matkhau123"
+  "email": "{{email}}",
+  "password": "{{password}}"
 }
 
-###
-@token = paste_access_token_here
-
-### Thông tin tài khoản đang đăng nhập
+### Đọc hồ sơ của phiên hiện tại
 GET {{host}}/api/v1/me
-Authorization: Bearer {{token}}
+Authorization: Bearer {{accessToken}}
+
+### Làm mới một lần. Lưu cặp token mới trước khi gọi logout
+POST {{host}}/api/v1/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### Đăng xuất. Dùng lại access token của phiên này tại /me phải nhận 401
+POST {{host}}/api/v1/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### Yêu cầu đặt lại mật khẩu. Mong đợi 204
+POST {{host}}/api/v1/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "{{email}}"
+}
+
+### Đặt lại mật khẩu bằng mã trong thư đặt lại mật khẩu. Mong đợi 204
+POST {{host}}/api/v1/auth/reset-password
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "code": "{{resetCode}}",
+  "newPassword": "{{newPassword}}"
+}
+
+### Đăng nhập lại sau khi đặt mật khẩu
+POST {{host}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{newPassword}}"
+}
+
+### Google tùy chọn. Dùng ID token có audience khớp Google__WebClientId
+POST {{host}}/api/v1/auth/google
+Content-Type: application/json
+
+{
+  "idToken": "{{googleIdToken}}"
+}

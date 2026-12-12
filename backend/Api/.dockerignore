@@ -1,3 +1,6 @@
 **/[Bb]in/
 **/[Oo]bj/
 **/*.env
+**/.pgpass
+**/http-client.private.env.json
+**/*.http.user

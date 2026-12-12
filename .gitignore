@@ -5,6 +5,7 @@
 
 # dotenv files
 .env
+http-client.private.env.json
 
 # postgres password file
 .pgpass

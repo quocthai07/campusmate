@@ -2,7 +2,7 @@
 
 API của ứng dụng CampusMate, viết bằng ASP.NET Core (.NET 10) và PostgreSQL. Toàn bộ backend nằm trong một project `CampusMate.Api`, chia module theo thư mục.
 
-> README này đối chiếu mã nguồn ngày 11/12/2026. Ai đổi cách cấu hình hoặc cách chạy thì sửa luôn file này.
+> Khi thay đổi cấu hình hoặc cách chạy, cập nhật hướng dẫn này cùng mã nguồn.
 
 ## 1. Trạng thái hiện tại
 
@@ -10,14 +10,14 @@ API của ứng dụng CampusMate, viết bằng ASP.NET Core (.NET 10) và Post
 
 - `GET /health`: kiểm tra API và kết nối tới PostgreSQL.
 - `GET /openapi/v1.json`: tài liệu OpenAPI (chỉ ở môi trường Development).
-- Khi chạy ở Development, API tự áp migration `Initialize` và tạo 9 bảng: `User`, `Subject`, `ClassSchedule`, `TaskItem`, `Note`, `Document`, `FocusSettings`, `FocusSession`, `Reward`.
-- Identity: `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET /api/v1/me`; dùng JWT và kiểm tra người dùng hiện tại.
+- Khi chạy ở Development, API tự áp dụng các migration. `Initialize` tạo 9 bảng. `IdentitySessionsAndEmailVerification` cập nhật `User` và thêm `EmailChallenge`, `LoginSession`. Tổng cộng có 11 bảng nghiệp vụ, ngoài bảng lịch sử EF Core.
+- Identity hỗ trợ đăng ký, xác thực email, đăng nhập bằng mật khẩu hoặc Google, đặt lại mật khẩu, làm mới phiên, đăng xuất và đọc hồ sơ. Xem [hướng dẫn thử API và máy ảo Android](../docs/IDENTITY_TESTING.md) cùng [các request mẫu](Api/CampusMate.Api.http).
 - Subjects: danh sách/chi tiết/thêm/sửa/xóa môn, ảnh hưởng khi xóa, lịch lặp theo môn và `GET /api/v1/sessions` cho buổi học. Có test API Subjects và quy tắc sinh lịch.
 - Focus: cài đặt thời lượng/điểm, ghi nhận phiên, tổng điểm, quản lý và xác nhận mốc quà. Các endpoint đã được gắn qua `Endpoints.cs`, service đã có triển khai.
 
 **Chưa có endpoint nghiệp vụ**
 
-- Tasks, Materials và Reminders. Việc đã có bảng/entity không đồng nghĩa đã có API để mobile gọi. Chưa có contract `/reminders` để hoàn tất luồng đồng bộ/đặt nhắc.
+- Materials và Reminders. Chưa có contract `/reminders` để hoàn tất luồng đồng bộ/đặt nhắc.
 - Chưa cấu hình CORS cho trình duyệt gọi khác origin. Mobile native có thể gọi API theo cấu hình mạng; bản web cần xử lý server/proxy riêng.
 
 Trạng thái trên nói về mã hiện có, không thay thế nghiệm thu endpoint với cấu hình PostgreSQL/JWT thật hoặc kiểm tra APK/điện thoại.
@@ -66,7 +66,7 @@ cp .pgpass.example .pgpass
 
 Rồi sửa hai file vừa tạo:
 
-- `.pgpass`: chỉ có một dòng, là mật khẩu PostgreSQL bạn tự đặt cho máy mình, ví dụ `campusmate123`.
+- `.pgpass` chứa một dòng duy nhất là mật khẩu PostgreSQL của máy bạn.
 - `.env`: sửa dòng `PGPASS=` thành **đúng mật khẩu đó**; đặt `Jwt__SigningKey` thành khóa ngẫu nhiên ít nhất 32 ký tự. Giữ cùng khóa giữa các lần chạy nếu muốn token đã cấp còn hiệu lực.
 
 Có thể tạo khóa bằng `openssl rand -base64 48`, hoặc bằng PowerShell:
@@ -81,7 +81,9 @@ Hai file này dùng để làm gì:
 
 - `.pgpass`: container Postgres đọc file này ở **lần khởi động đầu tiên** để tạo user `campus_mate_user` và database `campus_mate`.
 - `.env`: container backend đọc file này. `${PGPASS}` được thay vào chuỗi kết nối. `Host=postgres` là tên service trong `compose.yaml`, không phải `localhost`.
-- `Jwt__SigningKey`: khóa ký JWT, được kiểm tra khi API khởi động. Issuer, audience và thời hạn 7 ngày có mặc định trong `appsettings.json`; cần khớp khi triển khai.
+- `Jwt__SigningKey` dùng để ký JWT và bảo vệ mã OTP. Thời hạn mặc định trong `appsettings.json` là 15 phút cho access token và 30 ngày cho phiên có thể làm mới. Mỗi lần gọi `POST /api/v1/auth/refresh` thành công, hãy thay cả hai token bằng cặp mới. Hạn cuối của phiên giữ nguyên.
+- Khi phát triển bằng Docker, giữ `Smtp__Host=mailpit`, `Smtp__Port=1025`, `Smtp__EnableSsl=false` và địa chỉ gửi trong `.env.example`. Khi gửi thư thật, cấu hình `Smtp__Host`, `Smtp__Port` (thường là 587), `Smtp__EnableSsl=true` để dùng STARTTLS, `Smtp__From` và cặp `Smtp__Username`, `Smtp__Password` nếu nhà cung cấp yêu cầu.
+- Để bật đăng nhập Google trên Android, điền cùng OAuth client ID loại Web vào `Google__WebClientId` của backend và `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` của mobile. Phần này cần bản dựng Android có thư viện Google gốc. Các luồng email chạy độc lập với cấu hình Google.
 
 Lưu ý:
 
@@ -95,8 +97,8 @@ Dành cho người làm mobile hoặc ai chỉ cần có API để gọi. Không
 
 ```bash
 cd backend/Api
-docker compose up -d --build
-docker compose ps
+docker compose -p campusmate-dev --profile dev-mail up -d --build
+docker compose -p campusmate-dev --profile dev-mail ps
 ```
 
 Chờ đến khi cả `postgres` và `backend` đều báo `healthy`, rồi kiểm tra:
@@ -105,24 +107,25 @@ Chờ đến khi cả `postgres` và `backend` đều báo `healthy`, rồi ki�
 curl http://localhost:8080/health
 ```
 
-Kết quả đúng là `Healthy`.
+Kết quả đúng là `Healthy`. Trên máy tính, mở [Mailpit](http://localhost:8025) để đọc mã OTP 6 chữ số sau khi đăng ký hoặc chọn quên mật khẩu. Thư thử nghiệm chỉ xuất hiện trong Mailpit.
+
+Tên dự án Compose `campusmate-dev` xác định container và volume PostgreSQL. Khi dùng lại dữ liệu sẵn có, thay `campusmate-dev` bằng đúng tên dự án Compose đã tạo volume đó trong mọi lệnh.
 
 - Lần đầu build sẽ lâu vì phải tải image .NET và Postgres.
 - `.env` đặt `ASPNETCORE_ENVIRONMENT=Development`, nên container tự migrate và có `http://localhost:8080/openapi/v1.json`.
-- Sau mỗi lần `git pull` có code backend mới, chạy lại `docker compose up -d --build`.
-- Xem log: `docker compose logs -f backend`
-- Dừng và giữ dữ liệu: `docker compose down`
-- Dừng và **xóa sạch database**: `docker compose down -v`
+- Sau mỗi lần `git pull` có code backend mới, chạy lại `docker compose -p campusmate-dev --profile dev-mail up -d --build`.
+- Xem log bằng `docker compose -p campusmate-dev logs -f backend`.
+- Dừng và giữ dữ liệu bằng `docker compose -p campusmate-dev --profile dev-mail down`.
 
-## 6. Cách B: chạy API bằng dotnet, chỉ Postgres trong Docker
+## 6. Cách B: chạy API bằng dotnet, PostgreSQL và Mailpit trong Docker
 
 Dành cho người viết backend, để chạy nhanh và debug trong Rider hoặc VS Code.
 
-**Bước 1.** Bật Postgres:
+**Bước 1.** Khởi động hai dịch vụ phụ trợ. Khi chạy trực tiếp trên máy ở Development, API mặc định gửi thư tới Mailpit qua `127.0.0.1:1025`.
 
 ```bash
 cd backend/Api
-docker compose up -d postgres
+docker compose -p campusmate-dev --profile dev-mail up -d postgres mailpit
 ```
 
 **Bước 2.** Đặt chuỗi kết nối và khóa JWT trong cùng terminal chạy API. `appsettings.json` chỉ có mật khẩu giả và chưa ghi `Database=`, nên hãy ghi đè bằng biến môi trường, đừng sửa file. `dotnet run` không tự lấy biến từ file `.env` của Docker.
@@ -177,12 +180,13 @@ Ghi chú:
 - Trên máy ảo Android, `localhost` là chính máy ảo, không phải máy tính của bạn. Phải dùng `10.0.2.2`.
 - Xem IP LAN bằng `ip addr` (Linux) hoặc `ipconfig` (Windows). Nếu điện thoại vẫn không gọi được, kiểm tra tường lửa có chặn cổng không.
 - HTTP chỉ dùng khi phát triển. APK bản release chặn HTTP, nên phải trỏ tới server HTTPS đã deploy.
-- `EXPO_PUBLIC_API_URL` phía mobile là địa chỉ gốc trong bảng, không thêm `/api/v1`. Đăng ký gửi `fullName`, `email`, `password`; đăng nhập gửi `email`, `password`. Dùng access token thật của Identity, không phụ thuộc phiên Development cố định.
+- `EXPO_PUBLIC_API_URL` phía mobile là địa chỉ gốc trong bảng, bỏ phần `/api/v1`. Đăng ký trả `201` kèm email chờ xác thực. Xác thực OTP thành công mới cấp phiên đăng nhập. Mã có hiệu lực 10 phút, dùng một lần. Mỗi lần gửi lại cách lần trước ít nhất 60 giây.
 - Backend chưa cấu hình CORS, nên trình duyệt web khác origin có thể bị chặn. Xem [hướng dẫn frontend](../docs/FRONTEND_GUIDE.md) để phân biệt xem UI demo và gọi API thật.
 
 ## 8. Migration
 
 - Ở Development, API tự áp migration mỗi lần khởi động. Thành viên khác chỉ cần pull code về và chạy, không phải gõ lệnh migration.
+- Khi nâng cấp từ 9 bảng, giữ dữ liệu hiện có và áp dụng migration `20261212084932_IdentitySessionsAndEmailVerification`. Trong Production, áp dụng migration này trước khi chạy bản API mới. JWT cũ thiếu mã phiên và sẽ bị từ chối. Tài khoản email cũ cần đăng nhập lại, yêu cầu gửi mã xác thực, rồi nhập mã từ hộp thư để nhận phiên mới.
 - **Mỗi lúc chỉ một người tạo migration** (quy tắc R-23), tránh hai migration xung đột nhau.
 
 Người phụ trách migration làm như sau (dừng API trước):
@@ -201,7 +205,7 @@ dotnet ef migrations add <TenMigration> --output-dir Persistence/Migrations
 
 ```bash
 cd backend/Api
-docker compose exec postgres psql -U campus_mate_user -d campus_mate
+docker compose -p campusmate-dev exec postgres psql -U campus_mate_user -d campus_mate
 ```
 
 Trong `psql`:
@@ -231,6 +235,8 @@ Quy tắc viết mã đầy đủ có trong repository: [quy tắc triển khai]
 | Khởi động báo `Missing Postgres connection configuration.` | Không tìm thấy `ConnectionStrings:Postgres` ở đâu cả | Kiểm tra `.env` (khi chạy Docker) hoặc biến môi trường (khi chạy `dotnet run`). |
 | Container `postgres` tắt ngay, log nhắc tới `/var/lib/postgresql/18/docker` | Volume cũ do Postgres 18 tạo, còn image hiện tại là Postgres 19 | `docker compose down -v` rồi chạy lại (mất dữ liệu cũ). |
 | `Unable to configure HTTPS endpoint` khi chạy profile `https` | Máy chưa có chứng chỉ dev | Dùng `--launch-profile http`, hoặc chạy `dotnet dev-certs https --trust`. |
-| Gọi endpoint Tasks, Materials hoặc Reminders nhận 404 | Module chưa có endpoint nghiệp vụ (xem mục 1) | Chốt contract và gắn endpoint trước khi bật thao tác ghi trên mobile. |
+| Gọi endpoint Materials hoặc Reminders nhận 404 | Module chưa có endpoint nghiệp vụ (xem mục 1) | Chốt contract và gắn endpoint trước khi bật thao tác ghi trên mobile. |
+| `503 email_unavailable` | API chưa gửi được thư OTP | Kiểm tra profile `dev-mail`, cổng 1025 và tên máy SMTP. Dùng `mailpit` trong Compose và `127.0.0.1` khi chạy bằng dotnet trên máy. |
+| `403 email_not_verified` | Tài khoản đang chờ xác thực | Dùng `POST /api/v1/auth/resend-verification`, lấy mã mới nhất và gọi `POST /api/v1/auth/verify-email`. |
 | Khởi động lỗi `Jwt:SigningKey` | Thiếu khóa hoặc khóa dưới 32 ký tự | Đặt `Jwt__SigningKey` hợp lệ trong `.env` Docker hoặc biến môi trường của tiến trình `dotnet run`. |
 | App trên máy ảo Android báo `Network request failed` | App gọi `localhost` thay vì `10.0.2.2` | Xem mục 7. |
