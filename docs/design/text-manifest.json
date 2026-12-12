@@ -1,0 +1,1892 @@
+{
+  "01-hom-nay.svg": [
+    {
+      "text": "09:41",
+      "x": 20,
+      "baseline": 23,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Hôm nay",
+      "x": 41.2,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "Lịch",
+      "x": 123.6,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Công việc",
+      "x": 206.0,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Môn học",
+      "x": 288.4,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Tập trung",
+      "x": 370.8,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "CampusMate",
+      "x": 62,
+      "baseline": 71,
+      "fontSize": 20,
+      "fontWeight": 700,
+      "fill": "#162743"
+    },
+    {
+      "text": "Chào Long!",
+      "x": 20,
+      "baseline": 130,
+      "fontSize": 32,
+      "fontWeight": 700,
+      "fill": "#162743"
+    },
+    {
+      "text": "Thứ Năm, 10 tháng 12",
+      "x": 20,
+      "baseline": 156,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Thêm việc",
+      "x": 305.0,
+      "baseline": 137.0,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "ĐANG DIỄN RA",
+      "x": 40,
+      "baseline": 210,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#E8F0FF"
+    },
+    {
+      "text": "Ứng dụng di động",
+      "x": 40,
+      "baseline": 244,
+      "fontSize": 24,
+      "fontWeight": 600,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "09:00–11:30",
+      "x": 66,
+      "baseline": 277,
+      "fontSize": 14,
+      "fontWeight": 500,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "D301",
+      "x": 231,
+      "baseline": 277,
+      "fontSize": 14,
+      "fontWeight": 500,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "GV. Nguyễn Minh Anh",
+      "x": 40,
+      "baseline": 309,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#E8F0FF"
+    },
+    {
+      "text": "Việc cần ưu tiên",
+      "x": 20,
+      "baseline": 371,
+      "fontSize": 20,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Xem tất cả",
+      "x": 392,
+      "baseline": 369,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "Quá hạn",
+      "x": 46,
+      "baseline": 420,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#B42332"
+    },
+    {
+      "text": "Cơ sở dữ liệu",
+      "x": 376,
+      "baseline": 420,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Nộp báo cáo SQL",
+      "x": 36,
+      "baseline": 449,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Đang làm · 50%",
+      "x": 36,
+      "baseline": 475,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "09/12 · 23:59",
+      "x": 376,
+      "baseline": 475,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Đang làm",
+      "x": 46,
+      "baseline": 544,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#2E5CA2"
+    },
+    {
+      "text": "Ứng dụng di động",
+      "x": 376,
+      "baseline": 544,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Hoàn thiện giao diện CampusMate",
+      "x": 36,
+      "baseline": 573,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "60%",
+      "x": 36,
+      "baseline": 599,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Hạn 12/12 · 23:59",
+      "x": 376,
+      "baseline": 599,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Buổi tiếp theo",
+      "x": 20,
+      "baseline": 664,
+      "fontSize": 20,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Cơ sở dữ liệu",
+      "x": 100,
+      "baseline": 716,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "13:30–15:30 · Phòng C204",
+      "x": 100,
+      "baseline": 742,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    }
+  ],
+  "02-lich.svg": [
+    {
+      "text": "09:41",
+      "x": 20,
+      "baseline": 23,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Hôm nay",
+      "x": 41.2,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Lịch",
+      "x": 123.6,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "Công việc",
+      "x": 206.0,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Môn học",
+      "x": 288.4,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Tập trung",
+      "x": 370.8,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "CAMPUSMATE",
+      "x": 20,
+      "baseline": 67,
+      "fontSize": 12,
+      "fontWeight": 700,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "Lịch học",
+      "x": 20,
+      "baseline": 111,
+      "fontSize": 32,
+      "fontWeight": 700,
+      "fill": "#162743"
+    },
+    {
+      "text": "Tháng 12, 2026",
+      "x": 20,
+      "baseline": 145,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Ngày",
+      "x": 114,
+      "baseline": 210,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Tuần",
+      "x": 298,
+      "baseline": 210,
+      "fontSize": 14,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "T2",
+      "x": 44,
+      "baseline": 272,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "7",
+      "x": 44,
+      "baseline": 304,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "T3",
+      "x": 98,
+      "baseline": 272,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "8",
+      "x": 98,
+      "baseline": 304,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "T4",
+      "x": 152,
+      "baseline": 272,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "9",
+      "x": 152,
+      "baseline": 304,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "T5",
+      "x": 206,
+      "baseline": 272,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "10",
+      "x": 206,
+      "baseline": 304,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "T6",
+      "x": 260,
+      "baseline": 272,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "11",
+      "x": 260,
+      "baseline": 304,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "T7",
+      "x": 314,
+      "baseline": 272,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "12",
+      "x": 314,
+      "baseline": 304,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "CN",
+      "x": 368,
+      "baseline": 272,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "13",
+      "x": 368,
+      "baseline": 304,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Thứ Năm, 10/12",
+      "x": 20,
+      "baseline": 365,
+      "fontSize": 20,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "2 buổi học",
+      "x": 392,
+      "baseline": 363,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "09:00",
+      "x": 20,
+      "baseline": 416,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "11:30",
+      "x": 20,
+      "baseline": 524,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Phát triển ứng dụng",
+      "x": 104,
+      "baseline": 423,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "di động",
+      "x": 104,
+      "baseline": 448,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "D301 · 3 tín chỉ",
+      "x": 130,
+      "baseline": 479,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Đang học",
+      "x": 114,
+      "baseline": 516,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#206C50"
+    },
+    {
+      "text": "13:30",
+      "x": 20,
+      "baseline": 589,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "15:30",
+      "x": 20,
+      "baseline": 662,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Cơ sở dữ liệu",
+      "x": 104,
+      "baseline": 599,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "C204 · Trực tiếp",
+      "x": 130,
+      "baseline": 630,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "GV. Trần Quốc Huy",
+      "x": 104,
+      "baseline": 657,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Lịch học lặp hằng tuần",
+      "x": 20,
+      "baseline": 724,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Chạm một buổi để xem thông tin chi tiết.",
+      "x": 20,
+      "baseline": 748,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    }
+  ],
+  "03-cong-viec.svg": [
+    {
+      "text": "09:41",
+      "x": 20,
+      "baseline": 23,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Hôm nay",
+      "x": 41.2,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Lịch",
+      "x": 123.6,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Công việc",
+      "x": 206.0,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "Môn học",
+      "x": 288.4,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Tập trung",
+      "x": 370.8,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "CAMPUSMATE",
+      "x": 20,
+      "baseline": 67,
+      "fontSize": 12,
+      "fontWeight": 700,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "Công việc",
+      "x": 20,
+      "baseline": 111,
+      "fontSize": 32,
+      "fontWeight": 700,
+      "fill": "#162743"
+    },
+    {
+      "text": "Từng việc nhỏ, tiến thêm một chút.",
+      "x": 20,
+      "baseline": 145,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Tất cả ngày",
+      "x": 72,
+      "baseline": 207,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Tất cả",
+      "x": 63.5,
+      "baseline": 270,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "Chưa làm",
+      "x": 158.5,
+      "baseline": 270,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Đang làm",
+      "x": 253.5,
+      "baseline": 270,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Hoàn thành",
+      "x": 348.5,
+      "baseline": 270,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Quá hạn",
+      "x": 20,
+      "baseline": 326,
+      "fontSize": 20,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "1 việc",
+      "x": 122,
+      "baseline": 324,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#B42332"
+    },
+    {
+      "text": "Quá hạn",
+      "x": 46,
+      "baseline": 376,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#B42332"
+    },
+    {
+      "text": "Cơ sở dữ liệu",
+      "x": 376,
+      "baseline": 376,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Nộp báo cáo SQL",
+      "x": 36,
+      "baseline": 405,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Đang làm · 50%",
+      "x": 36,
+      "baseline": 431,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "09/12 · 23:59",
+      "x": 376,
+      "baseline": 431,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Hôm nay",
+      "x": 20,
+      "baseline": 495,
+      "fontSize": 20,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Thứ Năm, 10/12",
+      "x": 392,
+      "baseline": 493,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Đang làm",
+      "x": 46,
+      "baseline": 546,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#2E5CA2"
+    },
+    {
+      "text": "Ứng dụng di động",
+      "x": 376,
+      "baseline": 546,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Hoàn thiện giao diện CampusMate",
+      "x": 36,
+      "baseline": 575,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "60%",
+      "x": 36,
+      "baseline": 601,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Hạn 12/12 · 23:59",
+      "x": 376,
+      "baseline": 601,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Chưa làm",
+      "x": 46,
+      "baseline": 670,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#2E5CA2"
+    },
+    {
+      "text": "Cơ sở dữ liệu",
+      "x": 376,
+      "baseline": 670,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Ôn tập chương 4",
+      "x": 36,
+      "baseline": 699,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "0%",
+      "x": 36,
+      "baseline": 725,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Hạn hôm nay · 18:00",
+      "x": 376,
+      "baseline": 725,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    }
+  ],
+  "04-mon-hoc.svg": [
+    {
+      "text": "09:41",
+      "x": 20,
+      "baseline": 23,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Hôm nay",
+      "x": 41.2,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Lịch",
+      "x": 123.6,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Công việc",
+      "x": 206.0,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Môn học",
+      "x": 288.4,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "Tập trung",
+      "x": 370.8,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "CAMPUSMATE",
+      "x": 20,
+      "baseline": 67,
+      "fontSize": 12,
+      "fontWeight": 700,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "Môn học",
+      "x": 20,
+      "baseline": 111,
+      "fontSize": 32,
+      "fontWeight": 700,
+      "fill": "#162743"
+    },
+    {
+      "text": "4 môn học đang đồng hành cùng bạn.",
+      "x": 20,
+      "baseline": 145,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Phát triển ứng dụng",
+      "x": 94,
+      "baseline": 211,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "di động",
+      "x": 94,
+      "baseline": 233,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "2/5 bài tập hoàn thành",
+      "x": 36,
+      "baseline": 266,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "40%",
+      "x": 376,
+      "baseline": 266,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "Cơ sở dữ liệu",
+      "x": 94,
+      "baseline": 358,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "IT305 · 3 tín chỉ",
+      "x": 94,
+      "baseline": 380,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "1/3 bài tập hoàn thành",
+      "x": 36,
+      "baseline": 410,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "33%",
+      "x": 376,
+      "baseline": 410,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#176B83"
+    },
+    {
+      "text": "Công nghệ phần mềm",
+      "x": 94,
+      "baseline": 502,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "IT410 · 3 tín chỉ",
+      "x": 94,
+      "baseline": 524,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Chưa có bài tập",
+      "x": 36,
+      "baseline": 565,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Tiếng Anh chuyên ngành",
+      "x": 94,
+      "baseline": 646,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "EN302 · 2 tín chỉ",
+      "x": 94,
+      "baseline": 668,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "3/4 bài tập hoàn thành",
+      "x": 36,
+      "baseline": 698,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#52647D"
+    },
+    {
+      "text": "75%",
+      "x": 376,
+      "baseline": 698,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#956015"
+    }
+  ],
+  "05-tap-trung.svg": [
+    {
+      "text": "09:41",
+      "x": 20,
+      "baseline": 23,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Hôm nay",
+      "x": 41.2,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Lịch",
+      "x": 123.6,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Công việc",
+      "x": 206.0,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Môn học",
+      "x": 288.4,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Tập trung",
+      "x": 370.8,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "CAMPUSMATE",
+      "x": 20,
+      "baseline": 67,
+      "fontSize": 12,
+      "fontWeight": 700,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "Tập trung",
+      "x": 20,
+      "baseline": 111,
+      "fontSize": 32,
+      "fontWeight": 700,
+      "fill": "#162743"
+    },
+    {
+      "text": "Một khoảng yên, một bước tiến.",
+      "x": 20,
+      "baseline": 145,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "ĐIỂM TÍCH LŨY",
+      "x": 40,
+      "baseline": 203,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#59400B"
+    },
+    {
+      "text": "50",
+      "x": 40,
+      "baseline": 232,
+      "fontSize": 32,
+      "fontWeight": 700,
+      "fill": "#59400B"
+    },
+    {
+      "text": "điểm",
+      "x": 88,
+      "baseline": 230,
+      "fontSize": 14,
+      "fontWeight": 500,
+      "fill": "#59400B"
+    },
+    {
+      "text": "25:00",
+      "x": 206,
+      "baseline": 412,
+      "fontSize": 64,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Sẵn sàng cho một phiên mới",
+      "x": 206,
+      "baseline": 449,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "25 phút",
+      "x": 112,
+      "baseline": 572,
+      "fontSize": 14,
+      "fontWeight": 500,
+      "fill": "#162743"
+    },
+    {
+      "text": "+5 điểm",
+      "x": 250,
+      "baseline": 572,
+      "fontSize": 14,
+      "fontWeight": 500,
+      "fill": "#162743"
+    },
+    {
+      "text": "Bắt đầu tập trung",
+      "x": 162.5,
+      "baseline": 637.0,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "Chỉ nhận điểm khi hoàn tất phiên.",
+      "x": 206,
+      "baseline": 684,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Một ly cà phê",
+      "x": 76,
+      "baseline": 730,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Mốc 50 điểm · Đã mở",
+      "x": 76,
+      "baseline": 751,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#245BC1"
+    }
+  ],
+  "06-them-cong-viec.svg": [
+    {
+      "text": "09:41",
+      "x": 20,
+      "baseline": 23,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Thêm công việc",
+      "x": 76,
+      "baseline": 75,
+      "fontSize": 20,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Bắt đầu từ một việc nhỏ.",
+      "x": 20,
+      "baseline": 131,
+      "fontSize": 24,
+      "fontWeight": 700,
+      "fill": "#162743"
+    },
+    {
+      "text": "Tiêu đề *",
+      "x": 20,
+      "baseline": 174,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Hoàn thiện giao diện",
+      "x": 36,
+      "baseline": 217,
+      "fontSize": 16,
+      "fontWeight": 400,
+      "fill": "#162743"
+    },
+    {
+      "text": "CampusMate",
+      "x": 36,
+      "baseline": 242,
+      "fontSize": 16,
+      "fontWeight": 400,
+      "fill": "#162743"
+    },
+    {
+      "text": "Môn học",
+      "x": 20,
+      "baseline": 293,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Không bắt buộc",
+      "x": 392,
+      "baseline": 293,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Ứng dụng di động",
+      "x": 58,
+      "baseline": 338,
+      "fontSize": 16,
+      "fontWeight": 400,
+      "fill": "#162743"
+    },
+    {
+      "text": "Ngày dự định",
+      "x": 20,
+      "baseline": 395,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Hạn chót",
+      "x": 212,
+      "baseline": 395,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "10/12/2026",
+      "x": 32,
+      "baseline": 440,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#162743"
+    },
+    {
+      "text": "12/12/2026",
+      "x": 224,
+      "baseline": 440,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#162743"
+    },
+    {
+      "text": "Ngày bạn muốn làm",
+      "x": 20,
+      "baseline": 483,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Ngày cần hoàn tất",
+      "x": 212,
+      "baseline": 483,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Giờ hạn chót (tuỳ chọn)",
+      "x": 20,
+      "baseline": 522,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "23:59",
+      "x": 36,
+      "baseline": 567,
+      "fontSize": 16,
+      "fontWeight": 400,
+      "fill": "#162743"
+    },
+    {
+      "text": "Mức ưu tiên",
+      "x": 20,
+      "baseline": 623,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Thấp",
+      "x": 78,
+      "baseline": 668,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Trung bình",
+      "x": 206,
+      "baseline": 668,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Cao",
+      "x": 334,
+      "baseline": 668,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#8A4D0B"
+    },
+    {
+      "text": "Nhắc trước hạn 1 ngày và 2 giờ.",
+      "x": 46,
+      "baseline": 724,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Ngày và giờ theo múi giờ Việt Nam.",
+      "x": 20,
+      "baseline": 750,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Lưu công việc",
+      "x": 175.0,
+      "baseline": 827.0,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#FFFFFF"
+    }
+  ],
+  "07-hom-nay-dark.svg": [
+    {
+      "text": "09:41",
+      "x": 20,
+      "baseline": 23,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#EDF3FF"
+    },
+    {
+      "text": "Hôm nay",
+      "x": 41.2,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#A7C7FF"
+    },
+    {
+      "text": "Lịch",
+      "x": 123.6,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "Công việc",
+      "x": 206.0,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "Môn học",
+      "x": 288.4,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "Tập trung",
+      "x": 370.8,
+      "baseline": 851,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "CampusMate",
+      "x": 62,
+      "baseline": 71,
+      "fontSize": 20,
+      "fontWeight": 700,
+      "fill": "#EDF3FF"
+    },
+    {
+      "text": "Chào Long!",
+      "x": 20,
+      "baseline": 130,
+      "fontSize": 32,
+      "fontWeight": 700,
+      "fill": "#EDF3FF"
+    },
+    {
+      "text": "Thứ Năm, 10 tháng 12",
+      "x": 20,
+      "baseline": 156,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "Thêm việc",
+      "x": 305.0,
+      "baseline": 137.0,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#102E5E"
+    },
+    {
+      "text": "ĐANG DIỄN RA",
+      "x": 40,
+      "baseline": 210,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "Ứng dụng di động",
+      "x": 40,
+      "baseline": 244,
+      "fontSize": 24,
+      "fontWeight": 600,
+      "fill": "#EDF3FF"
+    },
+    {
+      "text": "09:00–11:30",
+      "x": 66,
+      "baseline": 277,
+      "fontSize": 14,
+      "fontWeight": 500,
+      "fill": "#EDF3FF"
+    },
+    {
+      "text": "D301",
+      "x": 231,
+      "baseline": 277,
+      "fontSize": 14,
+      "fontWeight": 500,
+      "fill": "#EDF3FF"
+    },
+    {
+      "text": "GV. Nguyễn Minh Anh",
+      "x": 40,
+      "baseline": 309,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "Việc cần ưu tiên",
+      "x": 20,
+      "baseline": 371,
+      "fontSize": 20,
+      "fontWeight": 600,
+      "fill": "#EDF3FF"
+    },
+    {
+      "text": "Xem tất cả",
+      "x": 392,
+      "baseline": 369,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#A7C7FF"
+    },
+    {
+      "text": "Quá hạn",
+      "x": 46,
+      "baseline": 420,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#FFB5BC"
+    },
+    {
+      "text": "Cơ sở dữ liệu",
+      "x": 376,
+      "baseline": 420,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "Nộp báo cáo SQL",
+      "x": 36,
+      "baseline": 449,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#EDF3FF"
+    },
+    {
+      "text": "Đang làm · 50%",
+      "x": 36,
+      "baseline": 475,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "09/12 · 23:59",
+      "x": 376,
+      "baseline": 475,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "Đang làm",
+      "x": 46,
+      "baseline": 544,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#ABC8FF"
+    },
+    {
+      "text": "Ứng dụng di động",
+      "x": 376,
+      "baseline": 544,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "Hoàn thiện giao diện CampusMate",
+      "x": 36,
+      "baseline": 573,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#EDF3FF"
+    },
+    {
+      "text": "60%",
+      "x": 36,
+      "baseline": 599,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "Hạn 12/12 · 23:59",
+      "x": 376,
+      "baseline": 599,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#B4C3D9"
+    },
+    {
+      "text": "Buổi tiếp theo",
+      "x": 20,
+      "baseline": 664,
+      "fontSize": 20,
+      "fontWeight": 600,
+      "fill": "#EDF3FF"
+    },
+    {
+      "text": "Cơ sở dữ liệu",
+      "x": 100,
+      "baseline": 716,
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fill": "#EDF3FF"
+    },
+    {
+      "text": "13:30–15:30 · Phòng C204",
+      "x": 100,
+      "baseline": 742,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#B4C3D9"
+    }
+  ],
+  "08-chi-tiet-mon.svg": [
+    {
+      "text": "09:41",
+      "x": 20,
+      "baseline": 23,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Chi tiết môn",
+      "x": 76,
+      "baseline": 75,
+      "fontSize": 20,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "IT402 · 3 TÍN CHỈ",
+      "x": 40,
+      "baseline": 138,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#E8F0FF"
+    },
+    {
+      "text": "Phát triển ứng dụng",
+      "x": 40,
+      "baseline": 174,
+      "fontSize": 24,
+      "fontWeight": 700,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "di động",
+      "x": 40,
+      "baseline": 204,
+      "fontSize": 24,
+      "fontWeight": 700,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "GV. Nguyễn Minh Anh",
+      "x": 40,
+      "baseline": 236,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "2/5 bài tập hoàn thành · 40%",
+      "x": 372,
+      "baseline": 258,
+      "fontSize": 12,
+      "fontWeight": 500,
+      "fill": "#E8F0FF"
+    },
+    {
+      "text": "Lịch học",
+      "x": 63.5,
+      "baseline": 326,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Bài tập",
+      "x": 158.5,
+      "baseline": 326,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Tài liệu",
+      "x": 253.5,
+      "baseline": 326,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "Ghi chú",
+      "x": 348.5,
+      "baseline": 326,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Tài liệu môn học",
+      "x": 20,
+      "baseline": 383,
+      "fontSize": 20,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "Mỗi tệp tối đa 10 MB.",
+      "x": 20,
+      "baseline": 410,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Tải tài liệu lên",
+      "x": 174.5,
+      "baseline": 465.0,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "Đặc tả CampusMate.pdf",
+      "x": 94,
+      "baseline": 547,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "PDF · 1,2 MB · 10/12/2026",
+      "x": 94,
+      "baseline": 574,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Bài giảng tuần 12.pptx",
+      "x": 94,
+      "baseline": 659,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "PPTX · 2,8 MB · 08/12/2026",
+      "x": 94,
+      "baseline": 686,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Tệp được lưu trên máy chủ.",
+      "x": 20,
+      "baseline": 761,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Có thể mở và tải lại khi có mạng.",
+      "x": 20,
+      "baseline": 785,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    }
+  ],
+  "09-dang-nhap.svg": [
+    {
+      "text": "09:41",
+      "x": 20,
+      "baseline": 23,
+      "fontSize": 12,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "CampusMate",
+      "x": 72,
+      "baseline": 80,
+      "fontSize": 24,
+      "fontWeight": 700,
+      "fill": "#162743"
+    },
+    {
+      "text": "Việc học gọn hơn.",
+      "x": 20,
+      "baseline": 153,
+      "fontSize": 32,
+      "fontWeight": 700,
+      "fill": "#162743"
+    },
+    {
+      "text": "Mỗi ngày nhẹ hơn.",
+      "x": 20,
+      "baseline": 195,
+      "fontSize": 32,
+      "fontWeight": 700,
+      "fill": "#162743"
+    },
+    {
+      "text": "Lịch học, bài tập và thời gian tập trung.",
+      "x": 20,
+      "baseline": 227,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Email",
+      "x": 20,
+      "baseline": 419,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "long@student.edu.vn",
+      "x": 72,
+      "baseline": 465,
+      "fontSize": 16,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Mật khẩu",
+      "x": 20,
+      "baseline": 523,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#162743"
+    },
+    {
+      "text": "••••••••••",
+      "x": 72,
+      "baseline": 570,
+      "fontSize": 16,
+      "fontWeight": 400,
+      "fill": "#162743"
+    },
+    {
+      "text": "Đăng nhập",
+      "x": 170.0,
+      "baseline": 651.0,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#FFFFFF"
+    },
+    {
+      "text": "Chưa có tài khoản?",
+      "x": 206,
+      "baseline": 718,
+      "fontSize": 14,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    },
+    {
+      "text": "Đăng ký",
+      "x": 206,
+      "baseline": 750,
+      "fontSize": 14,
+      "fontWeight": 600,
+      "fill": "#245BC1"
+    },
+    {
+      "text": "Chỉ một nơi cho việc học của bạn.",
+      "x": 206,
+      "baseline": 827,
+      "fontSize": 12,
+      "fontWeight": 400,
+      "fill": "#52647D"
+    }
+  ]
+}

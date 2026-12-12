@@ -1,0 +1,287 @@
+{
+  "svgFiles": 12,
+  "contrastPairs": [
+    {
+      "mode": "light",
+      "foreground": "text",
+      "background": "background",
+      "ratio": 13.92,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "text",
+      "background": "surface",
+      "ratio": 14.94,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "text",
+      "background": "surfaceSecondary",
+      "ratio": 13.17,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "textSecondary",
+      "background": "background",
+      "ratio": 5.62,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "textSecondary",
+      "background": "surface",
+      "ratio": 6.04,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "textSecondary",
+      "background": "surfaceSecondary",
+      "ratio": 5.32,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "textMuted",
+      "background": "background",
+      "ratio": 4.99,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "textMuted",
+      "background": "surface",
+      "ratio": 5.35,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "textMuted",
+      "background": "surfaceSecondary",
+      "ratio": 4.72,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "onPrimary",
+      "background": "primary",
+      "ratio": 6.28,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "onPrimary",
+      "background": "primaryPressed",
+      "ratio": 9.03,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "primary",
+      "background": "primarySubtle",
+      "ratio": 5.49,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "onAccent",
+      "background": "accent",
+      "ratio": 6.0,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "accentText",
+      "background": "accentSurface",
+      "ratio": 8.86,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "success",
+      "background": "successSurface",
+      "ratio": 5.47,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "warning",
+      "background": "warningSurface",
+      "ratio": 6.02,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "error",
+      "background": "errorSurface",
+      "ratio": 5.7,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "info",
+      "background": "infoSurface",
+      "ratio": 5.85,
+      "minimum": 4.5
+    },
+    {
+      "mode": "light",
+      "foreground": "controlBorder",
+      "background": "surface",
+      "ratio": 3.3,
+      "minimum": 3
+    },
+    {
+      "mode": "light",
+      "foreground": "focusRing",
+      "background": "surface",
+      "ratio": 6.28,
+      "minimum": 3
+    },
+    {
+      "mode": "dark",
+      "foreground": "text",
+      "background": "background",
+      "ratio": 15.51,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "text",
+      "background": "surface",
+      "ratio": 13.32,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "text",
+      "background": "surfaceSecondary",
+      "ratio": 11.28,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "textSecondary",
+      "background": "background",
+      "ratio": 9.66,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "textSecondary",
+      "background": "surface",
+      "ratio": 8.29,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "textSecondary",
+      "background": "surfaceSecondary",
+      "ratio": 7.03,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "textMuted",
+      "background": "background",
+      "ratio": 8.18,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "textMuted",
+      "background": "surface",
+      "ratio": 7.03,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "textMuted",
+      "background": "surfaceSecondary",
+      "ratio": 5.95,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "onPrimary",
+      "background": "primary",
+      "ratio": 7.78,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "onPrimary",
+      "background": "primaryPressed",
+      "ratio": 6.46,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "primary",
+      "background": "primarySubtle",
+      "ratio": 7.1,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "onAccent",
+      "background": "accent",
+      "ratio": 6.0,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "accentText",
+      "background": "accentSurface",
+      "ratio": 8.23,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "success",
+      "background": "successSurface",
+      "ratio": 7.31,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "warning",
+      "background": "warningSurface",
+      "ratio": 8.23,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "error",
+      "background": "errorSurface",
+      "ratio": 7.88,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "info",
+      "background": "infoSurface",
+      "ratio": 7.45,
+      "minimum": 4.5
+    },
+    {
+      "mode": "dark",
+      "foreground": "controlBorder",
+      "background": "surface",
+      "ratio": 4.72,
+      "minimum": 3
+    },
+    {
+      "mode": "dark",
+      "foreground": "focusRing",
+      "background": "surface",
+      "ratio": 8.65,
+      "minimum": 3
+    }
+  ],
+  "errors": [],
+  "scope": "Static SVG/XML and selected semantic pairs; not an interactive app or Figma import test."
+}

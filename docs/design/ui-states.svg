@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1776" viewBox="0 0 1440 1776" role="img" aria-labelledby="states-title states-desc">
+<title id="states-title">CampusMate — Trạng thái giao diện</title>
+<desc id="states-desc">Các trạng thái tải, có dữ liệu, trống, lỗi, mất mạng, lưu thất bại, tải tệp, quyền thông báo, xác nhận hoàn thành và phần thưởng. Bản minh họa tĩnh, không giả lập tương tác.</desc>
+<rect x="0" y="0" width="1440" height="1776" rx="0" fill="#F4F7FC"/>
+<g id="states-001-header">
+<text x="48" y="50" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#245BC1">CAMPUSMATE / BLUE STUDY</text>
+<text x="48" y="98" font-family="Inter, Segoe UI, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#162743">Mỗi trạng thái đều có hướng đi</text>
+<text x="48" y="132" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#52647D">Nội dung rõ ràng, dữ liệu được giữ lại, hành động đúng ngữ cảnh.</text>
+<rect x="1056" y="44" width="336" height="40" rx="20" fill="#E8F0FF"/>
+<text x="1224" y="69" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#245BC1">THAM CHIẾU TRẠNG THÁI · ANDROID</text>
+</g>
+<g id="states-002-card-01">
+<rect x="48" y="176" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="72" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Đang tải dữ liệu</text>
+<text x="72" y="236" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Khung giữ chỗ giữ ổn định bố cục</text>
+<text x="456" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">01</text>
+<path d="M72 256h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="72" y="280" width="176" height="20" rx="6" fill="#ECF1F8"/>
+<rect x="72" y="324" width="384" height="60" rx="12" fill="#F4F7FC" stroke="#D9E2EF" stroke-width="1"/>
+<rect x="88" y="338" width="232" height="12" rx="4" fill="#E1E8F2"/>
+<rect x="88" y="360" width="160" height="10" rx="4" fill="#E1E8F2"/>
+<rect x="72" y="400" width="384" height="60" rx="12" fill="#F4F7FC" stroke="#D9E2EF" stroke-width="1"/>
+<rect x="88" y="414" width="232" height="12" rx="4" fill="#E1E8F2"/>
+<rect x="88" y="436" width="160" height="10" rx="4" fill="#E1E8F2"/>
+<text x="72" y="500" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Đang tải công việc…</text>
+</g>
+<g id="states-003-card-02">
+<rect x="504" y="176" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="528" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Có dữ liệu</text>
+<text x="528" y="236" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Nội dung thật thay khung giữ chỗ</text>
+<text x="912" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">02</text>
+<path d="M528 256h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="528" y="292" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#162743">2 việc cần làm hôm nay</text>
+<rect x="528" y="312" width="384" height="116" rx="16" fill="#F4F7FC" stroke="#D9E2EF" stroke-width="1"/>
+<text x="544" y="342" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#162743">Nộp báo cáo di động</text>
+<text x="544" y="368" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Hạn hôm nay · 17:00</text>
+<rect x="544" y="396" width="272" height="8" rx="4" fill="#ECF1F8"/>
+<rect x="544" y="396" width="163.2" height="8" rx="4" fill="#245BC1"/>
+<text x="896" y="404" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="end" fill="#245BC1">60%</text>
+<g id="states-004-badge-doing">
+<rect x="528" y="452" width="112" height="32" rx="16" fill="#EAF1FF"/>
+<text x="584.0" y="473" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#2E5CA2">Đang làm</text>
+</g>
+<text x="528" y="508" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Đã cập nhật từ máy chủ.</text>
+</g>
+<g id="states-005-card-03">
+<rect x="960" y="176" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="984" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Danh sách trống</text>
+<text x="984" y="236" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Giải thích ngắn và một hành động tiếp theo</text>
+<text x="1368" y="212" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">03</text>
+<path d="M984 256h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1140" y="280" width="72" height="64" rx="20" fill="#E8F0FF"/>
+<g id="states-006-icon-tasks">
+<g transform="translate(1164 300) scale(1.0)">
+<path d="M9 6h12M9 12h12M9 18h12" fill="none" stroke="#245BC1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="m3 6 1 1 2-3m-3 8 1 1 2-3m-3 8 1 1 2-3" fill="none" stroke="#245BC1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="1176" y="382" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#162743">Chưa có công việc</text>
+<text x="1176" y="414" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#52647D">Thêm việc đầu tiên để bắt đầu ngày học.</text>
+<g id="states-007-button-primary">
+<rect x="984" y="448" width="384" height="52" rx="16" fill="#245BC1"/>
+<g id="states-008-icon-plus">
+<g transform="translate(1004 462) scale(1.0)">
+<path d="M12 5v14M5 12h14" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="1186.0" y="480" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#FFFFFF">Thêm công việc</text>
+</g>
+</g>
+<g id="states-009-card-04">
+<rect x="48" y="552" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="72" y="588" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Không tải được dữ liệu</text>
+<text x="72" y="612" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Lỗi có cách khôi phục rõ ràng</text>
+<text x="456" y="588" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">04</text>
+<path d="M72 632h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="228" y="656" width="72" height="64" rx="20" fill="#FDECEE"/>
+<g id="states-010-icon-alert">
+<g transform="translate(252 676) scale(1.0)">
+<path d="M12 3 2 21h20L12 3Z" fill="none" stroke="#B42332" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 9v5M12 18v.1" fill="none" stroke="#B42332" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="264" y="758" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#162743">Chưa thể tải công việc</text>
+<text x="72" y="790" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Kiểm tra kết nối của bạn rồi thử lại.</text>
+<text x="72" y="812" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Dữ liệu đã lưu không bị thay đổi.</text>
+<g id="states-011-button-primary">
+<rect x="72" y="836" width="384" height="52" rx="16" fill="#245BC1"/>
+<g id="states-012-icon-refresh">
+<g transform="translate(92 850) scale(1.0)">
+<path d="M20 7v5h-5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4 17v-5h5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 8a8 8 0 0 1 13-3l2 2M4 17l2 2a8 8 0 0 0 13-3" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="274.0" y="868" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#FFFFFF">Thử lại</text>
+</g>
+</g>
+<g id="states-013-card-05">
+<rect x="504" y="552" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="528" y="588" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Mất mạng · chỉ xem</text>
+<text x="528" y="612" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Hiện dữ liệu đã tải, khóa thao tác thay đổi</text>
+<text x="912" y="588" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">05</text>
+<path d="M528 632h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="528" y="656" width="384" height="76" rx="12" fill="#FFF2D8"/>
+<g id="states-014-icon-cloud-off">
+<g transform="translate(544 672) scale(1.0)">
+<path d="m3 3 18 18" fill="none" stroke="#8A4D0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 6a6 6 0 0 1 10 4h1a4 4 0 0 1 2 7M6 10a4 4 0 0 0 0 8h10" fill="none" stroke="#8A4D0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="580" y="684" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#8A4D0B">Bạn đang ngoại tuyến</text>
+<text x="580" y="710" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#8A4D0B">Dữ liệu cũ · cập nhật lúc 08:42</text>
+<rect x="528" y="748" width="384" height="56" rx="12" fill="#F4F7FC" stroke="#D9E2EF" stroke-width="1"/>
+<text x="544" y="782" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#162743">Ôn chương 3 · Đang làm</text>
+<g id="states-015-button-disabled">
+<rect x="528" y="824" width="384" height="52" rx="16" fill="#E1E8F2"/>
+<text x="720.0" y="856" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#63738B">Thêm công việc</text>
+</g>
+</g>
+<g id="states-016-card-06">
+<rect x="960" y="552" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="984" y="588" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Lưu thất bại</text>
+<text x="984" y="612" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Giữ nguyên nội dung đã nhập để thử lại</text>
+<text x="1368" y="588" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">06</text>
+<path d="M984 632h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="984" y="664" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#162743">Tên công việc *</text>
+<rect x="984" y="680" width="384" height="52" rx="12" fill="#FFFFFF" stroke="#7C8FA9" stroke-width="1"/>
+<text x="1000" y="712" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#162743">Hoàn thiện báo cáo di động</text>
+<rect x="984" y="748" width="384" height="56" rx="12" fill="#FDECEE"/>
+<text x="1000" y="771" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#B42332">Chưa lưu được. Nội dung vẫn còn.</text>
+<text x="1000" y="793" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#B42332">Kiểm tra kết nối rồi thử lại.</text>
+<g id="states-017-button-secondary">
+<rect x="984" y="824" width="184" height="52" rx="16" fill="#FFFFFF" stroke="#7C8FA9" stroke-width="1"/>
+<text x="1076.0" y="856" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#245BC1">Tiếp tục sửa</text>
+</g>
+<g id="states-018-button-primary">
+<rect x="1184" y="824" width="184" height="52" rx="16" fill="#245BC1"/>
+<text x="1276.0" y="856" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#FFFFFF">Thử lưu lại</text>
+</g>
+</g>
+<g id="states-019-card-07">
+<rect x="48" y="928" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="72" y="964" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Đang tải tệp lên</text>
+<text x="72" y="988" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Chỉ nhận tệp nhỏ hơn hoặc bằng 10 MB</text>
+<text x="456" y="964" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">07</text>
+<path d="M72 1008h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="states-020-icon-file">
+<g transform="translate(72 1032) scale(1.0)">
+<path d="M14 2H5v20h14V7l-5-5Z" fill="none" stroke="#245BC1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 2v6h5M8 13h8M8 17h6" fill="none" stroke="#245BC1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="112" y="1050" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#162743">bai-giang-chuong-3.pdf</text>
+<text x="112" y="1078" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">3,2 MB · tối đa 10 MB / tệp</text>
+<text x="72" y="1132" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Đang tải lên</text>
+<text x="456" y="1132" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="end" fill="#245BC1">65%</text>
+<rect x="72" y="1148" width="384" height="8" rx="4" fill="#ECF1F8"/>
+<rect x="72" y="1148" width="249.60000000000002" height="8" rx="4" fill="#245BC1"/>
+<g id="states-021-button-secondary">
+<rect x="72" y="1200" width="384" height="52" rx="16" fill="#FFFFFF" stroke="#7C8FA9" stroke-width="1"/>
+<text x="264.0" y="1232" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#245BC1">Hủy tải lên</text>
+</g>
+</g>
+<g id="states-022-card-08">
+<rect x="504" y="928" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="528" y="964" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Tệp không hợp lệ</text>
+<text x="528" y="988" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Kiểm tra dung lượng trước khi tải lên</text>
+<text x="912" y="964" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">08</text>
+<path d="M528 1008h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="528" y="1032" width="384" height="76" rx="12" fill="#FDECEE"/>
+<g id="states-023-icon-file">
+<g transform="translate(544 1048) scale(1.0)">
+<path d="M14 2H5v20h14V7l-5-5Z" fill="none" stroke="#B42332" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 2v6h5M8 13h8M8 17h6" fill="none" stroke="#B42332" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="584" y="1060" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#162743">tai-lieu-tong-hop.pdf</text>
+<text x="584" y="1086" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#B42332">12 MB · vượt giới hạn 10 MB</text>
+<text x="528" y="1142" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Chọn tệp nhỏ hơn hoặc bằng 10 MB.</text>
+<text x="528" y="1164" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Tệp chưa được tải lên.</text>
+<g id="states-024-button-primary">
+<rect x="528" y="1200" width="384" height="52" rx="16" fill="#245BC1"/>
+<text x="720.0" y="1232" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#FFFFFF">Chọn tệp khác</text>
+</g>
+</g>
+<g id="states-025-card-09">
+<rect x="960" y="928" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="984" y="964" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Quyền thông báo bị từ chối</text>
+<text x="984" y="988" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Không chặn việc lưu công việc</text>
+<text x="1368" y="964" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">09</text>
+<path d="M984 1008h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1140" y="1032" width="72" height="64" rx="20" fill="#E8F0FF"/>
+<g id="states-026-icon-bell-off">
+<g transform="translate(1164 1052) scale(1.0)">
+<path d="m3 3 18 18" fill="none" stroke="#245BC1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 4a5 5 0 0 1 8 4v4l3 5h-2M6 6a5 5 0 0 0-1 3v4l-2 4h11M10 21h4" fill="none" stroke="#245BC1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="1176" y="1134" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#162743">Bạn chưa bật thông báo</text>
+<text x="984" y="1166" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Bạn vẫn lưu công việc được.</text>
+<text x="984" y="1188" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Bật thông báo để nhận nhắc đúng giờ.</text>
+<g id="states-027-button-primary">
+<rect x="984" y="1212" width="384" height="52" rx="16" fill="#245BC1"/>
+<text x="1176.0" y="1244" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#FFFFFF">Mở cài đặt</text>
+</g>
+</g>
+<g id="states-028-card-10">
+<rect x="48" y="1304" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="72" y="1340" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Xác nhận hoàn thành</text>
+<text x="72" y="1364" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Đạt 100% chưa tự đổi trạng thái</text>
+<text x="456" y="1340" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">10</text>
+<path d="M72 1384h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="1420" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Hoàn thành công việc này?</text>
+<text x="72" y="1452" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#162743">Báo cáo di động</text>
+<g id="states-029-badge-doing">
+<rect x="72" y="1472" width="112" height="32" rx="16" fill="#EAF1FF"/>
+<text x="128.0" y="1493" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#2E5CA2">Đang làm</text>
+</g>
+<text x="456" y="1494" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#245BC1">100%</text>
+<rect x="72" y="1520" width="384" height="8" rx="4" fill="#ECF1F8"/>
+<rect x="72" y="1520" width="384" height="8" rx="4" fill="#245BC1"/>
+<text x="72" y="1556" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Chỉ hoàn thành sau khi bạn xác nhận.</text>
+<g id="states-030-button-secondary">
+<rect x="72" y="1584" width="184" height="52" rx="16" fill="#FFFFFF" stroke="#7C8FA9" stroke-width="1"/>
+<text x="164.0" y="1616" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#245BC1">Để sau</text>
+</g>
+<g id="states-031-button-primary">
+<rect x="272" y="1584" width="184" height="52" rx="16" fill="#245BC1"/>
+<text x="364.0" y="1616" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#FFFFFF">Hoàn thành</text>
+</g>
+</g>
+<g id="states-032-card-11">
+<rect x="504" y="1304" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="528" y="1340" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Mốc quà đã mở</text>
+<text x="528" y="1364" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Đủ điểm mới mở hành động xác nhận</text>
+<text x="912" y="1340" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">11</text>
+<path d="M528 1384h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="states-033-badge-accent">
+<rect x="528" y="1404" width="88" height="32" rx="16" fill="#FFF4D5"/>
+<text x="572.0" y="1425" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#59400B">Đã mở</text>
+</g>
+<g id="states-034-icon-gift">
+<g transform="translate(864 1408) scale(1.0)">
+<path d="M3 8h18v4H3zM5 12v10h14V12M12 8v14" fill="none" stroke="#59400B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 8C4 8 4 1 8 2c3 0 4 6 4 6Zm0 0c8 0 8-7 4-6-3 0-4 6-4 6Z" fill="none" stroke="#59400B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="528" y="1472" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Một ly cà phê</text>
+<text x="528" y="1514" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#245BC1">50 / 50 điểm</text>
+<text x="528" y="1546" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Tổng điểm: 50 · không trừ khi tự thưởng</text>
+<g id="states-035-button-primary">
+<rect x="528" y="1584" width="384" height="52" rx="16" fill="#245BC1"/>
+<text x="720.0" y="1616" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#FFFFFF">Xác nhận đã tự thưởng</text>
+</g>
+</g>
+<g id="states-036-card-12">
+<rect x="960" y="1304" width="432" height="352" rx="20" fill="#FFFFFF" stroke="#D9E2EF" stroke-width="1"/>
+<text x="984" y="1340" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Mốc quà đã nhận</text>
+<text x="984" y="1364" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Ghi nhận một lần, không trừ tổng điểm</text>
+<text x="1368" y="1340" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5C6C82">12</text>
+<path d="M984 1384h384" fill="none" stroke="#D9E2EF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="states-037-badge-success">
+<rect x="984" y="1404" width="144" height="32" rx="16" fill="#E7F1EA"/>
+<text x="1056.0" y="1425" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#206C50">Đã tự thưởng</text>
+</g>
+<text x="984" y="1474" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#162743">Một ly cà phê</text>
+<text x="984" y="1516" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#245BC1">Tổng điểm vẫn là 50</text>
+<text x="984" y="1552" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#52647D">Còn 50 điểm tới mốc 100.</text>
+<g id="states-038-button-disabled">
+<rect x="984" y="1584" width="384" height="52" rx="16" fill="#E1E8F2"/>
+<text x="1176.0" y="1616" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#63738B">Đã nhận phần thưởng</text>
+</g>
+</g>
+<text x="48" y="1744" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#52647D">Minh họa trạng thái tĩnh · lỗi giữ dữ liệu nhập · thay đổi chỉ được lưu khi máy chủ xác nhận</text>
+<text x="1392" y="1744" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#52647D">SVG tĩnh · lớp vector có tên</text>
+</svg>

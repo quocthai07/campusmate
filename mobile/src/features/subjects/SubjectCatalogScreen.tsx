@@ -1,12 +1,15 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 
 import type {
   Schedule, ScheduleInput, Subject, SubjectCatalogClient, SubjectDeletionImpact, SubjectInput,
 } from '@/api/subjects/catalog';
+import { Colors, Fonts, Radius, Spacing, SubjectColors } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+import { AppModal as Modal } from '@/components/ui/app-ui';
 
 import { dayOfWeekForDate, displayDate, initialScheduleDates, normalizeScheduleDate, shiftDate } from './scheduleInput';
 import { lastSchoolPeriod, schoolPeriodRange, schoolPeriodSelection } from './weekGridLayout';
@@ -21,14 +24,17 @@ const weekdays = [
   ['Monday', 'Thứ Hai'], ['Tuesday', 'Thứ Ba'], ['Wednesday', 'Thứ Tư'],
   ['Thursday', 'Thứ Năm'], ['Friday', 'Thứ Sáu'], ['Saturday', 'Thứ Bảy'], ['Sunday', 'Chủ nhật'],
 ] as const;
-const colors = ['#2156BE', '#087E72', '#8A4CB0', '#A34D1D', '#AA355C'];
+const ReadOnlyContext = createContext(false);
+type AppColors = typeof Colors.light;
 
-export default function SubjectCatalogScreen({ client, onTimetableChanged, timeZone }: {
-  client: SubjectCatalogClient; onTimetableChanged?: () => void; timeZone?: string;
+export default function SubjectCatalogScreen({ client, onTimetableChanged, timeZone, readOnly = false }: {
+  client: SubjectCatalogClient; onTimetableChanged?: () => void; timeZone?: string; readOnly?: boolean;
 }) {
+  const styles = useStyles();
   const [page, setPage] = useState<Page>({ kind: 'subjects' });
 
   return (
+    <ReadOnlyContext.Provider value={readOnly}>
     <ScrollView style={styles.page} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       {page.kind === 'subjects' && (
         <SubjectList client={client} changed={onTimetableChanged} open={subject => setPage({ kind: 'schedules', subject })}
@@ -52,6 +58,7 @@ export default function SubjectCatalogScreen({ client, onTimetableChanged, timeZ
           timeZone={timeZone} close={() => setPage({ kind: 'schedules', subject: page.subject })} />
       )}
     </ScrollView>
+    </ReadOnlyContext.Provider>
   );
 }
 
@@ -97,11 +104,15 @@ function errorText(error: unknown) {
 function SubjectList({ client, open, edit, changed }: {
   client: SubjectCatalogClient; open: (subject: Subject) => void; edit: (subject?: Subject) => void; changed?: () => void;
 }) {
+  const styles = useStyles();
+  const theme = useTheme();
+  const readOnly = useContext(ReadOnlyContext);
   const list = useList(client.listSubjects);
   const action = useAction();
   const [pendingDeletion, setPendingDeletion] = useState<{ subject: Subject; impact: SubjectDeletionImpact }>();
 
   function previewDeletion(subject: Subject) {
+    if (readOnly) return;
     void action.run(async () => {
       const impact = await client.getSubjectDeletionImpact(subject.id);
       setPendingDeletion({ subject, impact });
@@ -113,6 +124,7 @@ function SubjectList({ client, open, edit, changed }: {
   }
 
   function deleteSubject(id: string) {
+    if (readOnly) return;
     dismissDeletion();
     void action.run(async () => {
       await client.deleteSubject(id);
@@ -123,21 +135,36 @@ function SubjectList({ client, open, edit, changed }: {
 
   return (
     <>
-      <Title>Môn học</Title>
-      <Action title="Thêm môn học" primary onPress={() => edit()} />
+      <View style={styles.headingRow}>
+        <Title>Môn học</Title>
+        <Action title="Thêm môn" label="Thêm môn học" primary mutation onPress={() => edit()} />
+      </View>
+      <View style={styles.listIntro}>
+        <Text style={styles.secondary}>{list.result?.items ? `${list.result.items.length} môn học đang đồng hành cùng bạn.` : 'Một nơi cho các môn học của bạn.'}</Text>
+        <Action title="Làm mới" onPress={list.refresh} />
+      </View>
       <ErrorMessage text={action.error} />
       <ListStatus result={list.result} empty="Chưa có môn học. Chọn Thêm môn học để bắt đầu." retry={list.refresh} />
       {list.result?.items?.map(subject => (
         <View key={subject.id} style={[styles.card, { borderLeftColor: subject.color }]}>
-          <Text style={styles.cardTitle}>{subject.name}</Text>
+          <Pressable accessibilityRole="button" accessibilityLabel={'Xem môn ' + subject.name}
+            onPress={() => open(subject)} style={({ pressed }) => [styles.subjectSummary, pressed && styles.pressed]}>
+            <View style={[styles.subjectMark, { backgroundColor: colorSurface(subject.color, theme.surface) }]}>
+              <Text style={[styles.subjectInitial, { color: theme.primary }]}>{subject.name.slice(0, 1).toLocaleUpperCase('vi-VN')}</Text>
+            </View>
+            <View style={styles.subjectCopy}>
+              <Text style={styles.cardTitle}>{subject.name}</Text>
+              <Text style={styles.secondary}>{[subject.code, subject.credits === null ? null : subject.credits + ' tín chỉ'].filter(Boolean).join(' · ') || 'Môn học của bạn'}</Text>
+            </View>
+          </Pressable>
           <Text style={styles.secondary}>
-            {[subject.code, subject.credits === null ? null : subject.credits + ' tín chỉ', subject.lecturer,
-              subject.scheduleCount + ' lịch học'].filter(Boolean).join('  ·  ')}
+            {[subject.lecturer, subject.scheduleCount + ' lịch học'].filter(Boolean).join(' · ')}
           </Text>
+          <Text style={styles.progressUnavailable}>Chưa có dữ liệu tiến độ</Text>
           <View style={styles.row}>
             <Action title="Lịch học" label={'Lịch học ' + subject.name} onPress={() => open(subject)} />
-            <Action title="Sửa môn" label={'Sửa môn ' + subject.name} onPress={() => edit(subject)} />
-            <Action title="Xóa môn" label={'Xóa môn ' + subject.name} danger disabled={action.busy} onPress={() => previewDeletion(subject)} />
+            <Action title="Sửa môn" label={'Sửa môn ' + subject.name} mutation onPress={() => edit(subject)} />
+            <Action title="Xóa môn" label={'Xóa môn ' + subject.name} mutation danger disabled={action.busy} onPress={() => previewDeletion(subject)} />
           </View>
         </View>
       ))}
@@ -155,7 +182,7 @@ function SubjectList({ client, open, edit, changed }: {
               </View>
               <View style={styles.row}>
                 <Action title="Hủy" onPress={dismissDeletion} />
-                <Action title="Xóa môn" danger onPress={() => deleteSubject(pendingDeletion.subject.id)} />
+                <Action title="Xóa môn" danger mutation onPress={() => deleteSubject(pendingDeletion.subject.id)} />
               </View>
             </ScrollView>
           </View>
@@ -169,11 +196,14 @@ function ScheduleList({ client, subject, back, edit, duplicate, editSubject, cha
   client: SubjectCatalogClient; subject: Subject; back: () => void;
   edit: (schedule?: Schedule) => void; duplicate: (schedule: Schedule) => void; editSubject: () => void; changed?: () => void;
 }) {
+  const styles = useStyles();
+  const readOnly = useContext(ReadOnlyContext);
   const load = useCallback((signal: AbortSignal) => client.listSchedules(subject.id, signal), [client, subject.id]);
   const list = useList(load);
   const action = useAction();
 
   function confirmDelete(schedule: Schedule) {
+    if (readOnly) return;
     Alert.alert('Xóa lịch học?',
       weekdayLabel(schedule.weekday) + ' · ' + compactTime(schedule.startsAt) + ' – ' + compactTime(schedule.endsAt)
       + '\n' + displayDate(schedule.startsOn) + ' đến ' + displayDate(schedule.endsOn)
@@ -192,8 +222,9 @@ function ScheduleList({ client, subject, back, edit, duplicate, editSubject, cha
       <Action title="Tất cả môn học" onPress={back} />
       <Title>{subject.name}</Title>
       <View style={styles.row}>
-        <Action title="Thêm lịch lặp" primary onPress={() => edit()} />
-        <Action title="Sửa môn" onPress={editSubject} />
+        <Action title="Thêm lịch lặp" primary mutation onPress={() => edit()} />
+        <Action title="Sửa môn" mutation onPress={editSubject} />
+        <Action title="Làm mới" onPress={list.refresh} />
       </View>
       <ErrorMessage text={action.error} />
       <ListStatus result={list.result} empty="Môn này chưa có lịch lặp." retry={list.refresh} />
@@ -206,9 +237,9 @@ function ScheduleList({ client, subject, back, edit, duplicate, editSubject, cha
             <Text style={styles.secondary}>{displayDate(schedule.startsOn)} đến {displayDate(schedule.endsOn)}</Text>
             <Text style={styles.secondary}>{isVleRoom(schedule.room) ? 'VLE · Ẩn mặc định' : (schedule.mode === 'online' ? 'Trực tuyến' : 'Trực tiếp') + (schedule.room ? ' · ' + schedule.room : '')}</Text>
             <View style={styles.row}>
-              <Action title="Sửa lịch" label={'Sửa lịch ' + day + ' ' + time} onPress={() => edit(schedule)} />
-              <Action title="Nhân bản" label={'Nhân bản lịch ' + day + ' ' + time} onPress={() => duplicate(schedule)} />
-              <Action title="Xóa lịch" label={'Xóa lịch ' + day + ' ' + time} danger disabled={action.busy} onPress={() => confirmDelete(schedule)} />
+              <Action title="Sửa lịch" label={'Sửa lịch ' + day + ' ' + time} mutation onPress={() => edit(schedule)} />
+              <Action title="Nhân bản" label={'Nhân bản lịch ' + day + ' ' + time} mutation onPress={() => duplicate(schedule)} />
+              <Action title="Xóa lịch" label={'Xóa lịch ' + day + ' ' + time} mutation danger disabled={action.busy} onPress={() => confirmDelete(schedule)} />
             </View>
           </View>
         );
@@ -220,14 +251,17 @@ function ScheduleList({ client, subject, back, edit, duplicate, editSubject, cha
 function SubjectEditor({ subject, client, cancel, saved }: {
   subject?: Subject; client: SubjectCatalogClient; cancel: () => void; saved: (subject: Subject) => void;
 }) {
+  const styles = useStyles();
+  const readOnly = useContext(ReadOnlyContext);
   const [name, setName] = useState(subject?.name ?? '');
-  const [color, setColor] = useState(subject?.color ?? colors[0]);
+  const [color, setColor] = useState(subject?.color ?? SubjectColors[0]);
   const [code, setCode] = useState(subject?.code ?? '');
   const [credits, setCredits] = useState(subject?.credits?.toString() ?? '');
   const [lecturer, setLecturer] = useState(subject?.lecturer ?? '');
   const action = useAction();
 
   function save() {
+    if (readOnly) return;
     if (!name.trim()) { action.setError('Nhập tên môn học.'); return; }
     if (credits.trim() && (!/^\d+$/.test(credits.trim()) || Number(credits) <= 0 || Number(credits) > 2147483647)) {
       action.setError('Số tín chỉ phải là số nguyên lớn hơn 0.'); return;
@@ -242,21 +276,21 @@ function SubjectEditor({ subject, client, cancel, saved }: {
   return (
     <>
       <Title>{subject ? 'Sửa môn học' : 'Thêm môn học'}</Title>
-      <Field label="Tên môn" value={name} change={setName} maxLength={100} />
+      <Field label="Tên môn *" value={name} change={setName} maxLength={100} />
       <Field label="Mã môn" value={code} change={setCode} maxLength={20} />
       <Field label="Số tín chỉ" value={credits} change={setCredits} numeric />
       <Field label="Giảng viên" value={lecturer} change={setLecturer} maxLength={100} />
       <Field label="Màu môn" value={color} change={setColor} placeholder="#RRGGBB" maxLength={7} />
       <View style={styles.row}>
-        {colors.map(value => (
+        {SubjectColors.map(value => (
           <Pressable key={value} accessibilityRole="button" accessibilityLabel={'Chọn màu ' + value}
-            accessibilityState={{ selected: value === color }} onPress={() => setColor(value)}
+            disabled={readOnly} accessibilityState={{ selected: value === color, disabled: readOnly }} onPress={() => setColor(value)}
             style={[styles.swatch, { backgroundColor: value }, color === value && styles.swatchSelected]} />
         ))}
       </View>
       <ErrorMessage text={action.error} />
       <View style={styles.row}>
-        <Action title={action.busy ? 'Đang lưu…' : 'Lưu môn'} primary disabled={action.busy} onPress={save} />
+        <Action title={action.busy ? 'Đang lưu…' : 'Lưu môn'} primary mutation disabled={action.busy} onPress={save} />
         <Action title="Hủy" disabled={action.busy} onPress={cancel} />
       </View>
     </>
@@ -267,6 +301,8 @@ function ScheduleEditor({ client, subject, schedule, draft, close, changed, time
   client: SubjectCatalogClient; subject: Subject; schedule?: Schedule; draft?: Schedule;
   close: () => void; changed?: () => void; timeZone?: string;
 }) {
+  const styles = useStyles();
+  const readOnly = useContext(ReadOnlyContext);
   const template = schedule ?? draft;
   const [input, setInput] = useState<ScheduleInput>(() => {
     if (template) {
@@ -317,6 +353,7 @@ function ScheduleEditor({ client, subject, schedule, draft, close, changed, time
   }
 
   function save() {
+    if (readOnly) return;
     setAttempted(true);
     if (!startsOn || !endsOn || !hours || Object.keys(issues).length) return;
 
@@ -397,7 +434,7 @@ function ScheduleEditor({ client, subject, schedule, draft, close, changed, time
 
       <ErrorMessage text={action.error} />
       <View style={styles.row}>
-        <Action title={action.busy ? 'Đang lưu…' : 'Lưu lịch'} primary disabled={action.busy} onPress={save} />
+        <Action title={action.busy ? 'Đang lưu…' : 'Lưu lịch'} primary mutation disabled={action.busy} onPress={save} />
         <Action title="Hủy" disabled={action.busy} onPress={close} />
       </View>
     </>
@@ -438,71 +475,114 @@ function validateScheduleForm(startsOn: string | undefined, endsOn: string | und
 function ListStatus({ result, empty, retry }: {
   result?: { items?: unknown[]; error?: string }; empty: string; retry: () => void;
 }) {
-  if (!result) return <ActivityIndicator accessibilityLabel="Đang tải" />;
-  if (result.error) return <><ErrorMessage text={result.error} /><Action title="Thử lại" onPress={retry} /></>;
-  return result.items?.length === 0 ? <Text style={styles.secondary}>{empty}</Text> : null;
+  const styles = useStyles();
+  const theme = useTheme();
+  if (!result) return <View style={styles.statusCard}><ActivityIndicator color={theme.primary} accessibilityLabel="Đang tải" /><Text style={styles.secondary}>Đang tải dữ liệu…</Text></View>;
+  if (result.error) return <View style={styles.statusCard}><ErrorMessage text={result.error} /><Action title="Thử lại" primary onPress={retry} /></View>;
+  return result.items?.length === 0 ? <View style={styles.statusCard}><Text style={styles.secondary}>{empty}</Text></View> : null;
 }
 
 function Title({ children }: { children: string }) {
-  return <Text accessibilityRole="header" style={styles.title}>{children}</Text>;
+  const styles = useStyles();
+  return <View style={styles.titleBlock}><Text style={styles.eyebrow}>CAMPUSMATE</Text><Text accessibilityRole="header" style={styles.title}>{children}</Text></View>;
 }
 
 function ErrorMessage({ text }: { text: string }) {
+  const styles = useStyles();
   return text ? <Text accessibilityLiveRegion="polite" style={styles.error}>{text}</Text> : null;
 }
 
 function Field({ label, value, change, numeric, placeholder, maxLength, paired, error }: {
   label: string; value: string; change: (value: string) => void; numeric?: boolean; placeholder?: string; maxLength?: number; paired?: boolean; error?: string;
 }) {
+  const styles = useStyles();
+  const theme = useTheme();
+  const readOnly = useContext(ReadOnlyContext);
   return (
     <View style={[styles.field, paired && styles.pairedField]}>
       <Text style={styles.label}>{label}</Text>
       <TextInput accessibilityLabel={label} value={value} onChangeText={change} placeholder={placeholder}
-        placeholderTextColor="#596A84" maxLength={maxLength} keyboardType={numeric ? 'number-pad' : 'default'}
+        editable={!readOnly} placeholderTextColor={theme.textMuted} selectionColor={theme.primary}
+        maxLength={maxLength} keyboardType={numeric ? 'number-pad' : 'default'}
         style={[styles.input, error && styles.invalidInput]} />
       {error ? <ErrorMessage text={error} /> : null}
     </View>
   );
 }
 
-function Action({ title, label, onPress, primary, selected, disabled, danger }: {
-  title: string; label?: string; onPress: () => void; primary?: boolean; selected?: boolean; disabled?: boolean; danger?: boolean;
+function Action({ title, label, onPress, primary, selected, disabled, danger, mutation }: {
+  title: string; label?: string; onPress: () => void; primary?: boolean; selected?: boolean; disabled?: boolean; danger?: boolean; mutation?: boolean;
 }) {
+  const styles = useStyles();
+  const readOnly = useContext(ReadOnlyContext);
+  const blocked = disabled || (mutation && readOnly);
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label ?? title} disabled={disabled}
-      accessibilityState={{ disabled, selected }} onPress={onPress}
-      style={[styles.button, (primary || selected) && styles.primary, danger && styles.danger, disabled && styles.disabled]}>
-      <Text style={[styles.buttonText, (primary || selected) && styles.primaryText, danger && styles.error]}>{title}</Text>
+    <Pressable accessibilityRole="button" accessibilityLabel={label ?? title} disabled={blocked}
+      accessibilityState={{ disabled: Boolean(blocked), selected }} onPress={onPress}
+      style={({ pressed }) => [styles.button, primary && styles.primary, selected && styles.selected,
+        danger && styles.danger, blocked && styles.disabled, pressed && styles.pressed]}>
+      <Text style={[styles.buttonText, primary && styles.primaryText, selected && styles.selectedText,
+        danger && styles.error, blocked && styles.disabledText]}>{title}</Text>
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#F3F6FC' },
-  content: { padding: 18, paddingBottom: 32, gap: 12 },
-  title: { fontSize: 28, fontWeight: '700', color: '#13264B' },
-  card: { gap: 8, padding: 12, borderLeftWidth: 4, borderRadius: 10, backgroundColor: '#FFFFFF' },
-  cardTitle: { fontSize: 17, fontWeight: '700', color: '#13264B' },
-  secondary: { fontSize: 14, color: '#405478' },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  modalOverlay: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20, backgroundColor: '#13264B80' },
-  modalCard: { flexGrow: 0, width: '100%', maxWidth: 420, maxHeight: '90%', borderRadius: 12, backgroundColor: '#FFFFFF' },
-  modalContent: { padding: 18, gap: 12 },
-  scheduleContext: { borderLeftWidth: 4, backgroundColor: '#FFFFFF', padding: 12, gap: 4, borderRadius: 10 },
-  formSection: { padding: 12, gap: 12, backgroundColor: '#FFFFFF', borderRadius: 10 },
-  sectionTitle: { color: '#13264B', fontSize: 17, fontWeight: '700' },
-  field: { gap: 5 },
+function useStyles() {
+  const theme = useTheme();
+  return useMemo(() => createStyles(theme), [theme]);
+}
+
+function colorSurface(color: string, background: string) {
+  if (!/^#[a-f\d]{6}$/i.test(color) || !/^#[a-f\d]{6}$/i.test(background)) return background;
+  const channels = [1, 3, 5].map(offset => Math.round(parseInt(color.slice(offset, offset + 2), 16) * .12 + parseInt(background.slice(offset, offset + 2), 16) * .88));
+  return `rgb(${channels.join(',')})`;
+}
+
+function modalScrim() {
+  const channels = [1, 3, 5].map(offset => parseInt(Colors.dark.background.slice(offset, offset + 2), 16));
+  return `rgba(${channels.join(',')},.72)`;
+}
+
+const createStyles = (c: AppColors) => StyleSheet.create({
+  page: { flex: 1, backgroundColor: c.background },
+  content: { padding: Spacing.gutter, paddingBottom: Spacing.five, gap: Spacing.lg },
+  titleBlock: { gap: Spacing.sm, flexShrink: 1 },
+  eyebrow: { fontFamily: Fonts.bold, fontSize: 12, lineHeight: 16, letterSpacing: 1.4, fontWeight: '700', color: c.primary },
+  title: { fontFamily: Fonts.bold, fontSize: 32, lineHeight: 40, fontWeight: '700', color: c.text },
+  headingRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: Spacing.sm },
+  listIntro: { gap: Spacing.sm, alignItems: 'flex-start' },
+  card: { gap: Spacing.md, padding: Spacing.lg, borderWidth: 1, borderColor: c.border, borderLeftWidth: 4, borderRadius: Radius.card, backgroundColor: c.surface },
+  subjectSummary: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, minHeight: 60 },
+  subjectMark: { width: 48, height: 48, borderRadius: Radius.input, justifyContent: 'center', alignItems: 'center' },
+  subjectInitial: { fontFamily: Fonts.bold, fontSize: 22, fontWeight: '700' },
+  subjectCopy: { flex: 1, gap: Spacing.xs },
+  cardTitle: { fontFamily: Fonts.semibold, fontSize: 16, lineHeight: 24, fontWeight: '600', color: c.text },
+  secondary: { fontFamily: Fonts.sans, fontSize: 14, lineHeight: 20, color: c.textSecondary },
+  progressUnavailable: { fontFamily: Fonts.sans, fontSize: 12, lineHeight: 18, color: c.textMuted },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
+  modalOverlay: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: Spacing.gutter, backgroundColor: modalScrim() },
+  modalCard: { flexGrow: 0, width: '100%', maxWidth: 420, maxHeight: '90%', borderRadius: Radius.sheet, backgroundColor: c.surface },
+  modalContent: { padding: Spacing.xl, gap: Spacing.lg },
+  scheduleContext: { borderWidth: 1, borderColor: c.border, borderLeftWidth: 4, backgroundColor: c.surface, padding: Spacing.lg, gap: Spacing.xs, borderRadius: Radius.card },
+  formSection: { borderWidth: 1, borderColor: c.border, padding: Spacing.lg, gap: Spacing.lg, backgroundColor: c.surface, borderRadius: Radius.card },
+  sectionTitle: { fontFamily: Fonts.semibold, color: c.text, fontSize: 18, lineHeight: 26, fontWeight: '600' },
+  field: { gap: Spacing.sm },
   pairedField: { flex: 1, minWidth: 125 },
-  invalidInput: { borderColor: '#982823' },
-  label: { color: '#13264B', fontWeight: '600' },
-  input: { minHeight: 46, borderWidth: 1, borderColor: '#A8B8D1', backgroundColor: '#FFFFFF', color: '#13264B', paddingHorizontal: 12, borderRadius: 8 },
-  button: { minHeight: 46, justifyContent: 'center', alignSelf: 'flex-start', paddingHorizontal: 12, borderRadius: 9, backgroundColor: '#E0E8F7' },
-  buttonText: { color: '#18386E', fontWeight: '600' },
-  primary: { backgroundColor: '#2156BE' },
-  primaryText: { color: '#FFFFFF' },
-  danger: { backgroundColor: '#FCE7E7' },
-  error: { color: '#982823', fontWeight: '600' },
-  disabled: { opacity: 0.6 },
-  swatch: { width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderColor: '#F3F6FC' },
-  swatchSelected: { borderColor: '#13264B' },
+  invalidInput: { borderColor: c.error },
+  label: { fontFamily: Fonts.semibold, color: c.text, fontSize: 14, lineHeight: 20, fontWeight: '600' },
+  input: { fontFamily: Fonts.sans, minHeight: 52, fontSize: 16, borderWidth: 1, borderColor: c.controlBorder, backgroundColor: c.surface, color: c.text, paddingHorizontal: Spacing.md, paddingVertical: Spacing.md, borderRadius: Radius.input },
+  button: { minHeight: 48, minWidth: 48, justifyContent: 'center', alignItems: 'center', alignSelf: 'flex-start', paddingHorizontal: Spacing.lg, paddingVertical: Spacing.sm, borderRadius: Radius.button, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceSecondary },
+  buttonText: { fontFamily: Fonts.semibold, color: c.primary, fontSize: 14, lineHeight: 20, fontWeight: '600', textAlign: 'center' },
+  primary: { backgroundColor: c.primary, borderColor: c.primary },
+  primaryText: { color: c.onPrimary },
+  selected: { backgroundColor: c.primarySubtle, borderColor: c.primary },
+  selectedText: { color: c.primary },
+  danger: { backgroundColor: c.errorSurface, borderColor: c.errorSurface },
+  error: { fontFamily: Fonts.semibold, color: c.error, fontSize: 14, lineHeight: 20, fontWeight: '600' },
+  disabled: { backgroundColor: c.disabledSurface, borderColor: c.disabledSurface },
+  disabledText: { color: c.onDisabled },
+  pressed: { opacity: .72 },
+  statusCard: { padding: Spacing.xl, borderRadius: Radius.card, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface, gap: Spacing.lg, alignItems: 'flex-start' },
+  swatch: { width: 48, height: 48, borderRadius: Radius.pill, borderWidth: 3, borderColor: c.surface },
+  swatchSelected: { borderColor: c.text },
 });

@@ -2,20 +2,25 @@
 
 API của ứng dụng CampusMate, viết bằng ASP.NET Core (.NET 10) và PostgreSQL. Toàn bộ backend nằm trong một project `CampusMate.Api`, chia module theo thư mục.
 
-> README này viết theo mã nguồn ngày 10/12/2026. Ai đổi cách cấu hình hoặc cách chạy thì sửa luôn file này.
+> README này đối chiếu mã nguồn ngày 11/12/2026. Ai đổi cách cấu hình hoặc cách chạy thì sửa luôn file này.
 
 ## 1. Trạng thái hiện tại
 
-**Đã chạy được**
+**Đã có trong mã nguồn**
 
 - `GET /health`: kiểm tra API và kết nối tới PostgreSQL.
 - `GET /openapi/v1.json`: tài liệu OpenAPI (chỉ ở môi trường Development).
 - Khi chạy ở Development, API tự áp migration `Initialize` và tạo 9 bảng: `User`, `Subject`, `ClassSchedule`, `TaskItem`, `Note`, `Document`, `FocusSettings`, `FocusSession`, `Reward`.
+- Identity: `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET /api/v1/me`; dùng JWT và kiểm tra người dùng hiện tại.
+- Subjects: danh sách/chi tiết/thêm/sửa/xóa môn, ảnh hưởng khi xóa, lịch lặp theo môn và `GET /api/v1/sessions` cho buổi học. Có test API Subjects và quy tắc sinh lịch.
+- Focus: cài đặt thời lượng/điểm, ghi nhận phiên, tổng điểm, quản lý và xác nhận mốc quà. Các endpoint đã được gắn qua `Endpoints.cs`, service đã có triển khai.
 
-**Chưa có**
+**Chưa có endpoint nghiệp vụ**
 
-- Endpoint nghiệp vụ `/api/v1/...`, nên gọi vào sẽ nhận 404. `FocusEndpoints` đã viết nhưng chưa được gắn trong `Program.cs`, còn `FocusService` vẫn ném `NotImplementedException`.
-- Xác thực (đăng ký, đăng nhập, JWT).
+- Tasks, Materials và Reminders. Việc đã có bảng/entity không đồng nghĩa đã có API để mobile gọi. Chưa có contract `/reminders` để hoàn tất luồng đồng bộ/đặt nhắc.
+- Chưa cấu hình CORS cho trình duyệt gọi khác origin. Mobile native có thể gọi API theo cấu hình mạng; bản web cần xử lý server/proxy riêng.
+
+Trạng thái trên nói về mã hiện có, không thay thế nghiệm thu endpoint với cấu hình PostgreSQL/JWT thật hoặc kiểm tra APK/điện thoại.
 
 ## 2. Cần cài trước
 
@@ -62,12 +67,21 @@ cp .pgpass.example .pgpass
 Rồi sửa hai file vừa tạo:
 
 - `.pgpass`: chỉ có một dòng, là mật khẩu PostgreSQL bạn tự đặt cho máy mình, ví dụ `campusmate123`.
-- `.env`: sửa dòng `PGPASS=` thành **đúng mật khẩu đó**. Giữ nguyên hai dòng còn lại.
+- `.env`: sửa dòng `PGPASS=` thành **đúng mật khẩu đó**; đặt `Jwt__SigningKey` thành khóa ngẫu nhiên ít nhất 32 ký tự. Giữ cùng khóa giữa các lần chạy nếu muốn token đã cấp còn hiệu lực.
+
+Có thể tạo khóa bằng `openssl rand -base64 48`, hoặc bằng PowerShell:
+
+```powershell
+[Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
+```
+
+Lưu giá trị vừa tạo vào `.env` của riêng máy. Không dùng giá trị placeholder trong `.env.example` làm khóa thật và không commit khóa.
 
 Hai file này dùng để làm gì:
 
 - `.pgpass`: container Postgres đọc file này ở **lần khởi động đầu tiên** để tạo user `campus_mate_user` và database `campus_mate`.
 - `.env`: container backend đọc file này. `${PGPASS}` được thay vào chuỗi kết nối. `Host=postgres` là tên service trong `compose.yaml`, không phải `localhost`.
+- `Jwt__SigningKey`: khóa ký JWT, được kiểm tra khi API khởi động. Issuer, audience và thời hạn 7 ngày có mặc định trong `appsettings.json`; cần khớp khi triển khai.
 
 Lưu ý:
 
@@ -111,12 +125,13 @@ cd backend/Api
 docker compose up -d postgres
 ```
 
-**Bước 2.** Đặt chuỗi kết nối. `appsettings.json` chỉ có mật khẩu giả và chưa ghi `Database=`, nên hãy ghi đè bằng biến môi trường, đừng sửa file.
+**Bước 2.** Đặt chuỗi kết nối và khóa JWT trong cùng terminal chạy API. `appsettings.json` chỉ có mật khẩu giả và chưa ghi `Database=`, nên hãy ghi đè bằng biến môi trường, đừng sửa file. `dotnet run` không tự lấy biến từ file `.env` của Docker.
 
 Linux, macOS (bash, zsh):
 
 ```bash
 export ConnectionStrings__Postgres="Host=127.0.0.1;Port=5432;Database=campus_mate;Username=campus_mate_user;Password=<mật khẩu trong .pgpass>"
+export Jwt__SigningKey="<khóa ngẫu nhiên ít nhất 32 ký tự của máy bạn>"
 dotnet run --launch-profile http
 ```
 
@@ -124,12 +139,13 @@ Windows PowerShell:
 
 ```powershell
 $env:ConnectionStrings__Postgres="Host=127.0.0.1;Port=5432;Database=campus_mate;Username=campus_mate_user;Password=<mật khẩu trong .pgpass>"
+$env:Jwt__SigningKey="<khóa ngẫu nhiên ít nhất 32 ký tự của máy bạn>"
 dotnet run --launch-profile http
 ```
 
 Biến này chỉ có hiệu lực trong terminal vừa đặt. Mở terminal mới thì phải đặt lại.
 
-Trong Rider: **Run → Edit Configurations → Environment variables**, thêm `ConnectionStrings__Postgres` với giá trị như trên.
+Trong Rider: **Run → Edit Configurations → Environment variables**, thêm `ConnectionStrings__Postgres` và `Jwt__SigningKey` với giá trị của máy bạn.
 
 **Bước 3.** Kiểm tra:
 
@@ -161,6 +177,8 @@ Ghi chú:
 - Trên máy ảo Android, `localhost` là chính máy ảo, không phải máy tính của bạn. Phải dùng `10.0.2.2`.
 - Xem IP LAN bằng `ip addr` (Linux) hoặc `ipconfig` (Windows). Nếu điện thoại vẫn không gọi được, kiểm tra tường lửa có chặn cổng không.
 - HTTP chỉ dùng khi phát triển. APK bản release chặn HTTP, nên phải trỏ tới server HTTPS đã deploy.
+- `EXPO_PUBLIC_API_URL` phía mobile là địa chỉ gốc trong bảng, không thêm `/api/v1`. Đăng ký gửi `fullName`, `email`, `password`; đăng nhập gửi `email`, `password`. Dùng access token thật của Identity, không phụ thuộc phiên Development cố định.
+- Backend chưa cấu hình CORS, nên trình duyệt web khác origin có thể bị chặn. Xem [hướng dẫn frontend](../docs/FRONTEND_GUIDE.md) để phân biệt xem UI demo và gọi API thật.
 
 ## 8. Migration
 
@@ -198,10 +216,10 @@ Nếu dùng DBeaver hoặc tab Database của Rider: host `127.0.0.1`, port `543
 
 1. Viết mã trong `Api/Modules/<TênModule>/`.
 2. Đăng ký service: thêm `services.AddXxxModule();` vào `AddCampusMateServices` trong `Api/DependencyInjection.cs`.
-3. Gắn endpoint: thêm `app.MapXxxEndpoints();` vào `Program.cs`, sau `builder.Build()`. Endpoint có `RequireAuthorization()` chỉ dùng được sau khi module Identity cấu hình xác thực xong.
+3. Gắn endpoint trong chuỗi `MapEndpoints` ở `Api/Endpoints.cs`; `Program.cs` đã gọi `app.MapEndpoints()`. Identity, Subjects và Focus hiện đã được gắn. Endpoint nghiệp vụ có `RequireAuthorization()` dùng access token hợp lệ.
 4. Entity mới cần một lớp `IEntityTypeConfiguration<T>`. `AppDbContext` tự nhận lớp này qua `ApplyConfigurationsFromAssembly`. Sau đó báo người phụ trách migration.
 
-Quy tắc viết mã đầy đủ nằm ở tab **Quy tắc triển khai** trong tài liệu đặc tả.
+Quy tắc viết mã đầy đủ có trong repository: [quy tắc triển khai](../docs/rules/implementation_rules.md) và [đặc tả](../docs/rules/spec_requirements.md), ưu tiên phạm vi §9.1.
 
 ## 11. Lỗi thường gặp
 
@@ -213,5 +231,6 @@ Quy tắc viết mã đầy đủ nằm ở tab **Quy tắc triển khai** trong
 | Khởi động báo `Missing Postgres connection configuration.` | Không tìm thấy `ConnectionStrings:Postgres` ở đâu cả | Kiểm tra `.env` (khi chạy Docker) hoặc biến môi trường (khi chạy `dotnet run`). |
 | Container `postgres` tắt ngay, log nhắc tới `/var/lib/postgresql/18/docker` | Volume cũ do Postgres 18 tạo, còn image hiện tại là Postgres 19 | `docker compose down -v` rồi chạy lại (mất dữ liệu cũ). |
 | `Unable to configure HTTPS endpoint` khi chạy profile `https` | Máy chưa có chứng chỉ dev | Dùng `--launch-profile http`, hoặc chạy `dotnet dev-certs https --trust`. |
-| Gọi `/api/v1/...` nhận 404 | Endpoint chưa được gắn (xem mục 1) | Chờ module tương ứng được gắn vào `Program.cs`. |
+| Gọi endpoint Tasks, Materials hoặc Reminders nhận 404 | Module chưa có endpoint nghiệp vụ (xem mục 1) | Chốt contract và gắn endpoint trước khi bật thao tác ghi trên mobile. |
+| Khởi động lỗi `Jwt:SigningKey` | Thiếu khóa hoặc khóa dưới 32 ký tự | Đặt `Jwt__SigningKey` hợp lệ trong `.env` Docker hoặc biến môi trường của tiến trình `dotnet run`. |
 | App trên máy ảo Android báo `Network request failed` | App gọi `localhost` thay vì `10.0.2.2` | Xem mục 7. |
