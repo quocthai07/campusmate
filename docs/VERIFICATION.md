@@ -40,6 +40,16 @@ Trình duyệt đã được kiểm tra bằng phản hồi giả lập khớp `
 - [Home tối](previews/mobile-home-dark.png)
 - [Tập trung](previews/mobile-focus-blue.png)
 
+## Logo CampusMate — 12/12/2026
+
+| Phần | Kết quả |
+| --- | --- |
+| `npm run typecheck`, `npm run lint`, `npm test` | Qua; 11 trường hợp test qua |
+| Logo SVG | Dùng 8 SVG gốc của nhóm. Icon, adaptive icon, splash và favicon được xuất từ các file này; `BrandMark` dùng đúng số đo trong file, render ra trùng khớp với file gốc |
+| Giao diện web | Đăng nhập và Hôm nay (dữ liệu mẫu) ở 375 × 812, sáng và tối: biểu tượng màu Chàm trên nền sáng, trắng trên nền tối, chấm cam giữ nguyên; favicon web dùng ô logo mới. Lần xem này dùng bản vẽ lại trước khi có file gốc, lệch file gốc 1–2 px ở cỡ 512 px |
+
+Icon ứng dụng, adaptive icon Android và splash chỉ được xem qua file PNG, chưa kiểm tra trên APK hoặc máy ảo.
+
 ## Phần cần nghiệm thu riêng
 
 - Chạy đăng ký/đăng nhập, Subjects và Focus với cấu hình database/JWT thật theo [backend README](../backend/README.md).

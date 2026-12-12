@@ -12,23 +12,27 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#245BC1",
+        "backgroundColor": "#3949D6",
         "foregroundImage": "./assets/images/campusmate-adaptive.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "server",
-      "favicon": "./assets/images/campusmate-icon.png"
+      "favicon": "./assets/images/campusmate-favicon.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#245BC1",
-          "image": "./assets/images/campusmate-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#F5F6FB",
+          "image": "./assets/images/campusmate-splash.png",
+          "imageWidth": 160,
+          "dark": {
+            "backgroundColor": "#151A33",
+            "image": "./assets/images/campusmate-splash-dark.png"
+          }
         }
       ],
       "expo-secure-store",
