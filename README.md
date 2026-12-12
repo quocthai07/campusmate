@@ -6,21 +6,23 @@ CampusMate là đồ án cuối kỳ môn Phát triển ứng dụng trên thi�
 
 | Module | Chức năng theo đặc tả |
 | --- | --- |
-| Identity | Đăng ký và đăng nhập bằng email, đăng xuất, duy trì phiên bằng access token có hiệu lực 7 ngày. |
+| Identity | Đăng ký, đăng nhập bằng email, giữ phiên và đăng xuất. |
 | Subjects | Quản lý môn học và lịch học lặp hằng tuần, xem thời khóa biểu theo ngày hoặc tuần. |
 | Tasks | Quản lý công việc và bài tập, xem theo ngày, lọc theo trạng thái và theo dõi tiến độ theo môn. |
 | Reminders | Nhắc trước giờ học và hạn chót. Các nhắc đã đặt trên điện thoại vẫn hoạt động khi mất mạng. |
 | Materials | Ghi chú văn bản theo môn. Tải lên, mở và xóa tệp tối đa 10 MB. |
 | Focus | Pomodoro, điểm tích lũy, mốc quà và xác nhận đã tự thưởng. |
 
-Đăng nhập Google, làm mới phiên, đồng bộ Google Calendar, widget và chỉnh sửa dữ liệu ngoại tuyến thuộc các giai đoạn sau.
+**Identity mở rộng** bổ sung xác thực email và đặt lại mật khẩu bằng OTP, đăng nhập Google trên Android và làm mới phiên. Access token mặc định có hiệu lực 15 phút, refresh token có thời hạn 30 ngày. Tài khoản email tạo trước bản nâng cấp cần xác thực địa chỉ khi đăng nhập lại. Xem [hướng dẫn thử Identity trên API và máy ảo Android](docs/IDENTITY_TESTING.md).
+
+Đồng bộ Google Calendar, widget và chỉnh sửa dữ liệu ngoại tuyến thuộc các giai đoạn sau.
 
 ## Kiến trúc và trạng thái mã nguồn
 
 - **Backend** dùng ASP.NET Core trên .NET 10. Kiến trúc thiết kế gồm sáu module trong một API, dùng EF Core và PostgreSQL. Máy chủ xử lý nghiệp vụ và lưu dữ liệu. API nghiệp vụ dùng tiền tố `/api/v1` theo thiết kế.
 - **Mobile** dùng React Native, Expo SDK 58, Expo Router và TypeScript, giao diện Blue Study và năm tab: Hôm nay, Lịch, Công việc, Môn học, Tập trung.
 
-Mã hiện tại đã gắn endpoint **Identity, Subjects và Focus**: đăng ký/đăng nhập email, môn học/lịch lặp và Pomodoro/điểm/mốc quà. API tự áp dụng migration sẵn có khi khởi động ở môi trường Development. **Tasks, Materials và Reminders chưa có endpoint nghiệp vụ**; giao diện mẫu của các phần này chỉ đọc và có nhãn demo. Chưa có contract nhắc từ máy chủ nên chưa thể khẳng định luồng đồng bộ/đặt nhắc đã hoạt động. Bảng phía trên là phạm vi yêu cầu, không phải bảng nghiệm thu đã hoàn tất.
+API đã gắn các endpoint của **Identity, Subjects, Tasks và Focus**. Khi khởi động ở Development, API áp dụng migration ban đầu gồm 9 bảng và migration Identity bổ sung 2 bảng lưu mã xác thực và phiên đăng nhập. Materials và Reminders còn chờ API nghiệp vụ.
 
 ```text
 campusmate/
@@ -49,7 +51,7 @@ campusmate/
 ## Bắt đầu làm việc
 
 - [Tài liệu chung](docs/README.md): mục lục duy nhất cho phát triển, thiết kế và kiểm tra.
-- [Chạy backend](backend/README.md): cấu hình PostgreSQL/JWT và API.
+- [Chạy backend](backend/README.md) với PostgreSQL, JWT và hộp thư thử nghiệm Mailpit.
 - [Chạy mobile](docs/FRONTEND_GUIDE.md#2-chạy-sau-khi-clone): Android Studio, URL API, demo và web.
 - [Thiết kế/Figma](docs/design/README.md): SVG và cách tạo lại từ nguồn token chung.
 - [Kiểm tra đã thực hiện](docs/VERIFICATION.md): kết quả và phần cần nghiệm thu tiếp.

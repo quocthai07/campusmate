@@ -1,3 +1,20 @@
+# Kiểm tra Identity — 12/12/2026
+
+Các bước chạy lại nằm trong [hướng dẫn thử API và máy ảo Android](IDENTITY_TESTING.md).
+
+| Phần | Kết quả |
+| --- | --- |
+| Backend .NET 10 | 48/48 test qua trong container SDK Linux, gồm 12 test HTTP Identity dùng SQLite, bộ gửi thư và bộ xác minh Google giả lập. Có kiểm tra mã sai, hết hạn, dùng lại, phân biệt mục đích, giới hạn gửi lại, khóa đăng nhập, lỗi gửi thư và ghép tài khoản. |
+| EF Core và PostgreSQL | Không còn thay đổi mô hình chưa có migration. Đã khởi tạo database trống với 11 bảng nghiệp vụ gồm 9 bảng gốc, `EmailChallenge` và `LoginSession`. |
+| API Docker và Mailpit | 18 yêu cầu HTTP qua với hai phiên của cùng một người dùng. Đã thử OTP qua SMTP cục bộ, làm mới, từ chối refresh token cũ, thu hồi từng phiên và thu hồi mọi phiên khi đặt lại mật khẩu. |
+| Mobile | Typecheck và lint qua. 17/17 test qua gồm 6 test quản lý phiên, 8 Subjects và 3 Focus. |
+| Expo Go, máy ảo Pixel 10 Pro XL | Đăng ký, đọc OTP từ Mailpit, xác thực vào Hôm nay, đăng xuất, quên mật khẩu, nhập mã mới, đặt lại mật khẩu, đăng nhập lại, đóng và mở lại để kiểm tra khôi phục phiên. |
+| APK debug x86_64, cùng máy ảo | Dựng được qua `mobile/scripts/build-emulator.ps1`. Đã thử đăng ký và xác thực. Với API thử có JWT 1 phút, đóng ứng dụng đến khi JWT hết hạn rồi mở lại vẫn vào Hôm nay và bản ghi phiên trong PostgreSQL được cập nhật. Đăng xuất xóa phiên. Thử sai mật khẩu vẫn giữ email và che mật khẩu. Bật chế độ máy bay hiển thị cảnh báo ngoại tuyến. |
+
+Máy ảo dùng `adb reverse` cho API và Metro. Kết nối trực tiếp đến `10.0.2.2` từ app đã bị timeout trên máy này. API chính giữ JWT 15 phút và phiên 30 ngày. Windows chặn nạp DLL khi chạy test .NET trực tiếp nên kết quả backend ở trên lấy từ Docker.
+
+Chưa thử với Google OAuth và SMTP ngoài bằng tài khoản thật, điện thoại vật lý hoặc bản phát hành kết nối máy chủ HTTPS. APK debug cần Metro. Các kết quả bên dưới ghi lại đợt kiểm tra giao diện trước khi nâng cấp Identity.
+
 # Kiểm tra giao diện Blue Study — 11/12/2026
 
 Bản ghi này phân biệt kiểm tra giao diện và tích hợp HTTP giả lập với nghiệm thu trên APK, máy chủ và database thật.

@@ -11,6 +11,7 @@
       "icon": "./assets/images/campusmate-icon.png"
     },
     "android": {
+      "package": "com.campusmate.app",
       "adaptiveIcon": {
         "backgroundColor": "#245BC1",
         "foregroundImage": "./assets/images/campusmate-adaptive.png"

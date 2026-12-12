@@ -10,7 +10,7 @@ Tài liệu này dành cho thành viên nhóm và AI làm giao diện trong `mob
 
 | Phần | Trạng thái nối backend |
 | --- | --- |
-| Identity | Có đăng ký, đăng nhập email và đọc hồ sơ `/me`. Mobile dùng tài khoản thật, không cần phiên Development cố định. |
+| Identity | Đăng ký và xác thực email bằng OTP, đăng nhập email hoặc Google, đặt lại mật khẩu, làm mới phiên và đăng xuất. API hồ sơ là `GET /api/v1/me`. |
 | Subjects | Có môn học, lịch lặp và buổi học theo khoảng ngày. Giữ các chức năng đã có của module, gồm nhập theo tiết, lưới tuần và cách trình bày tham chiếu VLE. |
 | Focus | Có cài đặt tập trung, ghi nhận phiên, tổng điểm và mốc quà. Chỉ cập nhật điểm/quà sau phản hồi máy chủ. |
 | Tasks | Chưa có endpoint nghiệp vụ trong backend hiện tại. Giao diện mẫu/demo là chỉ đọc và phải được ghi nhãn; biểu mẫu không báo đã lưu giả. |
@@ -19,7 +19,7 @@ Tài liệu này dành cho thành viên nhóm và AI làm giao diện trong `mob
 
 Các endpoint thực tế được gắn tại `backend/Api/Endpoints.cs`. Mọi thay đổi trạng thái tích hợp cần cập nhật bảng này và README; không coi một entity/database table là endpoint đã có.
 
-Bản nộp không có học kỳ, việc con, tìm kiếm, Google login, Google Calendar, widget, làm mới token, xóa mềm, kiểm tra phiên bản bản ghi hoặc sửa khi mất mạng (§9.1 và implementation_rules §11). R-46 quy định mốc hạn chế gộp; yêu cầu mới về giao diện đã được người dùng cho phép vẫn được triển khai trong phạm vi yêu cầu đó, không tự mở thêm nghiệp vụ hoặc bỏ qua review.
+Phần Identity hiện tại mở rộng phạm vi ban đầu ở §9.1 với OTP, quên mật khẩu, đăng nhập Google và làm mới phiên. Các phần học kỳ, việc con, tìm kiếm, Google Calendar, widget, xóa mềm, kiểm tra phiên bản bản ghi và sửa khi mất mạng vẫn theo kế hoạch ở §9.1 và implementation_rules §11.
 
 ## 2. Chạy sau khi clone
 
@@ -27,7 +27,7 @@ Bản nộp không có học kỳ, việc con, tìm kiếm, Google login, Google
 
 Làm theo [backend/README.md](../backend/README.md) để cấu hình PostgreSQL và JWT, rồi khởi động API. Cần chuỗi kết nối hợp lệ có database, user, mật khẩu; `Jwt__SigningKey` là khóa bí mật ngẫu nhiên tối thiểu 32 ký tự. Không đưa khóa, mật khẩu hoặc token vào mobile hay Git. Nếu thiếu DB/JWT, luồng đăng nhập thật không chạy được.
 
-Kiểm tra `/health` của API. Khi chạy Development có `/openapi/v1.json`. Địa chỉ HTTP chỉ phục vụ phát triển; bản production dùng HTTPS theo R-50.
+Trong `backend/Api`, chạy `docker compose -p campusmate-dev --profile dev-mail up -d --build` để bật API, PostgreSQL và Mailpit. Kiểm tra [trạng thái API](http://localhost:8080/health) và mở [hộp thư Mailpit](http://localhost:8025) trên máy tính để đọc OTP. Khi chạy Development có `/openapi/v1.json`. Bản production dùng HTTPS theo R-50.
 
 ### Mobile trên Android
 
@@ -35,11 +35,11 @@ Trong terminal tại `mobile/`:
 
 ```powershell
 npm ci
-$env:EXPO_PUBLIC_API_URL = 'http://10.0.2.2:5146'
+$env:EXPO_PUBLIC_API_URL = 'http://10.0.2.2:8080'
 npm run android
 ```
 
-Mở máy ảo từ Android Studio → Device Manager trước khi chạy. Ví dụ trên dùng API `dotnet run` profile `http`; nếu dùng Docker, đổi cổng thành `8080`.
+Mở máy ảo từ Android Studio → Device Manager trước khi chạy. Ví dụ trên dùng API trong Docker. Nếu chạy `dotnet run` với profile `http`, đổi cổng thành `5146`.
 
 | Thiết bị | API local |
 | --- | --- |
@@ -50,7 +50,9 @@ Mở máy ảo từ Android Studio → Device Manager trước khi chạy. Ví d
 
 `EXPO_PUBLIC_API_URL` là **địa chỉ gốc, không thêm `/api/v1`**. Ví dụ đúng: `http://10.0.2.2:5146`. Các hàm trong `src/api` tự dùng đường dẫn API. Biến `EXPO_PUBLIC_*` được đưa vào bundle nên chỉ chứa cấu hình công khai, không chứa bí mật.
 
-Biến PowerShell chỉ có hiệu lực trong terminal hiện tại. Sau khi đổi biến cấu hình, khởi động lại Expo. Đăng ký bằng họ tên/email/mật khẩu rồi đăng nhập để thử API thực.
+Biến PowerShell chỉ có hiệu lực trong terminal hiện tại. Sau khi đổi biến cấu hình, khởi động lại Expo. Đăng ký bằng họ tên, email và mật khẩu, rồi nhập mã trong Mailpit. Với tài khoản tạo trước khi nâng cấp, đăng nhập lại và yêu cầu gửi mã nếu thấy thông báo cần xác thực email.
+
+**Đăng nhập Google trên Android** cần bản dựng có thư viện native và máy ảo hỗ trợ Google Play. Đặt `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` trên mobile trùng với `Google__WebClientId` trên API. Cả hai dùng OAuth client ID loại Web. Đăng ký riêng OAuth client Android theo package và SHA-1 của khóa ký bản dựng. Nút Google chỉ hiện trong bản Android đã cấu hình, ngoài Expo Go. Dùng tài khoản Gmail hoặc Google Workspace đã xác minh. Xem [hướng dẫn thử Identity trên API và máy ảo](IDENTITY_TESTING.md).
 
 ### Xem demo giao diện
 
@@ -128,9 +130,25 @@ Khi giao việc cho AI, nêu rõ màn hình/module, mã R/QT liên quan, hành v
 - Đăng xuất xóa token và dữ liệu đệm của tài khoản. Khi luồng nhắc được tích hợp, phải hủy nhắc đã đặt theo R-41; hiện tại chưa có danh sách nhắc từ server để xác minh luồng đồng bộ này.
 - Sau thay đổi công việc/lịch học phải tải lại nhắc; tải thành công rồi mới thay nhắc cũ (R-40). Đây là điều kiện tích hợp Reminders, chưa được coi là hoàn tất khi contract chưa có.
 
-### Đăng nhập
+### Đăng nhập và quản lý phiên
 
-Đăng ký gửi `{ fullName, email, password }`; đăng nhập gửi `{ email, password }`. Backend trả `{ accessToken, tokenType, expiresAt, user }`, trong đó user có `id`, `email`, `fullName`, `timeZoneId`. Dùng `/api/v1/me` để lấy hồ sơ. Lỗi đăng nhập hiển thị chung, không tiết lộ email tồn tại hay mật khẩu sai (R-31). Không tự làm refresh token trong phạm vi này.
+Các đường dẫn trong bảng dùng phương thức `POST` và tiền tố `/api/v1/auth`.
+
+| Đường dẫn | Dữ liệu gửi | Kết quả thành công |
+| --- | --- | --- |
+| `/register` | `{ fullName, email, password }` | `201` kèm `{ email, requiresEmailVerification }`. Mở bước nhập OTP. |
+| `/verify-email` | `{ email, code }` | `200` kèm phiên đăng nhập |
+| `/resend-verification` | `{ email }` | `204` |
+| `/login` | `{ email, password }` | `200` kèm phiên đăng nhập |
+| `/google` | `{ idToken }` | `200` kèm phiên đăng nhập |
+| `/forgot-password` | `{ email }` | `204`. Ứng dụng hiển thị thông báo chung cho mọi email đúng định dạng. |
+| `/reset-password` | `{ email, code, newPassword }` | `204` và thu hồi các phiên cũ. Đăng nhập lại bằng mật khẩu mới. |
+| `/refresh` | `{ refreshToken }` | `200` kèm cặp token mới |
+| `/logout` | `{ refreshToken }` | `204` và thu hồi phiên tương ứng |
+
+Giữ OTP ở dạng chuỗi để bảo toàn số 0 đầu mã. Mỗi mã dùng một lần trong 10 phút cho đúng mục đích. Khi API trả `403 email_not_verified`, chuyển sang bước xác thực. Với `401 invalid_credentials`, hiển thị lỗi chung theo R-31.
+
+Phiên đăng nhập có dạng `{ accessToken, tokenType, expiresAt, refreshToken, refreshExpiresAt, user }`. Mặc định access token có hiệu lực 15 phút, phiên có thể làm mới trong 30 ngày kể từ lúc đăng nhập. Mỗi lần làm mới tiêu thụ refresh token hiện tại. Các request đồng thời phải dùng chung một lần làm mới và lưu cặp token mới trước khi thử lại. Khi mất mạng, giữ phiên còn hạn để đọc dữ liệu đệm theo tài khoản.
 
 ### Công việc và ngày giờ
 
