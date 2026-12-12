@@ -2,7 +2,8 @@ import { router } from 'expo-router';
 import { useCallback } from 'react';
 import { Pressable, View } from 'react-native';
 import { apiRequest } from '@/api/client';
-import { DEMO_DATE, demoSessions, demoTasks } from '@/api/demo';
+import { DEMO_DATE, demoSessions } from '@/api/demo';
+import { listTasks } from '@/api/tasks';
 import { createClassSessionLoader } from '@/api/subjects/timetable';
 import { AppIcon } from '@/components/ui/app-icon';
 import { AppText, Button, Card, IconButton, InlineError, Screen, StateView, uiStyles } from '@/components/ui/app-ui';
@@ -13,6 +14,8 @@ import { useTheme } from '@/hooks/use-theme';
 import { useThemeMode } from '@/theme/provider';
 import TaskCard from './TaskCard';
 import { accountDate, accountTime, dateLabel } from './display-date';
+import { demoTaskList, useTaskSubjects } from './task-data';
+import { priorityTasks } from './task-rules';
 const liveLoader = createClassSessionLoader((path, signal) => apiRequest(path, { signal }));
 export default function TodayScreen() {
   const c = useTheme();
@@ -24,10 +27,14 @@ export default function TodayScreen() {
   const time = mode === 'demo' ? '09:41' : accountTime(user?.timeZoneId);
   const load = useCallback((signal: AbortSignal) => mode === 'demo' ? Promise.resolve(demoSessions) : liveLoader(today, today, signal), [mode, today]);
   const classes = useResource('today-sessions:' + today, load);
+  const loadTasks = useCallback((signal: AbortSignal) => mode === 'demo' ? Promise.resolve(demoTaskList) : listTasks({}, signal), [mode]);
+  const tasks = useResource('tasks:all:all', loadTasks);
+  const { byId } = useTaskSubjects();
+  const urgent = tasks.data && priorityTasks(tasks.data, today);
   const current = classes.data?.find(session => session.endsAt.slice(0, 5) > time);
   const next = classes.data?.find(session => session !== current && session.startsAt.slice(0, 5) > time);
   const firstName = user?.fullName.trim().split(/\s+/).at(-1) ?? 'bạn';
-  return <Screen onRefresh={classes.reload} refreshing={classes.loading && Boolean(classes.data)} cachedAt={classes.error ? classes.cachedAt : undefined}>
+  return <Screen onRefresh={() => { classes.reload(); tasks.reload(); }} refreshing={(classes.loading && Boolean(classes.data)) || (tasks.loading && Boolean(tasks.data))} cachedAt={classes.error ? classes.cachedAt : tasks.error ? tasks.cachedAt : undefined}>
     <View style={uiStyles.between}>
       <View style={uiStyles.row}><View style={{ padding: 8, borderRadius: 10, backgroundColor: c.primary }}><AppIcon name="book" color={c.onPrimary} size={20} /></View><AppText variant="title">CampusMate</AppText></View>
       <IconButton name="settings" label="Cài đặt và tài khoản" onPress={() => router.push('/settings')} />
@@ -46,7 +53,9 @@ export default function TodayScreen() {
     </Pressable> : classes.error && !classes.data ? <StateView status="error" message={classes.error} onRetry={classes.reload} /> : <Card><AppText variant="title">Một khoảng trống cho bạn</AppText><AppText variant="bodySmall" tone="textSecondary">Hôm nay không còn buổi học nào. Bạn có thể xem lịch những ngày tiếp theo.</AppText><Button title="Xem lịch học" variant="secondary" onPress={() => router.push('/timetable')} /></Card>}
     {classes.data && classes.error && <InlineError message={'Đang xem lịch đã tải. ' + classes.error} />}
     <View style={uiStyles.between}><AppText variant="title">Việc cần ưu tiên</AppText><Button title="Xem tất cả" variant="ghost" onPress={() => router.push('/tasks')} /></View>
-    {mode === 'demo' ? <View style={{ gap: Spacing.md }}>{demoTasks.slice(0, 2).map(task => <TaskCard key={task.id} task={task} />)}</View> : <StateView status="empty" title="Sắp có công việc của bạn" message="Phần công việc đang được hoàn thiện. Lịch học và thời gian tập trung vẫn sẵn sàng." />}
+    {!urgent ? <StateView status={tasks.loading ? 'loading' : 'error'} title={tasks.loading ? 'Đang tải công việc' : 'Chưa thể tải công việc'} message={tasks.error} onRetry={tasks.loading ? undefined : tasks.reload} />
+      : urgent.length ? <View style={{ gap: Spacing.md }}>{tasks.error && <InlineError message={'Đang xem công việc đã tải. ' + tasks.error} />}{urgent.map(task => <TaskCard key={task.id} task={task} subject={task.subjectId ? byId.get(task.subjectId) : undefined} today={today} />)}</View>
+        : <Card><AppText variant="title">Không có việc gấp</AppText><AppText variant="bodySmall" tone="textSecondary">Hôm nay chưa có việc nào cần làm hoặc quá hạn.</AppText></Card>}
     {next && <View style={{ gap: Spacing.lg }}><AppText variant="title">Buổi tiếp theo</AppText><Card style={uiStyles.row}>
       <View style={{ padding: 12, borderRadius: 14, backgroundColor: c.infoSurface }}><AppIcon name="calendar" color={c.info} /></View><View style={{ flex: 1, gap: 4 }}><AppText variant="label">{next.subjectName}</AppText><AppText variant="bodySmall" tone="textSecondary">{next.startsAt.slice(0, 5)}–{next.endsAt.slice(0, 5)} · {next.room ?? 'Chưa có phòng'}</AppText></View>
     </Card></View>}
