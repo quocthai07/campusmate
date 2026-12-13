@@ -29,17 +29,22 @@ Làm theo [backend/README.md](../backend/README.md) để cấu hình PostgreSQL
 
 Kiểm tra `/health` của API. Khi chạy Development có `/openapi/v1.json`. Địa chỉ HTTP chỉ phục vụ phát triển; bản production dùng HTTPS theo R-50.
 
-### Mobile trên Android
+Nhánh `Long` dùng đăng ký và đăng nhập trực tiếp bằng email, mật khẩu. Luồng OTP qua SMTP nằm trên `origin/main`. Khi thử OTP trên nhánh có tính năng này, các biến `Smtp__...` thuộc cấu hình riêng của backend tại `backend/Api/.env`. Xem hướng dẫn đúng phiên bản bằng `git show origin/main:docs/IDENTITY_TESTING.md`.
 
-Trong terminal tại `mobile/`:
+### Chạy bản debug bằng Android Studio
 
-```powershell
-npm ci
-$env:EXPO_PUBLIC_API_URL = 'http://10.0.2.2:5146'
-npm run android
-```
+1. Mở **SDK Manager** và cài Android SDK Platform 37, Android SDK Build-Tools `37.0.0`, Android SDK Platform-Tools, Android Emulator và NDK `27.1.12297006`. Bật **Show Package Details** để thấy phiên bản Build-Tools và NDK. Chọn JDK 17 cho Gradle ở **Settings → Build, Execution, Deployment → Build Tools → Gradle**. [Thiết lập Android Studio cho Expo](https://docs.expo.dev/workflow/android-studio-emulator/) · [Gradle JDK](https://developer.android.com/build/jdks#gradle-jdk)
+2. Từ `campusmate/mobile`, cài các gói và tạo project native dùng để mở trong Android Studio.
 
-Mở máy ảo từ Android Studio → Device Manager trước khi chạy. Ví dụ trên dùng API `dotnet run` profile `http`; nếu dùng Docker, đổi cổng thành `8080`.
+   ```powershell
+   npm ci
+   npx expo prebuild --platform android
+   ```
+
+3. Mở `campusmate/mobile/android` trong Android Studio và chờ Gradle Sync. Trong **Device Manager**, khởi động máy ảo, chọn thiết bị và cấu hình **app** ở thanh công cụ.
+4. Để thử API, cấu hình `EXPO_PUBLIC_API_URL` theo bảng dưới trong `campusmate/mobile/.env.local`. Từ thư mục `mobile`, chạy `npx expo start` và giữ terminal mở. Sau đó nhấn **Run ▶** trong Android Studio. Có thể dùng `npx expo run:android --device` trong `mobile` để build, cài và mở Metro từ một lệnh. Nếu build trên terminal, đặt `JAVA_HOME` trỏ tới JDK 17. [Build Expo cục bộ](https://docs.expo.dev/guides/local-app-development/) · [Mạng của Android Emulator](https://developer.android.com/studio/run/emulator-networking-address)
+
+Khi đổi logo launcher hoặc cấu hình native trên một project đã tạo, chạy lại `npx expo prebuild --platform android` rồi build lại. `mobile/android` do Expo tạo từ `mobile/app.json` và được Git bỏ qua.
 
 | Thiết bị | API local |
 | --- | --- |
@@ -56,7 +61,7 @@ Biến PowerShell chỉ có hiệu lực trong terminal hiện tại. Sau khi đ
 
 ```powershell
 $env:EXPO_PUBLIC_DEMO_MODE = '1'
-npm run android
+npx expo start --android
 ```
 
 Cờ này cho phép mở chế độ demo trong build; bản Development cũng có lối vào demo trên giao diện. Demo phải hiển thị nhãn dữ liệu mẫu và chỉ đọc. Đây là cách xem UI khi chưa có máy chủ, không phải đăng nhập thật hoặc bằng chứng dữ liệu đã lưu. Tắt cờ/khởi động lại Expo khi thử nghiệm luồng API bình thường. Không dùng `EXPO_PUBLIC_SUBJECTS_PREVIEW` hoặc phiên phát triển cố định làm điều kiện chạy mặc định.

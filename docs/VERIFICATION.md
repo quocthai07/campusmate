@@ -60,3 +60,9 @@ Mobile qua `npm run typecheck`, `npm run lint`, 11 bài của `npm test` và exp
 1. **NT-06, tắt mạng.** Tạo một buổi học thử bắt đầu sau khoảng 35 phút để API sinh nhắc sau khoảng 5 phút. Cho mobile tải danh sách khi có mạng, cấp quyền thông báo, đóng ứng dụng bình thường và bật chế độ máy bay. Xác nhận nhận đúng một thông báo tên môn vào mốc đã đặt.
 2. **NT-07, khởi động lại.** Đặt một nhắc mới còn đủ thời gian để khởi động, bật chế độ máy bay, khởi động lại và mở khóa điện thoại. Giữ máy ngoại tuyến, chờ báo mà chưa mở lại CampusMate. Expo khai báo quyền nhận sự kiện khởi động để phục hồi lịch nhắc. Android 12 trở lên có quyền báo thức chính xác riêng, có thể cấp từ mục Nhắc nhở trong Cài đặt của ứng dụng. [Tài liệu Expo Notifications SDK 58](https://docs.expo.dev/versions/v58.0.0/sdk/notifications/#permissions)
 3. **NT-08, dời hạn.** Nhánh hiện tại cần dữ liệu TaskItem có sẵn để thử, vì mobile chưa có API ghi Tasks. Với dữ liệu thử, đổi hạn khi thiết bị có mạng và mở lại ứng dụng để đồng bộ. Đối chiếu rằng điện thoại bỏ giờ cũ và báo một lần vào giờ mới. Khi API Tasks sẵn sàng, lặp lại từ thao tác sửa trên mobile.
+
+## Logo và Android Studio — 13/12/2026
+
+- Đối chiếu tám SVG với bộ logo nguồn. Cập nhật icon launcher, adaptive icon, splash sáng/tối, favicon và dấu hiệu nhận diện trên màn hình đăng nhập, đăng ký và Hôm nay.
+- Typecheck, lint, 11 bài test mobile và export bundle Android đều qua. Expo prebuild đã tạo `mobile/android` với package `com.campusmate.app`, tài nguyên icon và splash, cùng quyền `SCHEDULE_EXACT_ALARM`.
+- Chờ build APK và chạy trên máy ảo. Máy kiểm tra đã có Android SDK Platform 37 và AVD Pixel, còn thiếu NDK `27.1.12297006` và Build-Tools `37.0.0`. [Cách chạy trong Android Studio](FRONTEND_GUIDE.md#chạy-bản-debug-bằng-android-studio)

@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { ApiError, errorMessage } from '@/api/client';
 import { AppText, Button, Card, IconButton, InlineError, Screen, StateView, TextField, uiStyles } from '@/components/ui/app-ui';
 import { AppIcon } from '@/components/ui/app-icon';
+import { BrandMark } from '@/components/ui/brand-mark';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { demoAllowed, useSession } from './session';
@@ -41,7 +42,7 @@ export default function AuthScreen({ registration = false }: { registration?: bo
   }
   return <Screen notice={false}>
     <View style={[uiStyles.row, { paddingVertical: Spacing.lg }]}>
-      <View style={{ backgroundColor: c.primary, padding: 10, borderRadius: Radius.input }}><AppIcon name="book" color={c.onPrimary} /></View>
+      <BrandMark size={44} />
       <AppText variant="heading">CampusMate</AppText>
     </View>
     <View style={{ gap: Spacing.sm }}>
@@ -49,7 +50,7 @@ export default function AuthScreen({ registration = false }: { registration?: bo
       <AppText variant="bodySmall" tone="textSecondary">Lịch học, bài tập và thời gian tập trung.</AppText>
     </View>
     <Card style={{ backgroundColor: c.primarySubtle, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 20, paddingVertical: 24 }}>
-      <View style={{ backgroundColor: c.primary, padding: 20, borderRadius: Radius.button }}><AppIcon name="book" size={36} color={c.onPrimary} /></View>
+      <BrandMark size={76} tile />
       <View style={{ gap: Spacing.md }}>
         <View style={{ backgroundColor: c.surface, borderRadius: Radius.input, padding: Spacing.md, flexDirection: 'row', gap: Spacing.sm }}><AppIcon name="check" color={c.primary} size={20} /><AppText variant="caption">Lịch học trong tầm tay</AppText></View>
         <View style={{ backgroundColor: c.surface, borderRadius: Radius.input, padding: Spacing.md, flexDirection: 'row', gap: Spacing.sm }}><AppIcon name="focus" color={c.primary} size={20} /><AppText variant="caption">Tập trung từng chút một</AppText></View>

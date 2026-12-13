@@ -6,6 +6,7 @@ import { DEMO_DATE, demoSessions, demoTasks } from '@/api/demo';
 import { createClassSessionLoader } from '@/api/subjects/timetable';
 import { AppIcon } from '@/components/ui/app-icon';
 import { AppText, Button, Card, IconButton, InlineError, Screen, StateView, uiStyles } from '@/components/ui/app-ui';
+import { BrandMark } from '@/components/ui/brand-mark';
 import { Radius, Spacing } from '@/constants/theme';
 import { useSession } from '@/features/auth/session';
 import { useResource } from '@/hooks/use-resource';
@@ -29,7 +30,7 @@ export default function TodayScreen() {
   const firstName = user?.fullName.trim().split(/\s+/).at(-1) ?? 'bạn';
   return <Screen onRefresh={classes.reload} refreshing={classes.loading && Boolean(classes.data)} cachedAt={classes.error ? classes.cachedAt : undefined}>
     <View style={uiStyles.between}>
-      <View style={uiStyles.row}><View style={{ padding: 8, borderRadius: 10, backgroundColor: c.primary }}><AppIcon name="book" color={c.onPrimary} size={20} /></View><AppText variant="title">CampusMate</AppText></View>
+      <View style={uiStyles.row}><BrandMark size={36} /><AppText variant="title">CampusMate</AppText></View>
       <IconButton name="settings" label="Cài đặt và tài khoản" onPress={() => router.push('/settings')} />
     </View>
     <View style={uiStyles.between}>
