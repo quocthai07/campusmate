@@ -13,6 +13,9 @@ http-client.private.env.json
 # Local project notes
 /CAMPUSMATE_CONTEXT.txt
 
+# Local uploaded documents
+backend/Api/uploads/
+
 # User-specific files
 *.rsuser
 *.suo

@@ -7,8 +7,11 @@ services:
       - .env
     environment:
       Smtp__Host: ${Smtp__Host:-mailpit}
+      FileStorage__RootPath: /data/uploads
     ports:
       - 8080:8080
+    volumes:
+      - uploads_data:/data/uploads
     healthcheck:
       test: curl -sSL 127.0.0.1:8080/health
       timeout: 5s
@@ -46,6 +49,7 @@ services:
 
 volumes:
   pg_data:
+  uploads_data:
 
 secrets:
   postgres_password:

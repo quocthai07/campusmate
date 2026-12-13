@@ -14,10 +14,11 @@ API của ứng dụng CampusMate, viết bằng ASP.NET Core (.NET 10) và Post
 - Identity hỗ trợ đăng ký, xác thực email, đăng nhập bằng mật khẩu hoặc Google, đặt lại mật khẩu, làm mới phiên, đăng xuất và đọc hồ sơ. Xem [hướng dẫn thử API và máy ảo Android](../docs/IDENTITY_TESTING.md) cùng [các request mẫu](Api/CampusMate.Api.http).
 - Subjects: danh sách/chi tiết/thêm/sửa/xóa môn, ảnh hưởng khi xóa, lịch lặp theo môn và `GET /api/v1/sessions` cho buổi học. Có test API Subjects và quy tắc sinh lịch.
 - Focus: cài đặt thời lượng/điểm, ghi nhận phiên, tổng điểm, quản lý và xác nhận mốc quà. Các endpoint đã được gắn qua `Endpoints.cs`, service đã có triển khai.
+- Materials: CRUD ghi chú theo môn (`/api/v1/subjects/{id}/notes`, `/api/v1/notes/{id}`) và danh sách/tải lên/xem thông tin/tải xuống/xóa tài liệu tối đa 10 MB (`/api/v1/subjects/{id}/documents`, `/api/v1/documents/{id}`, `/api/v1/documents/{id}/download`). Tệp lưu trên đĩa theo tên máy chủ sinh trong volume `uploads_data` (`/data/uploads` trong Docker, mặc định `uploads` khi chạy `dotnet run`).
 
 **Chưa có endpoint nghiệp vụ**
 
-- Materials và Reminders. Chưa có contract `/reminders` để hoàn tất luồng đồng bộ/đặt nhắc.
+- Reminders. Chưa có contract `/reminders` để hoàn tất luồng đồng bộ/đặt nhắc.
 - Chưa cấu hình CORS cho trình duyệt gọi khác origin. Mobile native có thể gọi API theo cấu hình mạng; bản web cần xử lý server/proxy riêng.
 
 Trạng thái trên nói về mã hiện có, không thay thế nghiệm thu endpoint với cấu hình PostgreSQL/JWT thật hoặc kiểm tra APK/điện thoại.
@@ -183,6 +184,27 @@ Ghi chú:
 - `EXPO_PUBLIC_API_URL` phía mobile là địa chỉ gốc trong bảng, bỏ phần `/api/v1`. Đăng ký trả `201` kèm email chờ xác thực. Xác thực OTP thành công mới cấp phiên đăng nhập. Mã có hiệu lực 10 phút, dùng một lần. Mỗi lần gửi lại cách lần trước ít nhất 60 giây.
 - Backend chưa cấu hình CORS, nên trình duyệt web khác origin có thể bị chặn. Xem [hướng dẫn frontend](../docs/FRONTEND_GUIDE.md) để phân biệt xem UI demo và gọi API thật.
 
+### Thử tải lên, tải xuống và xóa tài liệu (`Materials`)
+
+Các endpoint ghi chú có sẵn trong [CampusMate.Api.http](Api/CampusMate.Api.http). Với upload tài liệu dạng `multipart/form-data` (tối đa 10 MB, trường tệp tên `file`), dùng `curl`:
+
+```bash
+# Tải lên tệp PDF (kỳ vọng 201 kèm header Location; vượt quá 10 MB trả 413 với code = file_too_large)
+curl -i -X POST "http://localhost:8080/api/v1/subjects/<subjectId>/documents" \
+  -H "Authorization: Bearer <accessToken>" \
+  -F "file=@./tailieu.pdf;type=application/pdf"
+
+# Tải xuống tệp (tài khoản khác gọi nhận 404)
+curl --fail --show-error -o downloaded.pdf "http://localhost:8080/api/v1/documents/<documentId>/download" \
+  -H "Authorization: Bearer <accessToken>"
+
+# Xóa tài liệu (kỳ vọng 204)
+curl -i -X DELETE "http://localhost:8080/api/v1/documents/<documentId>" \
+  -H "Authorization: Bearer <accessToken>"
+```
+
+Trên Windows PowerShell, dùng `curl.exe` và viết từng lệnh trên một dòng, bỏ dấu `\` ở cuối các dòng Bash. Khi tải xuống, tránh dùng `-i` vì tùy chọn này ghi cả header HTTP vào tệp PDF.
+
 ## 8. Migration
 
 - Ở Development, API tự áp migration mỗi lần khởi động. Thành viên khác chỉ cần pull code về và chạy, không phải gõ lệnh migration.
@@ -235,7 +257,7 @@ Quy tắc viết mã đầy đủ có trong repository: [quy tắc triển khai]
 | Khởi động báo `Missing Postgres connection configuration.` | Không tìm thấy `ConnectionStrings:Postgres` ở đâu cả | Kiểm tra `.env` (khi chạy Docker) hoặc biến môi trường (khi chạy `dotnet run`). |
 | Container `postgres` tắt ngay, log nhắc tới `/var/lib/postgresql/18/docker` | Volume cũ do Postgres 18 tạo, còn image hiện tại là Postgres 19 | `docker compose down -v` rồi chạy lại (mất dữ liệu cũ). |
 | `Unable to configure HTTPS endpoint` khi chạy profile `https` | Máy chưa có chứng chỉ dev | Dùng `--launch-profile http`, hoặc chạy `dotnet dev-certs https --trust`. |
-| Gọi endpoint Materials hoặc Reminders nhận 404 | Module chưa có endpoint nghiệp vụ (xem mục 1) | Chốt contract và gắn endpoint trước khi bật thao tác ghi trên mobile. |
+| Gọi endpoint Reminders nhận 404 | Module chưa có endpoint nghiệp vụ (xem mục 1) | Chốt contract và gắn endpoint trước khi bật thao tác ghi trên mobile. |
 | `503 email_unavailable` | API chưa gửi được thư OTP | Kiểm tra profile `dev-mail`, cổng 1025 và tên máy SMTP. Dùng `mailpit` trong Compose và `127.0.0.1` khi chạy bằng dotnet trên máy. |
 | `403 email_not_verified` | Tài khoản đang chờ xác thực | Dùng `POST /api/v1/auth/resend-verification`, lấy mã mới nhất và gọi `POST /api/v1/auth/verify-email`. |
 | Khởi động lỗi `Jwt:SigningKey` | Thiếu khóa hoặc khóa dưới 32 ký tự | Đặt `Jwt__SigningKey` hợp lệ trong `.env` Docker hoặc biến môi trường của tiến trình `dotnet run`. |
