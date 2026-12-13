@@ -39,3 +39,16 @@ export function focusClock(milliseconds: number) {
   const seconds = Math.ceil(Math.max(0, milliseconds) / 1000);
   return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
 }
+
+export function focusCaption(state: {
+  pending: boolean; recording: boolean; running: boolean; paused: boolean;
+  saving: boolean; writable: boolean; restored: boolean; finished: boolean;
+}) {
+  if (state.pending) return state.recording ? 'Đang ghi nhận phiên…' : 'Phiên chờ ghi nhận';
+  if (state.running) return 'Chạm để tạm dừng';
+  if (state.paused) return 'Đã tạm dừng · Chạm để tiếp tục';
+  if (state.saving) return 'Đang lưu tùy chỉnh…';
+  if (!state.writable) return 'Chưa thể bắt đầu phiên';
+  if (!state.restored) return 'Đang khôi phục phiên…';
+  return state.finished ? 'Hoàn tất · Chạm để chạy mới' : 'Chạm để bắt đầu';
+}

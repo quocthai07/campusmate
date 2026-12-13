@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import type { ClassSession, LoadClassSessions } from '@/api/subjects/timetable';
+import { DatePickerModal } from '@/components/ui/date-time-combo';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -36,6 +37,7 @@ export default function TimetableScreen({ loadSessions, timeZone = defaultTimeZo
   const [weekGridMode, setWeekGridMode] = useState<WeekGridMode>('hours');
   const now = localClock(timeZone, instant);
   const [mode, setMode] = useState<Mode>('day');
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [includeVle, setIncludeVle] = useState(false);
   const [retry, setRetry] = useState(0);
   const [result, setResult] = useState<LoadResult>();
@@ -70,7 +72,7 @@ export default function TimetableScreen({ loadSessions, timeZone = defaultTimeZo
   const weekDays = Array.from({ length: 7 }, (_, index) => shiftDate(weekStart, index));
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.content}
+    <ScrollView style={styles.page} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled"
       refreshControl={<RefreshControl refreshing={!visible && retry > 0} onRefresh={() => setRetry(value => value + 1)} tintColor={theme.primary} colors={[theme.primary]} />}>
       <View style={styles.header}>
         <Text style={styles.eyebrow}>CAMPUSMATE</Text>
@@ -83,9 +85,20 @@ export default function TimetableScreen({ loadSessions, timeZone = defaultTimeZo
       </View>
       <View style={styles.row}>
         <Control label={isWeek ? 'Tuần trước' : 'Ngày trước'} onPress={() => setDate(shiftDate(date, -daysInView))} />
+        <Control label="Chọn ngày" onPress={() => setPickerOpen(true)} />
         <Control label="Hôm nay" onPress={() => setDate(localClock(timeZone, snapshot ?? new Date()).date)} />
         <Control label={isWeek ? 'Tuần sau' : 'Ngày sau'} onPress={() => setDate(shiftDate(date, daysInView))} />
       </View>
+      {pickerOpen && (
+        <DatePickerModal
+          visible
+          title="Chọn ngày học"
+          todayIso={now.date}
+          valueIso={date}
+          onSelectIso={setDate}
+          onClose={() => setPickerOpen(false)}
+        />
+      )}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.dateStrip} accessibilityLabel="Chọn ngày trong tuần">
         {weekDays.map((day, index) => (
           <Pressable key={day} accessibilityRole="button" accessibilityLabel={weekdayDate.format(dateAtUtc(day))}

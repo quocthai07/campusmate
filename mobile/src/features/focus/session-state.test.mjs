@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { completedFocusPayload, focusClock, pauseFocusTimer, remainingFocusMs, resumeFocusTimer, startFocusTimer } from './session-state.ts';
+import { focusCaption, completedFocusPayload, focusClock, pauseFocusTimer, remainingFocusMs, resumeFocusTimer, startFocusTimer } from './session-state.ts';
 
 test('returning from the background uses elapsed wall time and never records an unfinished session', () => {
   const startedAt = Date.parse('2026-12-11T02:00:00Z');
@@ -32,4 +32,14 @@ test('the timer clamps at zero and does not add time when the clock moves backwa
   assert.equal(focusClock(remainingFocusMs(timer, 99_999_999)), '00:00');
   assert.equal(focusClock(60_001), '01:01');
   assert.equal(focusClock(25 * 60_000), '25:00');
+});
+
+test('focus caption never offers to start when waiting for the server', () => {
+  const state = { pending: false, running: false, paused: false, saving: false, restored: true, writable: true, finished: true, recording: false };
+  assert.match(focusCaption(state), /chạy mới/);
+  assert.match(focusCaption({ ...state, pending: true }), /chờ ghi nhận/);
+  assert.match(focusCaption({ ...state, pending: true, recording: true }), /Đang ghi nhận/);
+  assert.match(focusCaption({ ...state, saving: true }), /Đang lưu/);
+  assert.match(focusCaption({ ...state, paused: true }), /tiếp tục/);
+  assert.match(focusCaption({ ...state, running: true }), /tạm dừng/);
 });

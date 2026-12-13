@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { listTasks, type TaskStatus } from '@/api/tasks';
 import { AppText, Button, IconButton, InlineError, Screen, ScreenHeader, StateView, uiStyles } from '@/components/ui/app-ui';
+import { DatePickerModal } from '@/components/ui/date-time-combo';
 import { Radius, Spacing } from '@/constants/theme';
 import { useSession } from '@/features/auth/session';
 import { useResource } from '@/hooks/use-resource';
@@ -19,6 +20,7 @@ export default function TasksScreen() {
   const c = useTheme();
   const today = useTaskToday();
   const [day, setDay] = useState<string | null>(null);
+  const [datePickerOpen, setDatePickerOpen] = useState(false);
   const [status, setStatus] = useState<TaskStatus | null>(null);
   const { byId } = useTaskSubjects();
   const load = useCallback((signal: AbortSignal) => mode === 'demo'
@@ -41,7 +43,20 @@ export default function TasksScreen() {
         <AppText variant="caption" tone="textSecondary" style={styles.center}>{day ? 'Chạm để xem tất cả' : 'Chạm để xem hôm nay'}</AppText>
       </Pressable>
       <IconButton name="chevron" label="Ngày sau" onPress={() => setDay(shiftDay(day ?? today, 1))} />
+      <IconButton name="calendar" label="Chọn ngày trên lịch" onPress={() => setDatePickerOpen(true)} />
     </View>
+    {datePickerOpen && (
+      <DatePickerModal
+        visible={datePickerOpen}
+        title="Lọc công việc theo ngày"
+        valueIso={day}
+        todayIso={today}
+        allowClear
+        onSelectIso={iso => setDay(iso)}
+        onClear={() => setDay(null)}
+        onClose={() => setDatePickerOpen(false)}
+      />
+    )}
     <View style={[uiStyles.row, { gap: Spacing.sm }]} accessibilityRole="radiogroup">
       {filters.map(value => {
         const selected = status === value;

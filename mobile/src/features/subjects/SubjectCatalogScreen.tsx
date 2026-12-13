@@ -1,7 +1,7 @@
 import { useFocusEffect } from 'expo-router';
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View,
 } from 'react-native';
 
 import type {
@@ -9,7 +9,9 @@ import type {
 } from '@/api/subjects/catalog';
 import { Colors, Fonts, Radius, Spacing, SubjectColors } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { AppModal as Modal } from '@/components/ui/app-ui';
+import { AppModal as Modal, ImeTextInput } from '@/components/ui/app-ui';
+import { DateComboField, OptionComboField, TimeComboField } from '@/components/ui/date-time-combo';
+import { SCHEDULE_TIME_PRESETS, buildScheduleDatePresets, normalizeClock, todayIsoInZone } from '@/components/ui/date-time-combo-helpers';
 
 import { dayOfWeekForDate, displayDate, initialScheduleDates, normalizeScheduleDate, shiftDate } from './scheduleInput';
 import { lastSchoolPeriod, schoolPeriodRange, schoolPeriodSelection } from './weekGridLayout';
@@ -334,6 +336,22 @@ function ScheduleEditor({ client, subject, schedule, draft, close, changed, time
   const vle = isVleRoom(input.room);
   const issues = validateScheduleForm(startsOn, endsOn, hours?.startsAt, hours?.endsAt);
   const badPeriods = entryMode === 'period' && !periodHours;
+  const todayIso = todayIsoInZone(new Date(), timeZone);
+  const startDatePresets = useMemo(() => buildScheduleDatePresets(todayIso), [todayIso]);
+  const endDatePresets = useMemo(() => buildScheduleDatePresets(todayIso, startsOn), [todayIso, startsOn]);
+  const periodOptions = useMemo(
+    () =>
+      Array.from({ length: lastSchoolPeriod }, (_, index) => {
+        const value = String(index + 1);
+        const range = schoolPeriodRange(value, value);
+        return {
+          value,
+          label: `Tiết ${value}`,
+          detail: range ? `${range.startsAt} – ${range.endsAt}` : undefined,
+        };
+      }),
+    [],
+  );
 
   function field<K extends keyof ScheduleInput>(key: K, value: ScheduleInput[K]) {
     action.setError('');
@@ -392,10 +410,30 @@ function ScheduleEditor({ client, subject, schedule, draft, close, changed, time
           ))}
         </View>}
         <View style={styles.row}>
-          <Field label={once ? 'Ngày học' : 'Từ ngày'} value={input.startsOn} change={value => field('startsOn', value)}
-            placeholder="DD/MM/YYYY" maxLength={10} paired error={attempted ? issues.startsOn : undefined} />
-          {!once && <Field label="Đến ngày" value={input.endsOn} change={value => field('endsOn', value)}
-            placeholder="DD/MM/YYYY" maxLength={10} paired error={attempted ? issues.endsOn : undefined} />}
+          <View style={styles.pairedField}>
+            <DateComboField
+              label={once ? 'Ngày học' : 'Từ ngày'}
+              value={input.startsOn}
+              onChangeText={value => field('startsOn', value)}
+              timeZone={timeZone}
+              presets={startDatePresets}
+              disabled={readOnly}
+              error={attempted ? issues.startsOn : undefined}
+            />
+          </View>
+          {!once && (
+            <View style={styles.pairedField}>
+              <DateComboField
+                label="Đến ngày"
+                value={input.endsOn}
+                onChangeText={value => field('endsOn', value)}
+                timeZone={timeZone}
+                presets={endDatePresets}
+                disabled={readOnly}
+                error={attempted ? issues.endsOn : undefined}
+              />
+            </View>
+          )}
         </View>
         {!once && <View style={styles.row}>
           <Action title="4 tuần từ ngày bắt đầu" disabled={!startsOn || startsOn > '9999-12-03'}
@@ -411,18 +449,54 @@ function ScheduleEditor({ client, subject, schedule, draft, close, changed, time
         </View>
         {entryMode === 'period' ? <>
           <View style={styles.row}>
-            <Field label="Tiết bắt đầu" value={periods.from} change={from => setPeriods(current => ({ ...current, from }))}
-              placeholder={'1–' + lastSchoolPeriod} maxLength={2} paired numeric />
-            <Field label="Tiết kết thúc" value={periods.to} change={to => setPeriods(current => ({ ...current, to }))}
-              placeholder={'1–' + lastSchoolPeriod} maxLength={2} paired numeric />
+            <View style={styles.pairedField}>
+              <OptionComboField
+                label="Tiết bắt đầu"
+                value={periods.from}
+                onChangeText={from => setPeriods(current => ({ ...current, from }))}
+                options={periodOptions}
+                placeholder={'1–' + lastSchoolPeriod}
+                maxLength={2}
+                numeric
+                disabled={readOnly}
+              />
+            </View>
+            <View style={styles.pairedField}>
+              <OptionComboField
+                label="Tiết kết thúc"
+                value={periods.to}
+                onChangeText={to => setPeriods(current => ({ ...current, to }))}
+                options={periodOptions}
+                placeholder={'1–' + lastSchoolPeriod}
+                maxLength={2}
+                numeric
+                disabled={readOnly}
+              />
+            </View>
           </View>
           {periodHours && <Text accessibilityLiveRegion="polite" style={styles.secondary}>{periodHours.startsAt} – {periodHours.endsAt}</Text>}
           {attempted && badPeriods && <ErrorMessage text={'Nhập tiết từ 1 đến ' + lastSchoolPeriod + '; tiết cuối phải bằng hoặc sau tiết đầu.'} />}
         </> : <View style={styles.row}>
-          <Field label="Giờ bắt đầu" value={input.startsAt} change={value => field('startsAt', value)}
-            placeholder="HH:mm" maxLength={8} paired error={attempted ? issues.startsAt : undefined} />
-          <Field label="Giờ kết thúc" value={input.endsAt} change={value => field('endsAt', value)}
-            placeholder="HH:mm" maxLength={8} paired error={attempted ? issues.endsAt : undefined} />
+          <View style={styles.pairedField}>
+            <TimeComboField
+              label="Giờ bắt đầu"
+              value={input.startsAt}
+              onChangeText={value => field('startsAt', value)}
+              presets={SCHEDULE_TIME_PRESETS}
+              disabled={readOnly}
+              error={attempted ? issues.startsAt : undefined}
+            />
+          </View>
+          <View style={styles.pairedField}>
+            <TimeComboField
+              label="Giờ kết thúc"
+              value={input.endsAt}
+              onChangeText={value => field('endsAt', value)}
+              presets={SCHEDULE_TIME_PRESETS}
+              disabled={readOnly}
+              error={attempted ? issues.endsAt : undefined}
+            />
+          </View>
         </View>}
         <Text style={styles.label}>Hình thức học</Text>
         <View style={styles.row}>
@@ -458,20 +532,19 @@ function compactTime(value: string) {
 }
 
 function apiTime(value: string) {
-  return value.length === 5 ? value + ':00' : value;
+  return normalizeClock(value) ?? value;
 }
 
 function validateScheduleForm(startsOn: string | undefined, endsOn: string | undefined,
   startsAt: string | undefined, endsAt: string | undefined) {
   const issues: Partial<Record<'startsOn' | 'endsOn' | 'startsAt' | 'endsAt', string>> = {};
-  const time = /^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/;
 
   if (!startsOn) issues.startsOn = 'Nhập ngày hợp lệ theo DD/MM/YYYY.';
   if (!endsOn) issues.endsOn = 'Nhập ngày hợp lệ theo DD/MM/YYYY.';
   else if (startsOn && endsOn < startsOn) issues.endsOn = 'Phải bằng hoặc sau ngày bắt đầu.';
 
-  if (!startsAt || !time.test(startsAt)) issues.startsAt = 'Nhập giờ hợp lệ theo HH:mm.';
-  if (!endsAt || !time.test(endsAt)) issues.endsAt = 'Nhập giờ hợp lệ theo HH:mm.';
+  if (!startsAt || !normalizeClock(startsAt)) issues.startsAt = 'Nhập giờ hợp lệ theo HH:mm.';
+  if (!endsAt || !normalizeClock(endsAt)) issues.endsAt = 'Nhập giờ hợp lệ theo HH:mm.';
   else if (startsAt && !issues.startsAt && apiTime(endsAt) <= apiTime(startsAt)) issues.endsAt = 'Phải sau giờ bắt đầu.';
   return issues;
 }
@@ -505,7 +578,7 @@ function Field({ label, value, change, numeric, placeholder, maxLength, paired, 
   return (
     <View style={[styles.field, paired && styles.pairedField]}>
       <Text style={styles.label}>{label}</Text>
-      <TextInput accessibilityLabel={label} value={value} onChangeText={change} placeholder={placeholder}
+      <ImeTextInput accessibilityLabel={label} value={value} onChangeText={change} placeholder={placeholder}
         editable={!readOnly} placeholderTextColor={theme.textMuted} selectionColor={theme.primary}
         maxLength={maxLength} keyboardType={numeric ? 'number-pad' : 'default'}
         style={[styles.input, error && styles.invalidInput]} />

@@ -1,4 +1,4 @@
-import type { PropsWithChildren, ReactNode } from 'react';
+import { useState, type PropsWithChildren, type ReactNode } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, type ModalProps, type TextInputProps, type TextProps, type ViewProps, type StyleProp, type ViewStyle } from 'react-native';
 import { useIsFocused } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -39,11 +39,55 @@ export function IconButton({ name, label, onPress, disabled = false, bordered = 
     <AppIcon name={name} color={c.text} />
   </Pressable>;
 }
+export function ImeTextInput({ value, onChangeText, keyboardType, secureTextEntry, ...props }: TextInputProps) {
+  // Trên Android (Fabric), truyền controlled `value` ngược về EditText khi đang gõ Telex/VNI
+  // có thể xóa composing span và làm gãy dấu tiếng Việt. Giữ uncontrolled khi người dùng tự gõ,
+  // chỉ đồng bộ lại khi `value` thay đổi từ bên ngoài (chọn combo box, preset, reset form).
+  const useUncontrolledAndroid =
+    Platform.OS === 'android' &&
+    typeof value === 'string' &&
+    !secureTextEntry &&
+    (!keyboardType || keyboardType === 'default');
+
+  // Cập nhật bản gõ cùng lượt render với form. So sánh ref trong effect có
+  // thể nhầm phím kế tiếp với thao tác đặt lại form và làm mất con trỏ.
+  const [input, setInput] = useState(() => ({ seed: value, typed: value, revision: 0 }));
+  if (useUncontrolledAndroid && value !== input.typed) {
+    setInput({ seed: value, typed: value, revision: input.revision + 1 });
+  }
+
+  if (!useUncontrolledAndroid) {
+    return (
+      <TextInput
+        {...props}
+        value={value}
+        onChangeText={onChangeText}
+        keyboardType={keyboardType}
+        secureTextEntry={secureTextEntry}
+      />
+    );
+  }
+
+  return (
+    <TextInput
+      {...props}
+      key={input.revision}
+      defaultValue={input.seed}
+      keyboardType={keyboardType}
+      secureTextEntry={secureTextEntry}
+      onChangeText={next => {
+        setInput(current => ({ ...current, typed: next }));
+        onChangeText?.(next);
+      }}
+    />
+  );
+}
+
 export function TextField({ label, helper, error, style, ...props }: TextInputProps & { label: string; helper?: string; error?: string }) {
   const c = useTheme();
   return <View style={{ gap: Spacing.sm, flexShrink: 1 }}>
     <AppText variant="label">{label}</AppText>
-    <TextInput {...props} accessibilityLabel={label} placeholderTextColor={c.textMuted}
+    <ImeTextInput {...props} accessibilityLabel={label} placeholderTextColor={c.textMuted}
       style={[styles.input, { borderColor: error ? c.error : c.controlBorder, color: c.text, backgroundColor: c.surface, fontFamily: Fonts.sans }, style]} />
     {error ? <AppText variant="caption" tone="error" accessibilityLiveRegion="polite">{error}</AppText> : helper ? <AppText variant="caption" tone="textSecondary">{helper}</AppText> : null}
   </View>;

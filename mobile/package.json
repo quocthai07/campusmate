@@ -51,7 +51,7 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/api/*.test.mjs src/features/subjects/*.test.mjs src/features/focus/*.test.mjs src/features/materials/*.test.mjs"
+    "test": "node --experimental-strip-types --test src/api/*.test.mjs src/components/ui/*.test.mjs src/features/subjects/*.test.mjs src/features/tasks/*.test.mjs src/features/focus/*.test.mjs src/features/materials/*.test.mjs"
   },
   "private": true
 }

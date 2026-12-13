@@ -1,3 +1,4 @@
+import { normalizeClock, parseFlexibleDateToIso } from '../../components/ui/date-time-combo-helpers.ts';
 export type TaskStatus = 'NotStarted' | 'InProgress' | 'Completed';
 export type TaskPriority = 'Low' | 'Medium' | 'High';
 export type Task = {
@@ -78,27 +79,17 @@ export function priorityTasks(tasks: Task[], today: string, limit = 3) {
 }
 
 export function normalizeDay(value: string) {
-  const text = value.trim();
-  if (!text) return null;
-  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text);
-  if (!match) return undefined;
-  const iso = match[3] + '-' + match[2].padStart(2, '0') + '-' + match[1].padStart(2, '0');
-  const date = new Date(iso + 'T00:00:00Z');
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === iso && !iso.startsWith('0000') ? iso : undefined;
+  return value.trim() ? parseFlexibleDateToIso(value) ?? undefined : null;
 }
 
 export function normalizeTime(value: string) {
-  const text = value.trim();
-  if (!text) return null;
-  const match = /^(\d{1,2}):(\d{2})$/.exec(text);
-  if (!match || Number(match[1]) > 23 || Number(match[2]) > 59) return undefined;
-  return match[1].padStart(2, '0') + ':' + match[2] + ':00';
+  return value.trim() ? normalizeClock(value) : null;
 }
 
 export function formValues(task?: Task): TaskFormValues {
   return {
     title: task?.title ?? '', description: task?.description ?? '', priority: task?.priority ?? 'Medium', subjectId: task?.subjectId ?? null,
-    plannedDate: displayDay(task?.plannedDate ?? null), dueDate: displayDay(task?.dueDate ?? null), dueTime: task?.dueTime?.slice(0, 5) ?? '',
+    plannedDate: displayDay(task?.plannedDate ?? null), dueDate: displayDay(task?.dueDate ?? null), dueTime: task?.dueTime?.replace(/^(\d{2}:\d{2}):00$/, '$1') ?? '',
   };
 }
 

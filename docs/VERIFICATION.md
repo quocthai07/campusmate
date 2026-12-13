@@ -95,3 +95,12 @@ Mobile qua `npm run typecheck`, `npm run lint`, 11 bài của `npm test` và exp
 - Chạy kiểm tra tự động trên `mobile/`: `npm run typecheck` qua, `npm run lint` qua (0 lỗi/cảnh báo), `npm test` qua 24/24 bài (gồm 4 bài unit test quy tắc `Materials`: kiểm tra form ghi chú, giới hạn 10 MB, xử lý HTTP 413 có/không có `code`, định dạng tên tệp cục bộ an toàn).
 - **Chờ nghiệm thu trên máy ảo / APK thật**: kiểm tra upload PDF, xóa tệp PDF gốc trên máy ảo/điện thoại rồi mở lại từ app (NT-11), và thử trạng thái ngoại tuyến với backend Docker thật.
 - Đã kiểm tra chuỗi tiếng Việt dạng dấu tách rời (NFD) và trường hợp thiếu dung lượng tệp bằng unit test. Cần thử trực tiếp Telex/VNI ở cả tiêu đề và nội dung, lưu khi mất mạng, thử lại sau khi kết nối và kiểm tra tệp tạm sau đăng xuất.
+
+## Nhập tiếng Việt, lịch, công việc và tập trung — 14/12/2026
+
+- Trong `mobile/`, `npm run typecheck` và `npm run lint` đạt. `npm test` đạt 36/36 bài, gồm cả Tasks, bộ chọn ngày giờ, kiểm tra hạn đã qua và trạng thái phiên Focus. Bộ test này chạy cục bộ. Kiểm tra thiết kế đạt 12 SVG và 40 cặp màu tương phản.
+- Dùng APK debug trên máy ảo Android, Metro và API chạy với PostgreSQL, Mailpit tạm. Gõ Telex trên Gboard cho kết quả “Tiếng việt” ở trường tiêu đề công việc, giữ con trỏ và lưu được công việc bằng mẫu Hôm nay. Bộ chọn giờ cho phép chọn 21:03.
+- Đếm được 16 màu môn. Mở lại môn đã lưu thấy đúng `#0F766E`. Chọn tiết 1–3 và lưu được lịch thứ Hai 06:30–09:00. Nhập `2026-12-19` trong lịch, chạm Áp dụng một lần khi bàn phím mở và thấy thứ Bảy 19/12.
+- Đổi Focus từ 25 xuống 15 phút, chạm vòng tròn để bắt đầu, tạm dừng ở 14:32, chạy tiếp 3 giây và tạm dừng ở 14:29. Đã bỏ phiên thử. Chưa chạy hết một phiên để nghiệm thu cộng điểm trong vòng này.
+- Khi API hết thời gian chờ, biểu mẫu sửa môn giữ mã vừa nhập. Bật chế độ máy bay thấy thông báo ngoại tuyến, nút Lưu môn bị khóa và bản nháp còn nguyên. Bật mạng lại và lưu thành công.
+- Phạm vi kiểm tra thủ công là máy ảo Android với APK debug. Chưa thử bản release, máy thật hoặc bàn phím khác trong vòng này.
