@@ -11,7 +11,7 @@
       "icon": "./assets/images/campusmate-icon.png"
     },
     "android": {
-      "package": "com.campusmate.app",
+      "package": "com.campusmate.app1",
       "permissions": [
         "android.permission.SCHEDULE_EXACT_ALARM"
       ],
