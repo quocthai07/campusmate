@@ -14,7 +14,7 @@ async function send<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
 }
 
-export function listTasks(filter: { date?: string; status?: TaskStatus }, signal: AbortSignal) {
+export function listTasks(filter: { date?: string; status?: TaskStatus; subjectId?: string }, signal: AbortSignal) {
   const query = Object.entries(filter).filter(([, value]) => value).map(([key, value]) => key + '=' + encodeURIComponent(value)).join('&');
   return send<Task[]>('/tasks' + (query ? '?' + query : ''), { signal });
 }

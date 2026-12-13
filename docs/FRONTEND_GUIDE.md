@@ -14,7 +14,7 @@ Tài liệu này dành cho thành viên nhóm và AI làm giao diện trong `mob
 | Subjects | Có môn học, lịch lặp và buổi học theo khoảng ngày. Giữ các chức năng đã có của module, gồm nhập theo tiết, lưới tuần và cách trình bày tham chiếu VLE. |
 | Focus | Có cài đặt tập trung, ghi nhận phiên, tổng điểm và mốc quà. Chỉ cập nhật điểm/quà sau phản hồi máy chủ. |
 | Tasks | Mobile đã nối API danh sách, thêm, sửa, xóa, hoàn thành và mở lại công việc. |
-| Materials | Backend đã có CRUD ghi chú (`/api/v1/subjects/{id}/notes`, `/api/v1/notes/{id}`) và tài liệu tối đa 10 MB (`/api/v1/subjects/{id}/documents`, `/api/v1/documents/{id}`, `/api/v1/documents/{id}/download`). Giao diện mobile hiện vẫn ở chế độ xem mẫu, chưa nối API thật; không báo tải lên hoặc lưu ghi chú thành công khi chưa gọi API. |
+| Materials | Đã nối backend và mobile: CRUD ghi chú (`/api/v1/subjects/{id}/notes`, `/api/v1/notes/{id}`) và tài liệu tối đa 10 MB (`/api/v1/subjects/{id}/documents`, `/api/v1/documents/{id}`, `/api/v1/documents/{id}/download`) tại màn chi tiết môn (`/subjects/[id]`). Chế độ demo vẫn dùng `SubjectPreviewScreen` chỉ đọc. |
 | Reminders | Có `GET /api/v1/reminders?days=14` và luồng đặt thông báo cục bộ bằng `expo-notifications`. Các ca mất mạng và khởi động lại cần kiểm tra trên APK Android. |
 
 Các endpoint thực tế được gắn tại `backend/Api/Endpoints.cs`. Mọi thay đổi trạng thái tích hợp cần cập nhật bảng này và README; không coi một entity/database table là endpoint đã có.
@@ -105,7 +105,7 @@ mobile/src/
 └── theme/tokens.json           # Nguồn token Blue Study duy nhất
 ```
 
-Route `subjects/[id]` có thể dùng cho màn hình chi tiết môn/demo khi hiện diện trong nhánh. File route chỉ nối điều hướng với màn hình; không đặt API client, nghiệp vụ hoặc dữ liệu mẫu trong `app/`. Không tạo navigator riêng cạnh Expo Router. Các helper nhập ngày/tiết học và test của Subjects vẫn ở module Subjects.
+Từ danh sách môn, chọn **Tài liệu & Ghi chú** để mở `subjects/[id]`. Khi đăng xuất, ứng dụng dọn thư mục tạm `materials` trên điện thoại và thu hồi URL tệp trên web. File route chỉ nối điều hướng với màn hình; không đặt API client, nghiệp vụ hoặc dữ liệu mẫu trong `app/`. Không tạo navigator riêng cạnh Expo Router. Các helper nhập ngày/tiết học và test của Subjects vẫn ở module Subjects.
 
 ### Theme và thiết kế dùng chung
 

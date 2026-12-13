@@ -88,3 +88,10 @@ Mobile qua `npm run typecheck`, `npm run lint`, 11 bài của `npm test` và exp
 
 - Backend qua 62/62 kiểm thử. Ca tích hợp Reminders dùng endpoint Tasks để tạo, dời hạn và hoàn thành công việc, rồi đối chiếu mốc nhắc, ID ổn định và múi giờ tài khoản.
 - Mobile qua typecheck, lint, 20 bài của `npm test`, 4 bài Tasks chạy riêng và export bundle Android. Ca thông báo ngoại tuyến và sau khi khởi động lại vẫn chờ thử trên APK.
+
+## Materials Mobile — 13/12/2026
+
+- Đã nối `mobile/src/api/materials.ts` và màn chi tiết môn `SubjectMaterialsScreen` (thẻ Tài liệu: upload ≤ 10 MB, tải về bộ nhớ đệm & mở PDF/tệp hoặc xem ảnh trong app, xóa; thẻ Ghi chú: xem/thêm/sửa/xóa, giữ nội dung form khi lưu lỗi và khóa nút ghi khi ngoại tuyến).
+- Chạy kiểm tra tự động trên `mobile/`: `npm run typecheck` qua, `npm run lint` qua (0 lỗi/cảnh báo), `npm test` qua 24/24 bài (gồm 4 bài unit test quy tắc `Materials`: kiểm tra form ghi chú, giới hạn 10 MB, xử lý HTTP 413 có/không có `code`, định dạng tên tệp cục bộ an toàn).
+- **Chờ nghiệm thu trên máy ảo / APK thật**: kiểm tra upload PDF, xóa tệp PDF gốc trên máy ảo/điện thoại rồi mở lại từ app (NT-11), và thử trạng thái ngoại tuyến với backend Docker thật.
+- Đã kiểm tra chuỗi tiếng Việt dạng dấu tách rời (NFD) và trường hợp thiếu dung lượng tệp bằng unit test. Cần thử trực tiếp Telex/VNI ở cả tiêu đề và nội dung, lưu khi mất mạng, thử lại sau khi kết nối và kiểm tra tệp tạm sau đăng xuất.
