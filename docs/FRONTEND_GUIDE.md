@@ -10,16 +10,16 @@ Tài liệu này dành cho thành viên nhóm và AI làm giao diện trong `mob
 
 | Phần | Trạng thái nối backend |
 | --- | --- |
-| Identity | Có đăng ký, đăng nhập email và đọc hồ sơ `/me`. Mobile dùng tài khoản thật, không cần phiên Development cố định. |
+| Identity | Đăng ký và xác thực email bằng OTP, đăng nhập email hoặc Google, đặt lại mật khẩu, làm mới phiên và đăng xuất. API hồ sơ là `GET /api/v1/me`. |
 | Subjects | Có môn học, lịch lặp và buổi học theo khoảng ngày. Giữ các chức năng đã có của module, gồm nhập theo tiết, lưới tuần và cách trình bày tham chiếu VLE. |
 | Focus | Có cài đặt tập trung, ghi nhận phiên, tổng điểm và mốc quà. Chỉ cập nhật điểm/quà sau phản hồi máy chủ. |
-| Tasks | Chưa có endpoint nghiệp vụ trong backend hiện tại. Giao diện mẫu/demo là chỉ đọc và phải được ghi nhãn; biểu mẫu không báo đã lưu giả. |
-| Materials | Chưa có endpoint ghi chú/tài liệu. Không báo tải lên hoặc lưu ghi chú thành công. Giới hạn 10 MB là yêu cầu để tích hợp sau. |
+| Tasks | Mobile đã nối API danh sách, thêm, sửa, xóa, hoàn thành và mở lại công việc. |
+| Materials | Backend đã có CRUD ghi chú (`/api/v1/subjects/{id}/notes`, `/api/v1/notes/{id}`) và tài liệu tối đa 10 MB (`/api/v1/subjects/{id}/documents`, `/api/v1/documents/{id}`, `/api/v1/documents/{id}/download`). Giao diện mobile hiện vẫn ở chế độ xem mẫu, chưa nối API thật; không báo tải lên hoặc lưu ghi chú thành công khi chưa gọi API. |
 | Reminders | Có `GET /api/v1/reminders?days=14` và luồng đặt thông báo cục bộ bằng `expo-notifications`. Các ca mất mạng và khởi động lại cần kiểm tra trên APK Android. |
 
 Các endpoint thực tế được gắn tại `backend/Api/Endpoints.cs`. Mọi thay đổi trạng thái tích hợp cần cập nhật bảng này và README; không coi một entity/database table là endpoint đã có.
 
-Bản nộp không có học kỳ, việc con, tìm kiếm, Google login, Google Calendar, widget, làm mới token, xóa mềm, kiểm tra phiên bản bản ghi hoặc sửa khi mất mạng (§9.1 và implementation_rules §11). R-46 quy định mốc hạn chế gộp; yêu cầu mới về giao diện đã được người dùng cho phép vẫn được triển khai trong phạm vi yêu cầu đó, không tự mở thêm nghiệp vụ hoặc bỏ qua review.
+Phần Identity hiện tại mở rộng phạm vi ban đầu ở §9.1 với OTP, quên mật khẩu, đăng nhập Google và làm mới phiên. Các phần học kỳ, việc con, tìm kiếm, Google Calendar, widget, xóa mềm, kiểm tra phiên bản bản ghi và sửa khi mất mạng vẫn theo kế hoạch ở §9.1 và implementation_rules §11.
 
 ## 2. Chạy sau khi clone
 
@@ -27,9 +27,9 @@ Bản nộp không có học kỳ, việc con, tìm kiếm, Google login, Google
 
 Làm theo [backend/README.md](../backend/README.md) để cấu hình PostgreSQL và JWT, rồi khởi động API. Cần chuỗi kết nối hợp lệ có database, user, mật khẩu; `Jwt__SigningKey` là khóa bí mật ngẫu nhiên tối thiểu 32 ký tự. Không đưa khóa, mật khẩu hoặc token vào mobile hay Git. Nếu thiếu DB/JWT, luồng đăng nhập thật không chạy được.
 
-Kiểm tra `/health` của API. Khi chạy Development có `/openapi/v1.json`. Địa chỉ HTTP chỉ phục vụ phát triển; bản production dùng HTTPS theo R-50.
+Trong `backend/Api`, chạy `docker compose -p campusmate-dev --profile dev-mail up -d --build` để bật API, PostgreSQL và Mailpit. Kiểm tra [trạng thái API](http://localhost:8080/health) và mở [hộp thư Mailpit](http://localhost:8025) trên máy tính để đọc OTP. Khi chạy Development có `/openapi/v1.json`. Bản production dùng HTTPS theo R-50.
 
-Nhánh `Long` dùng đăng ký và đăng nhập trực tiếp bằng email, mật khẩu. Luồng OTP qua SMTP nằm trên `origin/main`. Khi thử OTP trên nhánh có tính năng này, các biến `Smtp__...` thuộc cấu hình riêng của backend tại `backend/Api/.env`. Xem hướng dẫn đúng phiên bản bằng `git show origin/main:docs/IDENTITY_TESTING.md`.
+Các biến `Smtp__...` thuộc cấu hình riêng của backend tại `backend/Api/.env`. Xem cách thử OTP trong [hướng dẫn Identity](IDENTITY_TESTING.md).
 
 ### Chạy bản debug bằng Android Studio
 
@@ -55,7 +55,9 @@ Khi đổi logo launcher hoặc cấu hình native trên một project đã tạ
 
 `EXPO_PUBLIC_API_URL` là **địa chỉ gốc, không thêm `/api/v1`**. Ví dụ đúng: `http://10.0.2.2:5146`. Các hàm trong `src/api` tự dùng đường dẫn API. Biến `EXPO_PUBLIC_*` được đưa vào bundle nên chỉ chứa cấu hình công khai, không chứa bí mật.
 
-Biến PowerShell chỉ có hiệu lực trong terminal hiện tại. Sau khi đổi biến cấu hình, khởi động lại Expo. Đăng ký bằng họ tên/email/mật khẩu rồi đăng nhập để thử API thực.
+Biến PowerShell chỉ có hiệu lực trong terminal hiện tại. Sau khi đổi biến cấu hình, khởi động lại Expo. Đăng ký bằng họ tên, email và mật khẩu, rồi nhập mã trong Mailpit. Với tài khoản tạo trước khi nâng cấp, đăng nhập lại và yêu cầu gửi mã nếu thấy thông báo cần xác thực email.
+
+**Đăng nhập Google trên Android** cần bản dựng có thư viện native và máy ảo hỗ trợ Google Play. Đặt `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` trên mobile trùng với `Google__WebClientId` trên API. Cả hai dùng OAuth client ID loại Web. Đăng ký riêng OAuth client Android theo package và SHA-1 của khóa ký bản dựng. Nút Google chỉ hiện trong bản Android đã cấu hình, ngoài Expo Go. Dùng tài khoản Gmail hoặc Google Workspace đã xác minh. Xem [hướng dẫn thử Identity trên API và máy ảo](IDENTITY_TESTING.md).
 
 ### Xem demo giao diện
 
@@ -131,15 +133,31 @@ Khi giao việc cho AI, nêu rõ màn hình/module, mã R/QT liên quan, hành v
 - Offline hiển thị dữ liệu đã tải cùng thời điểm cập nhật khi có; khóa thêm, sửa, xóa. Giữ thời điểm lần tải thật, không đóng dấu thời gian mới chỉ vì đọc lại cache. Lưu lỗi giữ nội dung và cho Thử lại (DB-04, DB-06, R-39).
 - Native cất token trong SecureStore; cache dùng SQLite key-value. Web giữ token trong bộ nhớ, không persist vào localStorage; tải lại trang cần đăng nhập lại. Cache không phải nguồn dữ liệu gốc (R-41, spec §1.3).
 - Đăng xuất xóa token, dữ liệu đệm và lịch thông báo nhắc đã đặt trên thiết bị (R-41).
-- Mobile tải nhắc khi khôi phục phiên, đưa ứng dụng lên màn hình, có mạng trở lại hoặc lưu thay đổi Subjects thành công. Danh sách đã đặt chỉ thay đổi sau khi nhận dữ liệu máy chủ thành công (R-40). Khi tích hợp thao tác ghi Tasks, gọi cập nhật nhắc sau phản hồi lưu thành công.
+- Mobile tải nhắc khi khôi phục phiên, đưa ứng dụng lên màn hình, có mạng trở lại hoặc lưu thay đổi lịch học và công việc thành công. Danh sách đã đặt chỉ thay đổi sau khi nhận dữ liệu máy chủ thành công (R-40).
 
-### Đăng nhập
+### Đăng nhập và quản lý phiên
 
-Đăng ký gửi `{ fullName, email, password }`; đăng nhập gửi `{ email, password }`. Backend trả `{ accessToken, tokenType, expiresAt, user }`, trong đó user có `id`, `email`, `fullName`, `timeZoneId`. Dùng `/api/v1/me` để lấy hồ sơ. Lỗi đăng nhập hiển thị chung, không tiết lộ email tồn tại hay mật khẩu sai (R-31). Không tự làm refresh token trong phạm vi này.
+Các đường dẫn trong bảng dùng phương thức `POST` và tiền tố `/api/v1/auth`.
+
+| Đường dẫn | Dữ liệu gửi | Kết quả thành công |
+| --- | --- | --- |
+| `/register` | `{ fullName, email, password }` | `201` kèm `{ email, requiresEmailVerification }`. Mở bước nhập OTP. |
+| `/verify-email` | `{ email, code }` | `200` kèm phiên đăng nhập |
+| `/resend-verification` | `{ email }` | `204` |
+| `/login` | `{ email, password }` | `200` kèm phiên đăng nhập |
+| `/google` | `{ idToken }` | `200` kèm phiên đăng nhập |
+| `/forgot-password` | `{ email }` | `204`. Ứng dụng hiển thị thông báo chung cho mọi email đúng định dạng. |
+| `/reset-password` | `{ email, code, newPassword }` | `204` và thu hồi các phiên cũ. Đăng nhập lại bằng mật khẩu mới. |
+| `/refresh` | `{ refreshToken }` | `200` kèm cặp token mới |
+| `/logout` | `{ refreshToken }` | `204` và thu hồi phiên tương ứng |
+
+Giữ OTP ở dạng chuỗi để bảo toàn số 0 đầu mã. Mỗi mã dùng một lần trong 10 phút cho đúng mục đích. Khi API trả `403 email_not_verified`, chuyển sang bước xác thực. Với `401 invalid_credentials`, hiển thị lỗi chung theo R-31.
+
+Phiên đăng nhập có dạng `{ accessToken, tokenType, expiresAt, refreshToken, refreshExpiresAt, user }`. Mặc định access token có hiệu lực 15 phút, phiên có thể làm mới trong 30 ngày kể từ lúc đăng nhập. Mỗi lần làm mới tiêu thụ refresh token hiện tại. Các request đồng thời phải dùng chung một lần làm mới và lưu cặp token mới trước khi thử lại. Khi mất mạng, giữ phiên còn hạn để đọc dữ liệu đệm theo tài khoản.
 
 ### Công việc và ngày giờ
 
-Ngày dự định và hạn chót là hai trường độc lập. Ngày dự định chỉ có ngày; hạn chót có ngày và giờ tùy chọn. Không có giờ thì hạn là 23:59; có giờ mà thiếu ngày là lỗi (R-25, QT-28). Chọn 100% không tự đánh dấu hoàn thành (QT-09). Không tính lại tiến độ hoặc trạng thái trong mobile (R-37); Tasks hiện chưa có endpoint nên không thực hiện các phép tính giả để minh họa đã lưu.
+Ngày dự định và hạn chót là hai trường độc lập. Ngày dự định chỉ có ngày, còn hạn chót có ngày và giờ tùy chọn. Hạn chỉ có ngày được tính lúc 23:59. Nhập giờ hạn chót cần chọn ngày (R-25, QT-28). Công việc ở mức 100% vẫn cần thao tác đánh dấu hoàn thành (QT-09). Mobile dùng tiến độ và trạng thái do API trả về (R-37).
 
 ### Focus và mốc quà
 

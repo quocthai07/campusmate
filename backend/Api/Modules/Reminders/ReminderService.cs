@@ -5,7 +5,7 @@ using CampusMate.Api.Modules.Tasks;
 namespace CampusMate.Api.Modules.Reminders;
 
 internal sealed class ReminderService(
-    ISubjectReader subjectReader, ITaskReader taskReader, ICurrentUser currentUser, TimeProvider clock)
+    ISubjectReader subjectReader, ITaskReader taskReader, ICurrentAccountTimeZone accountTimeZone, TimeProvider clock)
 {
     private const int ClassLeadMinutes = 30;
     private const int DayLeadMinutes = 24 * 60;
@@ -15,12 +15,12 @@ internal sealed class ReminderService(
     {
         var now = clock.GetUtcNow();
         var cutoff = now.AddDays(days);
-        var timeZone = await currentUser.GetTimeZoneAsync(cancellationToken);
+        var timeZone = await accountTimeZone.GetTimeZoneAsync(cancellationToken);
 
         // Read events that can fall beyond the window while their notification is inside it.
         var firstDate = LocalDate(now, timeZone);
-        var tasks = await taskReader.GetPendingDeadlinesAsync(
-            firstDate, LocalDate(cutoff.AddMinutes(DayLeadMinutes), timeZone), timeZone, cancellationToken);
+        var tasks = await taskReader.GetOpenDeadlinesAsync(
+            firstDate, LocalDate(cutoff.AddMinutes(DayLeadMinutes), timeZone), cancellationToken);
         var classes = await subjectReader.GetSessionsAsync(
             firstDate, LocalDate(cutoff.AddMinutes(ClassLeadMinutes), timeZone), cancellationToken);
         var reminders = new List<ReminderResponse>();

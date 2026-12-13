@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15 AS preparer
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16 AS preparer
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl ca-certificates \

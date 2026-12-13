@@ -40,9 +40,10 @@ public class TaskItem : IUserOwned
 
     public void UpdateDetails(string title, string? description, TaskPriority priority)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+        if (string.IsNullOrWhiteSpace(title))
+            throw new DomainException("title_required", "Title is required.");
         if (!Enum.IsDefined(priority))
-            throw new ArgumentOutOfRangeException(nameof(priority));
+            throw new DomainException("invalid_priority", "Priority is not a valid value.");
 
         Title = title.Trim();
         Description = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
@@ -56,7 +57,7 @@ public class TaskItem : IUserOwned
     public void ChangeDeadline(DateOnly? dueDate, TimeOnly? dueTime)
     {
         if (dueTime is not null && dueDate is null)
-            throw new ArgumentException("A due time requires a due date.", nameof(dueTime));
+            throw new DomainException("due_time_requires_due_date", "A due time requires a due date.");
 
         DueDate = dueDate;
         DueTime = dueTime;
@@ -64,8 +65,8 @@ public class TaskItem : IUserOwned
 
     public void SetProgress(int percent)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(percent);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(percent, 100);
+        if (percent is < 0 or > 100)
+            throw new DomainException("invalid_progress", "Progress must be between 0 and 100.");
         ProgressPercent = percent;
     }
 

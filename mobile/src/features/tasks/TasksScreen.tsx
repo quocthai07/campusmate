@@ -1,26 +1,74 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, View } from 'react-native';
-import { demoTasks, type TaskPreview } from '@/api/demo';
-import { AppText, Button, IconButton, Screen, ScreenHeader, StateView, uiStyles } from '@/components/ui/app-ui';
-import { Spacing } from '@/constants/theme';
+import { useCallback, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { listTasks, type TaskStatus } from '@/api/tasks';
+import { AppText, Button, IconButton, InlineError, Screen, ScreenHeader, StateView, uiStyles } from '@/components/ui/app-ui';
+import { Radius, Spacing } from '@/constants/theme';
 import { useSession } from '@/features/auth/session';
+import { useResource } from '@/hooks/use-resource';
 import { useTheme } from '@/hooks/use-theme';
 import TaskCard from './TaskCard';
-const statuses = ['Tất cả', 'Chưa làm', 'Đang làm', 'Hoàn thành'] as const;
+import { demoTaskList, useTaskSubjects, useTaskToday } from './task-data';
+import { dayMonth, groupTasks, shiftDay, statusLabels, taskDay } from './task-rules';
+import { dateLabel } from './display-date';
+
+const filters: (TaskStatus | null)[] = [null, 'NotStarted', 'InProgress', 'Completed'];
+
 export default function TasksScreen() {
-  const { mode } = useSession();
+  const { mode, isOnline } = useSession();
   const c = useTheme();
-  const [filter, setFilter] = useState<string>('Tất cả');
-  const [todayOnly, setTodayOnly] = useState(false);
-  const tasks = (todayOnly ? demoTasks.slice(1) : demoTasks).filter(task => filter === 'Tất cả' || task.status === filter);
-  const group = (title: string, rows: TaskPreview[]) => rows.length ? <View style={{ gap: Spacing.md }}><AppText variant="title">{title}</AppText>{rows.map(task => <TaskCard key={task.id} task={task} />)}</View> : null;
-  return <Screen>
-    <ScreenHeader title="Công việc" subtitle="Từng việc nhỏ, tiến thêm một chút." right={<IconButton name="plus" label="Xem biểu mẫu thêm công việc" onPress={() => router.push('/tasks/new')} />} />
-    {mode === 'demo' ? <>
-      <Button title={todayOnly ? 'Hôm nay · 10/12' : 'Tất cả ngày'} icon="calendar" variant="secondary" onPress={() => setTodayOnly(value => !value)} />
-      <View style={[uiStyles.row, { gap: Spacing.sm }]}>{statuses.map(status => <Pressable key={status} accessibilityRole="button" accessibilityLabel={status} accessibilityState={{ selected: filter === status }} aria-pressed={filter === status} onPress={() => setFilter(status)} style={({ pressed }) => ({ flex: 1, minHeight: 48, paddingVertical: 10, paddingHorizontal: 4, borderRadius: 12, borderWidth: 1, borderColor: filter === status ? c.primary : c.controlBorder, backgroundColor: filter === status ? c.primary : c.surface, justifyContent: 'center', opacity: pressed ? 0.75 : 1 })}><AppText variant="caption" tone={filter === status ? 'onPrimary' : 'textSecondary'} style={{ textAlign: 'center' }}>{status}</AppText></Pressable>)}</View>
-      {tasks.length ? <>{group('Quá hạn', tasks.filter(task => task.overdue))}{group('Hôm nay · 10/12', tasks.filter(task => !task.overdue))}</> : <StateView status="empty" title="Không có công việc phù hợp" message="Thử chọn một trạng thái khác." action={<Button title="Xem tất cả" onPress={() => setFilter('Tất cả')} />} />}
-    </> : <StateView status="empty" title="Công việc đang được hoàn thiện" message="Bạn sẽ quản lý ngày dự định, hạn chót và tiến độ tại đây khi tính năng sẵn sàng." action={<Button title="Xem biểu mẫu" variant="secondary" onPress={() => router.push('/tasks/new')} />} />}
+  const today = useTaskToday();
+  const [day, setDay] = useState<string | null>(null);
+  const [status, setStatus] = useState<TaskStatus | null>(null);
+  const { byId } = useTaskSubjects();
+  const load = useCallback((signal: AbortSignal) => mode === 'demo'
+    ? Promise.resolve(demoTaskList.filter(task => (!day || taskDay(task) === day) && (!status || task.status === status)))
+    : listTasks({ date: day ?? undefined, status: status ?? undefined }, signal), [mode, day, status]);
+  const resource = useResource('tasks:' + (day ?? 'all') + ':' + (status ?? 'all'), load);
+  const tasks = resource.data;
+  const writable = mode === 'live' && isOnline;
+  const dayTitle = !day ? 'Tất cả ngày' : day === today ? 'Hôm nay · ' + dayMonth(day) : day === shiftDay(today, 1) ? 'Ngày mai · ' + dayMonth(day) : dateLabel(day);
+  const card = (id: string) => { const task = tasks!.find(item => item.id === id)!; return <TaskCard key={id} task={task} subject={task.subjectId ? byId.get(task.subjectId) : undefined} today={today} />; };
+
+  return <Screen onRefresh={resource.reload} refreshing={resource.loading && Boolean(tasks)} cachedAt={resource.error ? resource.cachedAt : undefined}>
+    <ScreenHeader title="Công việc" subtitle="Từng việc nhỏ, tiến thêm một chút."
+      right={<IconButton name="plus" label="Thêm công việc" disabled={!writable} onPress={() => router.push('/tasks/new')} />} />
+    <View style={[uiStyles.row, styles.days]}>
+      <IconButton name="back" label="Ngày trước" onPress={() => setDay(shiftDay(day ?? today, -1))} />
+      <Pressable accessibilityRole="button" accessibilityLabel={day ? 'Đang xem ' + dayTitle + '. Chạm để xem tất cả ngày' : 'Đang xem tất cả ngày. Chạm để xem hôm nay'} onPress={() => setDay(day ? null : today)}
+        style={({ pressed }) => [styles.dayLabel, { borderColor: c.controlBorder, backgroundColor: c.surface, opacity: pressed ? 0.75 : 1 }]}>
+        <AppText variant="label" style={styles.center}>{dayTitle}</AppText>
+        <AppText variant="caption" tone="textSecondary" style={styles.center}>{day ? 'Chạm để xem tất cả' : 'Chạm để xem hôm nay'}</AppText>
+      </Pressable>
+      <IconButton name="chevron" label="Ngày sau" onPress={() => setDay(shiftDay(day ?? today, 1))} />
+    </View>
+    <View style={[uiStyles.row, { gap: Spacing.sm }]} accessibilityRole="radiogroup">
+      {filters.map(value => {
+        const selected = status === value;
+        const label = value ? statusLabels[value] : 'Tất cả';
+        return <Pressable key={label} accessibilityRole="radio" accessibilityLabel={label} accessibilityState={{ checked: selected }} onPress={() => setStatus(value)}
+          style={({ pressed }) => [styles.chip, { borderColor: selected ? c.primary : c.controlBorder, backgroundColor: selected ? c.primary : c.surface, opacity: pressed ? 0.75 : 1 }]}>
+          <AppText variant="caption" tone={selected ? 'onPrimary' : 'textSecondary'} style={styles.center}>{label}</AppText>
+        </Pressable>;
+      })}
+    </View>
+    {!tasks ? <StateView status={resource.loading ? 'loading' : 'error'} title={resource.loading ? 'Đang tải công việc' : 'Chưa thể tải công việc'} message={resource.error} onRetry={resource.loading ? undefined : resource.reload} /> : <>
+      {resource.error && <InlineError message={'Đang xem danh sách đã tải. ' + resource.error} />}
+      {tasks.length === 0 ? <StateView status="empty" title={status || day ? 'Không có công việc phù hợp' : 'Chưa có công việc'}
+        message={status || day ? 'Thử chọn ngày hoặc trạng thái khác.' : 'Thêm việc đầu tiên để lên kế hoạch cho ngày của bạn.'}
+        action={status || day ? <Button title="Xem tất cả" variant="secondary" onPress={() => { setStatus(null); setDay(null); }} /> : <Button title="Thêm công việc" icon="plus" disabled={!writable} onPress={() => router.push('/tasks/new')} />} />
+        : day ? <View style={{ gap: Spacing.md }}>{tasks.map(task => card(task.id))}</View>
+          : groupTasks(tasks, today).map(group => <View key={group.key} style={{ gap: Spacing.md }}>
+            <AppText variant="title" accessibilityRole="header">{group.title} · {group.tasks.length}</AppText>
+            {group.tasks.map(task => card(task.id))}
+          </View>)}
+    </>}
   </Screen>;
 }
+
+const styles = StyleSheet.create({
+  days: { gap: Spacing.sm },
+  dayLabel: { flex: 1, minHeight: 48, borderWidth: 1, borderRadius: Radius.input, paddingVertical: Spacing.xs, paddingHorizontal: Spacing.sm, justifyContent: 'center' },
+  chip: { flex: 1, minHeight: 48, paddingVertical: 10, paddingHorizontal: 4, borderRadius: Radius.input, borderWidth: 1, justifyContent: 'center' },
+  center: { textAlign: 'center' },
+});

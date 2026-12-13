@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
+using CampusMate.Api;
 using CampusMate.Api.Common;
 using CampusMate.Api.Modules.Identity;
 using CampusMate.Api.Modules.Reminders;
@@ -13,7 +14,9 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Xunit;
@@ -33,14 +36,21 @@ public sealed class ReminderEndpointTests
         using var scope = app.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         var owner = CreateUser("owner");
-        var task = CreateTask(owner, "Nộp báo cáo", new(2026, 12, 7), new(15, 0));
-        var completed = CreateTask(owner, "Đã nộp", new(2026, 12, 7), new(15, 0));
+        var completed = CreateTask(owner, "Đã nộp", new(2026, 12, 7), new(17, 0));
         completed.Complete(Now);
         var withoutDeadline = TaskItem.Create(owner.Id, "Việc chưa có hạn", Now);
         withoutDeadline.Plan(new(2026, 12, 8));
-        db.AddRange(owner, task, completed, withoutDeadline);
+        db.AddRange(owner, completed, withoutDeadline);
+        db.Entry(owner).Property(user => user.TimeZoneId).CurrentValue = "Asia/Tokyo";
         await db.SaveChangesAsync();
         using var client = CreateClient(app, owner);
+
+        const string title = "Nộp báo cáo";
+        var createTask = new CreateTaskRequest(title, null, null, null, null, new(2026, 12, 7), new(17, 0));
+        using var created = await client.PostAsJsonAsync("/api/v1/tasks", createTask);
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var task = (await created.Content.ReadFromJsonAsync<TaskResponse>())!;
+        var taskUrl = $"/api/v1/tasks/{task.Id}";
 
         using var firstResponse = await client.GetAsync(Url + "?days=14");
         Assert.Equal(HttpStatusCode.OK, firstResponse.StatusCode);
@@ -48,13 +58,14 @@ public sealed class ReminderEndpointTests
         var first = Assert.Single((await firstResponse.Content.ReadFromJsonAsync<ReminderResponse[]>())!);
         Assert.Equal($"task:{task.Id}:120", first.Id);
         Assert.Equal("task", first.Kind);
-        Assert.Equal("Nộp báo cáo", first.Title);
+        Assert.Equal(title, first.Title);
         Assert.Equal(task.Id, first.TaskId);
         Assert.Equal(Now.AddHours(3), first.TriggerAtUtc);
         Assert.Equal(TimeSpan.Zero, first.TriggerAtUtc.Offset);
 
-        task.ChangeDeadline(new(2026, 12, 9), new(15, 0));
-        await db.SaveChangesAsync();
+        var moveTask = new UpdateTaskRequest(title, null, null, null, null, new(2026, 12, 9), new(17, 0));
+        using var updated = await client.PutAsJsonAsync(taskUrl, moveTask);
+        Assert.Equal(HttpStatusCode.OK, updated.StatusCode);
 
         var moved = (await client.GetFromJsonAsync<ReminderResponse[]>(Url))!;
         Assert.Collection(moved,
@@ -69,8 +80,8 @@ public sealed class ReminderEndpointTests
                 Assert.Equal(new DateTimeOffset(2026, 12, 9, 6, 0, 0, TimeSpan.Zero), reminder.TriggerAtUtc);
             });
 
-        task.Complete(Now);
-        await db.SaveChangesAsync();
+        using var finished = await client.PostAsync(taskUrl + "/complete", null);
+        Assert.Equal(HttpStatusCode.OK, finished.StatusCode);
         Assert.Empty((await client.GetFromJsonAsync<ReminderResponse[]>(Url))!);
     }
 
@@ -177,21 +188,20 @@ public sealed class ReminderEndpointTests
         await connection.OpenAsync();
         var builder = WebApplication.CreateBuilder();
         builder.WebHost.UseTestServer();
+        builder.Logging.ClearProviders();
         builder.Configuration["Jwt:Issuer"] = "CampusMate.ReminderTests";
         builder.Configuration["Jwt:Audience"] = "CampusMate.ReminderTests";
         builder.Configuration["Jwt:SigningKey"] = Guid.NewGuid().ToString();
-        builder.Services.AddHttpContextAccessor();
-        builder.Services.AddScoped<CurrentUser>();
+        builder.Services.AddCampusMateServices(builder.Configuration);
+        builder.Services.RemoveAll<IDbContextOptionsConfiguration<AppDbContext>>();
+        builder.Services.RemoveAll<DbContextOptions<AppDbContext>>();
         builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(connection));
         builder.Services.AddSingleton<TimeProvider>(new FixedTimeProvider());
-        builder.Services.AddIdentityModule(builder.Configuration).AddSubjectCatalogModule().AddTaskReader().AddReminderModule();
         builder.Services.AddAuthentication("RemindersTest")
             .AddScheme<AuthenticationSchemeOptions, ReminderTestAuthentication>("RemindersTest", _ => { });
-        builder.Services.AddAuthorizationBuilder().AddPolicy(CurrentUser.Policy, policy => policy
-            .RequireAuthenticatedUser().RequireAssertion(context => CurrentUser.GetId(context.User).HasValue));
         var app = builder.Build();
-        app.MapSubjectCatalogEndpoints();
-        app.MapReminderEndpoints();
+        app.UseExceptionHandler();
+        app.MapEndpoints();
         using (var scope = app.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();

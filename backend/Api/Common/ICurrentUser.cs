@@ -8,7 +8,4 @@ public interface ICurrentUser
 
     /// <summary>Id của người đã đăng nhập. Chỉ dùng trong endpoint đã yêu cầu đăng nhập.</summary>
     Guid RequiredId { get; }
-
-    /// <summary>Múi giờ trong hồ sơ của tài khoản đã đăng nhập.</summary>
-    Task<TimeZoneInfo> GetTimeZoneAsync(CancellationToken cancellationToken);
 }

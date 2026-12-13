@@ -11,11 +11,13 @@ public sealed class JwtTokenIssuer(IOptions<JwtOptions> options, TimeProvider ti
 {
     private readonly JsonWebTokenHandler _handler = new();
 
-    public IssuedToken Issue(User user)
+    public IssuedToken Issue(User user, LoginSession session)
     {
         var jwt = options.Value;
         var now = timeProvider.GetUtcNow();
-        var expiresAt = now.AddDays(jwt.ExpiryDays);
+        var expiresAt = now.AddMinutes(jwt.AccessMinutes);
+        if (expiresAt > session.ExpiresAt)
+            expiresAt = session.ExpiresAt;
 
         var descriptor = new SecurityTokenDescriptor
         {
@@ -27,7 +29,8 @@ public sealed class JwtTokenIssuer(IOptions<JwtOptions> options, TimeProvider ti
             Claims = new Dictionary<string, object>
             {
                 [JwtRegisteredClaimNames.Sub] = user.Id.ToString(),
-                [JwtRegisteredClaimNames.Jti] = Guid.NewGuid().ToString()
+                [JwtRegisteredClaimNames.Jti] = Guid.NewGuid().ToString(),
+                ["session_id"] = session.Id.ToString()
             },
             SigningCredentials = new SigningCredentials(CreateSigningKey(jwt.SigningKey), SecurityAlgorithms.HmacSha256)
         };

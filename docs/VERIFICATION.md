@@ -1,3 +1,20 @@
+# Kiểm tra Identity — 12/12/2026
+
+Các bước chạy lại nằm trong [hướng dẫn thử API và máy ảo Android](IDENTITY_TESTING.md).
+
+| Phần | Kết quả |
+| --- | --- |
+| Backend .NET 10 | 48/48 test qua trong container SDK Linux, gồm 12 test HTTP Identity dùng SQLite, bộ gửi thư và bộ xác minh Google giả lập. Có kiểm tra mã sai, hết hạn, dùng lại, phân biệt mục đích, giới hạn gửi lại, khóa đăng nhập, lỗi gửi thư và ghép tài khoản. |
+| EF Core và PostgreSQL | Không còn thay đổi mô hình chưa có migration. Đã khởi tạo database trống với 11 bảng nghiệp vụ gồm 9 bảng gốc, `EmailChallenge` và `LoginSession`. |
+| API Docker và Mailpit | 18 yêu cầu HTTP qua với hai phiên của cùng một người dùng. Đã thử OTP qua SMTP cục bộ, làm mới, từ chối refresh token cũ, thu hồi từng phiên và thu hồi mọi phiên khi đặt lại mật khẩu. |
+| Mobile | Typecheck và lint qua. 17/17 test qua gồm 6 test quản lý phiên, 8 Subjects và 3 Focus. |
+| Expo Go, máy ảo Pixel 10 Pro XL | Đăng ký, đọc OTP từ Mailpit, xác thực vào Hôm nay, đăng xuất, quên mật khẩu, nhập mã mới, đặt lại mật khẩu, đăng nhập lại, đóng và mở lại để kiểm tra khôi phục phiên. |
+| APK debug x86_64, cùng máy ảo | Dựng được qua `mobile/scripts/build-emulator.ps1`. Đã thử đăng ký và xác thực. Với API thử có JWT 1 phút, đóng ứng dụng đến khi JWT hết hạn rồi mở lại vẫn vào Hôm nay và bản ghi phiên trong PostgreSQL được cập nhật. Đăng xuất xóa phiên. Thử sai mật khẩu vẫn giữ email và che mật khẩu. Bật chế độ máy bay hiển thị cảnh báo ngoại tuyến. |
+
+Máy ảo dùng `adb reverse` cho API và Metro. Kết nối trực tiếp đến `10.0.2.2` từ app đã bị timeout trên máy này. API chính giữ JWT 15 phút và phiên 30 ngày. Windows chặn nạp DLL khi chạy test .NET trực tiếp nên kết quả backend ở trên lấy từ Docker.
+
+Chưa thử với Google OAuth và SMTP ngoài bằng tài khoản thật, điện thoại vật lý hoặc bản phát hành kết nối máy chủ HTTPS. APK debug cần Metro. Các kết quả bên dưới ghi lại đợt kiểm tra giao diện trước khi nâng cấp Identity.
+
 # Kiểm tra giao diện Blue Study — 11/12/2026
 
 Bản ghi này phân biệt kiểm tra giao diện và tích hợp HTTP giả lập với nghiệm thu trên APK, máy chủ và database thật.
@@ -44,7 +61,7 @@ Trình duyệt đã được kiểm tra bằng phản hồi giả lập khớp `
 
 - Chạy đăng ký/đăng nhập, Subjects và Focus với cấu hình database/JWT thật theo [backend README](../backend/README.md).
 - Kiểm tra trên thiết bị Android thật: SecureStore, SQLite cache, xoay màn hình, bàn phím, TalkBack, cỡ chữ hệ thống và khôi phục sau khi đóng ứng dụng.
-- Tasks và Materials chưa có endpoint nghiệp vụ. Giao diện mẫu của hai module chỉ phục vụ xem trước.
+- Ở đợt Blue Study, Tasks và Materials dùng giao diện mẫu phục vụ xem trước.
 - Backend chưa có CORS cho web khác origin; bản web cần cấu hình server/proxy phù hợp nếu muốn nghiệm thu API thật trên trình duyệt.
 
 Đọc [hướng dẫn phát triển](FRONTEND_GUIDE.md) và [quy tắc triển khai](rules/implementation_rules.md) trước khi nối các module còn thiếu.
@@ -59,10 +76,15 @@ Mobile qua `npm run typecheck`, `npm run lint`, 11 bài của `npm test` và exp
 
 1. **NT-06, tắt mạng.** Tạo một buổi học thử bắt đầu sau khoảng 35 phút để API sinh nhắc sau khoảng 5 phút. Cho mobile tải danh sách khi có mạng, cấp quyền thông báo, đóng ứng dụng bình thường và bật chế độ máy bay. Xác nhận nhận đúng một thông báo tên môn vào mốc đã đặt.
 2. **NT-07, khởi động lại.** Đặt một nhắc mới còn đủ thời gian để khởi động, bật chế độ máy bay, khởi động lại và mở khóa điện thoại. Giữ máy ngoại tuyến, chờ báo mà chưa mở lại CampusMate. Expo khai báo quyền nhận sự kiện khởi động để phục hồi lịch nhắc. Android 12 trở lên có quyền báo thức chính xác riêng, có thể cấp từ mục Nhắc nhở trong Cài đặt của ứng dụng. [Tài liệu Expo Notifications SDK 58](https://docs.expo.dev/versions/v58.0.0/sdk/notifications/#permissions)
-3. **NT-08, dời hạn.** Nhánh hiện tại cần dữ liệu TaskItem có sẵn để thử, vì mobile chưa có API ghi Tasks. Với dữ liệu thử, đổi hạn khi thiết bị có mạng và mở lại ứng dụng để đồng bộ. Đối chiếu rằng điện thoại bỏ giờ cũ và báo một lần vào giờ mới. Khi API Tasks sẵn sàng, lặp lại từ thao tác sửa trên mobile.
+3. **NT-08, dời hạn.** Sửa hạn của công việc thử trong ứng dụng khi thiết bị có mạng. Đối chiếu rằng điện thoại bỏ giờ cũ và báo một lần vào giờ mới.
 
 ## Logo và Android Studio — 13/12/2026
 
 - Đối chiếu tám SVG với bộ logo nguồn. Cập nhật icon launcher, adaptive icon, splash sáng/tối, favicon và dấu hiệu nhận diện trên màn hình đăng nhập, đăng ký và Hôm nay.
 - Typecheck, lint, 11 bài test mobile và export bundle Android đều qua. Expo prebuild đã tạo `mobile/android` với package `com.campusmate.app`, tài nguyên icon và splash, cùng quyền `SCHEDULE_EXACT_ALARM`.
 - Chờ build APK và chạy trên máy ảo. Máy kiểm tra đã có Android SDK Platform 37 và AVD Pixel, còn thiếu NDK `27.1.12297006` và Build-Tools `37.0.0`. [Cách chạy trong Android Studio](FRONTEND_GUIDE.md#chạy-bản-debug-bằng-android-studio)
+
+## Kiểm tra sau khi hợp nhất `main` vào `Long`
+
+- Backend qua 62/62 kiểm thử. Ca tích hợp Reminders dùng endpoint Tasks để tạo, dời hạn và hoàn thành công việc, rồi đối chiếu mốc nhắc, ID ổn định và múi giờ tài khoản.
+- Mobile qua typecheck, lint, 20 bài của `npm test`, 4 bài Tasks chạy riêng và export bundle Android. Ca thông báo ngoại tuyến và sau khi khởi động lại vẫn chờ thử trên APK.

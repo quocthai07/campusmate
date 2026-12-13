@@ -1,3 +1,4 @@
+using CampusMate.Api.Common;
 using CampusMate.Api.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -84,34 +85,23 @@ public class FocusService(AppDbContext db, TimeProvider time)
         return ToResponse(reward, await GetTotalPointsAsync(userId, ct));
     }
 
-    public async Task<RewardResponse?> UpdateRewardAsync(Guid userId, Guid rewardId, SaveRewardRequest request, CancellationToken ct)
+    public async Task<RewardResponse> UpdateRewardAsync(Guid userId, Guid rewardId, SaveRewardRequest request, CancellationToken ct)
     {
         var reward = await FindRewardAsync(userId, rewardId, ct);
-        if (reward is null)
-            return null;
-
         reward.Edit(request.Name, request.RequiredPoints);
         await db.SaveChangesAsync(ct);
         return ToResponse(reward, await GetTotalPointsAsync(userId, ct));
     }
 
-    public async Task<bool> DeleteRewardAsync(Guid userId, Guid rewardId, CancellationToken ct)
+    public async Task DeleteRewardAsync(Guid userId, Guid rewardId, CancellationToken ct)
     {
-        var reward = await FindRewardAsync(userId, rewardId, ct);
-        if (reward is null)
-            return false;
-
-        db.Remove(reward);
+        db.Remove(await FindRewardAsync(userId, rewardId, ct));
         await db.SaveChangesAsync(ct);
-        return true;
     }
 
-    public async Task<RewardResponse?> ClaimRewardAsync(Guid userId, Guid rewardId, CancellationToken ct)
+    public async Task<RewardResponse> ClaimRewardAsync(Guid userId, Guid rewardId, CancellationToken ct)
     {
         var reward = await FindRewardAsync(userId, rewardId, ct);
-        if (reward is null)
-            return null;
-
         var total = await GetTotalPointsAsync(userId, ct);
         reward.Claim(total, time.GetUtcNow());
         await db.SaveChangesAsync(ct);
@@ -124,8 +114,9 @@ public class FocusService(AppDbContext db, TimeProvider time)
     private Task<FocusSession?> FindSessionAsync(Guid userId, Guid sessionId, CancellationToken ct) =>
         db.Set<FocusSession>().AsNoTracking().FirstOrDefaultAsync(x => x.UserId == userId && x.Id == sessionId, ct);
 
-    private Task<Reward?> FindRewardAsync(Guid userId, Guid rewardId, CancellationToken ct) =>
-        db.Set<Reward>().FirstOrDefaultAsync(x => x.UserId == userId && x.Id == rewardId, ct);
+    private async Task<Reward> FindRewardAsync(Guid userId, Guid rewardId, CancellationToken ct) =>
+        await db.Set<Reward>().FirstOrDefaultAsync(x => x.UserId == userId && x.Id == rewardId, ct)
+            ?? throw new NotFoundException("reward_not_found", "Reward not found.");
 
     private async Task<FocusPointsResponse> BuildPointsAsync(Guid userId, int total, CancellationToken ct)
     {
