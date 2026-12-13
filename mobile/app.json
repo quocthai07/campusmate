@@ -12,7 +12,9 @@
     },
     "android": {
       "package": "com.campusmate.app",
-      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"],
+      "permissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#3949D6",
         "foregroundImage": "./assets/images/campusmate-adaptive.png"
@@ -39,7 +41,8 @@
       ],
       "expo-notifications",
       "expo-secure-store",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,

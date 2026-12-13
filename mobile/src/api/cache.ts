@@ -1,3 +1,4 @@
+import { clearMaterialFiles } from './material-cache';
 import { storage } from './storage';
 let namespace = 'signed-out';
 export function setCacheNamespace(value: string) { namespace = value; }
@@ -16,4 +17,5 @@ export async function writeCache<T>(key: string, data: T, scope = namespace) {
 export async function clearUserCache() {
   const keys = await storage.getAllKeys();
   await Promise.all(keys.filter(key => key.startsWith('campusmate:cache:')).map(key => storage.removeItem(key)));
+  clearMaterialFiles();
 }

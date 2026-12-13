@@ -43,6 +43,7 @@ export function createSubjectCatalogClient(request: (path: string, init?: Reques
 
   return {
     listSubjects: (signal: AbortSignal) => send<Subject[]>('/subjects', { signal }),
+    getSubject: (id: string, signal?: AbortSignal) => send<Subject>('/subjects/' + id, { signal }),
     listSchedules: (id: string, signal: AbortSignal) => send<Schedule[]>('/subjects/' + id + '/schedules', { signal }),
     saveSubject: (input: SubjectInput, id?: string) =>
       send<Subject>(id ? '/subjects/' + id : '/subjects', json(id ? 'PUT' : 'POST', input)),

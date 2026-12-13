@@ -27,8 +27,8 @@ const weekdays = [
 const ReadOnlyContext = createContext(false);
 type AppColors = typeof Colors.light;
 
-export default function SubjectCatalogScreen({ client, onTimetableChanged, timeZone, readOnly = false }: {
-  client: SubjectCatalogClient; onTimetableChanged?: () => void; timeZone?: string; readOnly?: boolean;
+export default function SubjectCatalogScreen({ client, onTimetableChanged, timeZone, readOnly = false, openMaterials }: {
+  client: SubjectCatalogClient; onTimetableChanged?: () => void; timeZone?: string; readOnly?: boolean; openMaterials?: (subject: Subject) => void;
 }) {
   const styles = useStyles();
   const [page, setPage] = useState<Page>({ kind: 'subjects' });
@@ -38,6 +38,7 @@ export default function SubjectCatalogScreen({ client, onTimetableChanged, timeZ
     <ScrollView style={styles.page} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       {page.kind === 'subjects' && (
         <SubjectList client={client} changed={onTimetableChanged} open={subject => setPage({ kind: 'schedules', subject })}
+          openMaterials={openMaterials}
           edit={subject => setPage({ kind: 'subjectForm', subject })} />
       )}
       {page.kind === 'subjectForm' && (
@@ -49,6 +50,7 @@ export default function SubjectCatalogScreen({ client, onTimetableChanged, timeZ
       )}
       {page.kind === 'schedules' && (
         <ScheduleList client={client} changed={onTimetableChanged} subject={page.subject} back={() => setPage({ kind: 'subjects' })}
+          openMaterials={openMaterials}
           edit={schedule => setPage({ kind: 'scheduleForm', subject: page.subject, schedule })}
           duplicate={draft => setPage({ kind: 'scheduleForm', subject: page.subject, draft })}
           editSubject={() => setPage({ kind: 'subjectForm', subject: page.subject })} />
@@ -101,8 +103,8 @@ function errorText(error: unknown) {
   return error instanceof Error ? error.message : 'Không thực hiện được. Vui lòng thử lại.';
 }
 
-function SubjectList({ client, open, edit, changed }: {
-  client: SubjectCatalogClient; open: (subject: Subject) => void; edit: (subject?: Subject) => void; changed?: () => void;
+function SubjectList({ client, open, openMaterials, edit, changed }: {
+  client: SubjectCatalogClient; open: (subject: Subject) => void; openMaterials?: (subject: Subject) => void; edit: (subject?: Subject) => void; changed?: () => void;
 }) {
   const styles = useStyles();
   const theme = useTheme();
@@ -163,6 +165,7 @@ function SubjectList({ client, open, edit, changed }: {
           <Text style={styles.progressUnavailable}>Chưa có dữ liệu tiến độ</Text>
           <View style={styles.row}>
             <Action title="Lịch học" label={'Lịch học ' + subject.name} onPress={() => open(subject)} />
+            {openMaterials && <Action title="Tài liệu & Ghi chú" label={'Tài liệu và ghi chú ' + subject.name} onPress={() => openMaterials(subject)} />}
             <Action title="Sửa môn" label={'Sửa môn ' + subject.name} mutation onPress={() => edit(subject)} />
             <Action title="Xóa môn" label={'Xóa môn ' + subject.name} mutation danger disabled={action.busy} onPress={() => previewDeletion(subject)} />
           </View>
@@ -192,8 +195,8 @@ function SubjectList({ client, open, edit, changed }: {
   );
 }
 
-function ScheduleList({ client, subject, back, edit, duplicate, editSubject, changed }: {
-  client: SubjectCatalogClient; subject: Subject; back: () => void;
+function ScheduleList({ client, subject, back, openMaterials, edit, duplicate, editSubject, changed }: {
+  client: SubjectCatalogClient; subject: Subject; back: () => void; openMaterials?: (subject: Subject) => void;
   edit: (schedule?: Schedule) => void; duplicate: (schedule: Schedule) => void; editSubject: () => void; changed?: () => void;
 }) {
   const styles = useStyles();
@@ -223,6 +226,7 @@ function ScheduleList({ client, subject, back, edit, duplicate, editSubject, cha
       <Title>{subject.name}</Title>
       <View style={styles.row}>
         <Action title="Thêm lịch lặp" primary mutation onPress={() => edit()} />
+        {openMaterials && <Action title="Tài liệu & Ghi chú" onPress={() => openMaterials(subject)} />}
         <Action title="Sửa môn" mutation onPress={editSubject} />
         <Action title="Làm mới" onPress={list.refresh} />
       </View>
