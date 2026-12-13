@@ -66,7 +66,7 @@ $env:EXPO_PUBLIC_DEMO_MODE = '1'
 npx expo start --android
 ```
 
-Cờ này cho phép mở chế độ demo trong build; bản Development cũng có lối vào demo trên giao diện. Demo phải hiển thị nhãn dữ liệu mẫu và chỉ đọc. Đây là cách xem UI khi chưa có máy chủ, không phải đăng nhập thật hoặc bằng chứng dữ liệu đã lưu. Tắt cờ/khởi động lại Expo khi thử nghiệm luồng API bình thường. Không dùng `EXPO_PUBLIC_SUBJECTS_PREVIEW` hoặc phiên phát triển cố định làm điều kiện chạy mặc định.
+Cờ này cho phép mở chế độ demo trong build (`EXPO_PUBLIC_DEMO_MODE=1`); mặc định nút "Xem giao diện mẫu" bị ẩn ở cả bản Development và Release. Demo phải hiển thị nhãn dữ liệu mẫu và chỉ đọc. Đây là cách xem UI khi chưa có máy chủ, không phải đăng nhập thật hoặc bằng chứng dữ liệu đã lưu. Tắt cờ/khởi động lại Expo khi thử nghiệm luồng API bình thường. Không dùng `EXPO_PUBLIC_SUBJECTS_PREVIEW` hoặc phiên phát triển cố định làm điều kiện chạy mặc định.
 
 ### Bản web
 
