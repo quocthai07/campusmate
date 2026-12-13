@@ -6,7 +6,7 @@ import { clearUserCache, setCacheNamespace } from '@/api/cache';
 import * as identity from '@/api/identity';
 import { canRestore, createSessionTokens, type SessionTokens } from '@/api/session-tokens';
 import { clearReminders, initializeReminders, refreshReminders, setReminderAccount } from '@/features/reminders/notifications';
-import { requestGoogleIdToken } from './google-signin';
+import { requestGoogleIdToken, signOutGoogle } from './google-signin';
 import { readSession, saveSession } from './session-storage';
 
 type Session = {
@@ -23,7 +23,7 @@ type Session = {
 };
 
 const Context = createContext<Session | null>(null);
-export const demoAllowed = __DEV__ || process.env.EXPO_PUBLIC_DEMO_MODE === '1';
+export const demoAllowed = process.env.EXPO_PUBLIC_DEMO_MODE === '1';
 
 // Serialize secure storage writes so a pending refresh cannot overwrite a later logout.
 let writing = Promise.resolve();
@@ -50,7 +50,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
     const session = current.current;
     // Always remove local credentials, including when the device is offline.
     const revoke = session?.close().then(identity.logout).catch(() => undefined);
-    await Promise.all([clearLocal(), revoke]);
+    await Promise.all([clearLocal(), revoke, signOutGoogle()]);
   }, [clearLocal]);
 
   const activate = useCallback((response: identity.AuthResponse) => {
