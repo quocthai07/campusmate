@@ -13,9 +13,9 @@ Tài liệu này dành cho thành viên nhóm và AI làm giao diện trong `mob
 | Identity | Đăng ký và xác thực email bằng OTP, đăng nhập email hoặc Google, đặt lại mật khẩu, làm mới phiên và đăng xuất. API hồ sơ là `GET /api/v1/me`. |
 | Subjects | Có môn học, lịch lặp và buổi học theo khoảng ngày. Giữ các chức năng đã có của module, gồm nhập theo tiết, lưới tuần và cách trình bày tham chiếu VLE. |
 | Focus | Có cài đặt tập trung, ghi nhận phiên, tổng điểm và mốc quà. Chỉ cập nhật điểm/quà sau phản hồi máy chủ. |
-| Tasks | Chưa có endpoint nghiệp vụ trong backend hiện tại. Giao diện mẫu/demo là chỉ đọc và phải được ghi nhãn; biểu mẫu không báo đã lưu giả. |
+| Tasks | Mobile đã nối API danh sách, thêm, sửa, xóa, hoàn thành và mở lại công việc. |
 | Materials | Backend đã có CRUD ghi chú (`/api/v1/subjects/{id}/notes`, `/api/v1/notes/{id}`) và tài liệu tối đa 10 MB (`/api/v1/subjects/{id}/documents`, `/api/v1/documents/{id}`, `/api/v1/documents/{id}/download`). Giao diện mobile hiện vẫn ở chế độ xem mẫu, chưa nối API thật; không báo tải lên hoặc lưu ghi chú thành công khi chưa gọi API. |
-| Reminders | Chưa có hợp đồng/API danh sách nhắc. Chưa thể nghiệm thu đồng bộ và đặt nhắc đúng theo dữ liệu máy chủ. Việc cài `expo-notifications` không đồng nghĩa luồng này đã hoạt động. |
+| Reminders | Có `GET /api/v1/reminders?days=14` và luồng đặt thông báo cục bộ bằng `expo-notifications`. Các ca mất mạng và khởi động lại cần kiểm tra trên APK Android. |
 
 Các endpoint thực tế được gắn tại `backend/Api/Endpoints.cs`. Mọi thay đổi trạng thái tích hợp cần cập nhật bảng này và README; không coi một entity/database table là endpoint đã có.
 
@@ -29,17 +29,22 @@ Làm theo [backend/README.md](../backend/README.md) để cấu hình PostgreSQL
 
 Trong `backend/Api`, chạy `docker compose -p campusmate-dev --profile dev-mail up -d --build` để bật API, PostgreSQL và Mailpit. Kiểm tra [trạng thái API](http://localhost:8080/health) và mở [hộp thư Mailpit](http://localhost:8025) trên máy tính để đọc OTP. Khi chạy Development có `/openapi/v1.json`. Bản production dùng HTTPS theo R-50.
 
-### Mobile trên Android
+Các biến `Smtp__...` thuộc cấu hình riêng của backend tại `backend/Api/.env`. Xem cách thử OTP trong [hướng dẫn Identity](IDENTITY_TESTING.md).
 
-Trong terminal tại `mobile/`:
+### Chạy bản debug bằng Android Studio
 
-```powershell
-npm ci
-$env:EXPO_PUBLIC_API_URL = 'http://10.0.2.2:8080'
-npm run android
-```
+1. Mở **SDK Manager** và cài Android SDK Platform 37, Android SDK Build-Tools `37.0.0`, Android SDK Platform-Tools, Android Emulator và NDK `27.1.12297006`. Bật **Show Package Details** để thấy phiên bản Build-Tools và NDK. Chọn JDK 17 cho Gradle ở **Settings → Build, Execution, Deployment → Build Tools → Gradle**. [Thiết lập Android Studio cho Expo](https://docs.expo.dev/workflow/android-studio-emulator/) · [Gradle JDK](https://developer.android.com/build/jdks#gradle-jdk)
+2. Từ `campusmate/mobile`, cài các gói và tạo project native dùng để mở trong Android Studio.
 
-Mở máy ảo từ Android Studio → Device Manager trước khi chạy. Ví dụ trên dùng API trong Docker. Nếu chạy `dotnet run` với profile `http`, đổi cổng thành `5146`.
+   ```powershell
+   npm ci
+   npx expo prebuild --platform android
+   ```
+
+3. Mở `campusmate/mobile/android` trong Android Studio và chờ Gradle Sync. Trong **Device Manager**, khởi động máy ảo, chọn thiết bị và cấu hình **app** ở thanh công cụ.
+4. Để thử API, cấu hình `EXPO_PUBLIC_API_URL` theo bảng dưới trong `campusmate/mobile/.env.local`. Từ thư mục `mobile`, chạy `npx expo start` và giữ terminal mở. Sau đó nhấn **Run ▶** trong Android Studio. Có thể dùng `npx expo run:android --device` trong `mobile` để build, cài và mở Metro từ một lệnh. Nếu build trên terminal, đặt `JAVA_HOME` trỏ tới JDK 17. [Build Expo cục bộ](https://docs.expo.dev/guides/local-app-development/) · [Mạng của Android Emulator](https://developer.android.com/studio/run/emulator-networking-address)
+
+Khi đổi logo launcher hoặc cấu hình native trên một project đã tạo, chạy lại `npx expo prebuild --platform android` rồi build lại. `mobile/android` do Expo tạo từ `mobile/app.json` và được Git bỏ qua.
 
 | Thiết bị | API local |
 | --- | --- |
@@ -58,7 +63,7 @@ Biến PowerShell chỉ có hiệu lực trong terminal hiện tại. Sau khi đ
 
 ```powershell
 $env:EXPO_PUBLIC_DEMO_MODE = '1'
-npm run android
+npx expo start --android
 ```
 
 Cờ này cho phép mở chế độ demo trong build; bản Development cũng có lối vào demo trên giao diện. Demo phải hiển thị nhãn dữ liệu mẫu và chỉ đọc. Đây là cách xem UI khi chưa có máy chủ, không phải đăng nhập thật hoặc bằng chứng dữ liệu đã lưu. Tắt cờ/khởi động lại Expo khi thử nghiệm luồng API bình thường. Không dùng `EXPO_PUBLIC_SUBJECTS_PREVIEW` hoặc phiên phát triển cố định làm điều kiện chạy mặc định.
@@ -127,8 +132,8 @@ Khi giao việc cho AI, nêu rõ màn hình/module, mã R/QT liên quan, hành v
 - Mỗi danh sách có bốn trạng thái R-38; offline là trạng thái kết nối bổ sung, không biến cache thành danh sách trống.
 - Offline hiển thị dữ liệu đã tải cùng thời điểm cập nhật khi có; khóa thêm, sửa, xóa. Giữ thời điểm lần tải thật, không đóng dấu thời gian mới chỉ vì đọc lại cache. Lưu lỗi giữ nội dung và cho Thử lại (DB-04, DB-06, R-39).
 - Native cất token trong SecureStore; cache dùng SQLite key-value. Web giữ token trong bộ nhớ, không persist vào localStorage; tải lại trang cần đăng nhập lại. Cache không phải nguồn dữ liệu gốc (R-41, spec §1.3).
-- Đăng xuất xóa token và dữ liệu đệm của tài khoản. Khi luồng nhắc được tích hợp, phải hủy nhắc đã đặt theo R-41; hiện tại chưa có danh sách nhắc từ server để xác minh luồng đồng bộ này.
-- Sau thay đổi công việc/lịch học phải tải lại nhắc; tải thành công rồi mới thay nhắc cũ (R-40). Đây là điều kiện tích hợp Reminders, chưa được coi là hoàn tất khi contract chưa có.
+- Đăng xuất xóa token, dữ liệu đệm và lịch thông báo nhắc đã đặt trên thiết bị (R-41).
+- Mobile tải nhắc khi khôi phục phiên, đưa ứng dụng lên màn hình, có mạng trở lại hoặc lưu thay đổi lịch học và công việc thành công. Danh sách đã đặt chỉ thay đổi sau khi nhận dữ liệu máy chủ thành công (R-40).
 
 ### Đăng nhập và quản lý phiên
 
@@ -152,7 +157,7 @@ Phiên đăng nhập có dạng `{ accessToken, tokenType, expiresAt, refreshTok
 
 ### Công việc và ngày giờ
 
-Ngày dự định và hạn chót là hai trường độc lập. Ngày dự định chỉ có ngày; hạn chót có ngày và giờ tùy chọn. Không có giờ thì hạn là 23:59; có giờ mà thiếu ngày là lỗi (R-25, QT-28). Chọn 100% không tự đánh dấu hoàn thành (QT-09). Không tính lại tiến độ hoặc trạng thái trong mobile (R-37); Tasks hiện chưa có endpoint nên không thực hiện các phép tính giả để minh họa đã lưu.
+Ngày dự định và hạn chót là hai trường độc lập. Ngày dự định chỉ có ngày, còn hạn chót có ngày và giờ tùy chọn. Hạn chỉ có ngày được tính lúc 23:59. Nhập giờ hạn chót cần chọn ngày (R-25, QT-28). Công việc ở mức 100% vẫn cần thao tác đánh dấu hoàn thành (QT-09). Mobile dùng tiến độ và trạng thái do API trả về (R-37).
 
 ### Focus và mốc quà
 

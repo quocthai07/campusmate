@@ -20,6 +20,7 @@ public static class IdentityModule
         services.AddIdentityProviders(configuration);
         services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
         services.AddSingleton<JwtTokenIssuer>();
+        services.AddScoped<ICurrentAccountTimeZone, AccountTimeZone>();
         services.AddScoped<IdentityService>();
 
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();

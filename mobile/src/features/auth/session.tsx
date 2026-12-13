@@ -5,7 +5,7 @@ import { configureApiSession, setApiOnline } from '@/api/client';
 import { clearUserCache, setCacheNamespace } from '@/api/cache';
 import * as identity from '@/api/identity';
 import { canRestore, createSessionTokens, type SessionTokens } from '@/api/session-tokens';
-import { clearReminders, refreshReminders } from '@/features/reminders/notifications';
+import { clearReminders, initializeReminders, refreshReminders, setReminderAccount } from '@/features/reminders/notifications';
 import { requestGoogleIdToken } from './google-signin';
 import { readSession, saveSession } from './session-storage';
 
@@ -60,6 +60,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
     current.current = session;
     setCacheNamespace(`${process.env.EXPO_PUBLIC_API_URL ?? ''}:${response.user.id}`);
     configureApiSession(session);
+    setReminderAccount(response.user.id);
     setState({ ready: true, mode: 'live', user: response.user });
   }, [clearLocal]);
 
@@ -80,7 +81,9 @@ export function SessionProvider({ children }: PropsWithChildren) {
 
   useEffect(() => { setApiOnline(isOnline); }, [isOnline]);
   useEffect(() => {
-    if (state.mode !== 'live' || !isOnline) return;
+    if (state.mode !== 'live') return;
+    void initializeReminders();
+    if (!isOnline) return;
     function checkSession() {
       // Verify restored sessions and see revocations on foreground/reconnect.
       void identity.getMe().then(() => refreshReminders()).catch(() => undefined);
@@ -88,7 +91,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
     checkSession();
     const subscription = AppState.addEventListener('change', value => { if (value === 'active') checkSession(); });
     return () => subscription.remove();
-  }, [state.mode, isOnline]);
+  }, [state.mode, state.user?.id, isOnline]);
 
   const value: Session = { ...state, isOnline, signOut,
     signIn: async (email, password) => accept(await identity.signIn(email, password)),
@@ -102,6 +105,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
       if (!demoAllowed) return;
       configureApiSession(null);
       setCacheNamespace('demo');
+      void clearReminders().catch(() => undefined);
       setState({ ready: true, mode: 'demo', user: { id: 'demo', fullName: 'Nguyễn Hoàng Long', email: 'long@student.edu.vn', timeZoneId: 'Asia/Ho_Chi_Minh' } });
     },
   };

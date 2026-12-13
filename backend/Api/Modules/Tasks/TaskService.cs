@@ -10,7 +10,8 @@ public sealed class TaskService(
     AppDbContext db,
     ICurrentUser currentUser,
     ISubjectReader subjects,
-    TimeProvider timeProvider) : ITaskReader
+    TimeProvider timeProvider,
+    ICurrentAccountTimeZone accountTimeZone) : ITaskReader
 {
     // Chưa có cách đổi múi giờ tài khoản và Tasks không đọc bảng User (R-03), nên dùng múi giờ mặc định (R-26).
     private static readonly TimeZoneInfo AccountTimeZone = LoadAccountTimeZone();
@@ -114,21 +115,23 @@ public sealed class TaskService(
     public async Task<IReadOnlyList<TaskDeadline>> GetOpenDeadlinesAsync(DateOnly from, DateOnly to, CancellationToken cancellationToken)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(to, from);
+        var timeZone = await accountTimeZone.GetTimeZoneAsync(cancellationToken);
 
         var rows = await Tasks.AsNoTracking()
             .Where(row => row.CompletedAt == null && row.DueDate != null && row.DueDate >= from && row.DueDate <= to)
-            .OrderBy(row => row.DueDate)
-            .ThenBy(row => row.DueTime)
-            .ThenBy(row => row.CreatedAt)
             .ToListAsync(cancellationToken);
 
-        return rows.ConvertAll(row => new TaskDeadline(
-            row.Id,
-            row.Title,
-            row.SubjectId,
-            row.DueDate!.Value,
-            row.DueTime,
-            row.GetDueAt(AccountTimeZone)!.Value.ToUniversalTime()));
+        return rows.Select(row => (row.CreatedAt, Deadline: new TaskDeadline(
+                row.Id,
+                row.Title,
+                row.SubjectId,
+                row.DueDate!.Value,
+                row.DueTime,
+                row.GetDueAt(timeZone)!.Value.ToUniversalTime())))
+            .OrderBy(row => row.Deadline.DueAt)
+            .ThenBy(row => row.CreatedAt)
+            .Select(row => row.Deadline)
+            .ToArray();
     }
 
     public async Task<TaskResponse> CompleteAsync(Guid taskId, CancellationToken cancellationToken)

@@ -5,7 +5,8 @@ import { ApiError, errorMessage } from '@/api/client';
 import { forgotPassword, resendVerification, resetPassword } from '@/api/identity';
 import { AppIcon } from '@/components/ui/app-icon';
 import { AppText, Button, Card, IconButton, InlineError, Screen, StateView, TextField, uiStyles } from '@/components/ui/app-ui';
-import { Radius, Sizes, Spacing } from '@/constants/theme';
+import { BrandMark } from '@/components/ui/brand-mark';
+import { Sizes, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { googleAvailable } from './google-signin';
 import { demoAllowed, useSession } from './session';
@@ -144,9 +145,7 @@ export default function AuthScreen({ registration = false }: { registration?: bo
 
   return <Screen key={step} notice={false}>
     <View style={[uiStyles.row, { paddingVertical: Spacing.lg }]}>
-      <View style={{ backgroundColor: c.primary, padding: Spacing.md, borderRadius: Radius.input }}>
-        <AppIcon name="book" color={c.onPrimary} />
-      </View>
+      <BrandMark size={44} />
       <AppText variant="heading">CampusMate</AppText>
     </View>
     <View style={{ gap: Spacing.sm }}>

@@ -1,6 +1,7 @@
 using CampusMate.Api.Modules.Focus;
 using CampusMate.Api.Modules.Identity;
 using CampusMate.Api.Modules.Materials;
+using CampusMate.Api.Modules.Reminders;
 using CampusMate.Api.Modules.Subjects;
 using CampusMate.Api.Modules.Tasks;
 
@@ -18,7 +19,8 @@ public static class Endpoints
                 .MapMaterialsEndpoints()
                 .MapSubjectCatalogEndpoints()
                 .MapSubjectTimetableEndpoints()
-                .MapTaskEndpoints();
+                .MapTaskEndpoints()
+                .MapReminderEndpoints();
 
             return app;
         }

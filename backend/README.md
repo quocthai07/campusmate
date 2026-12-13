@@ -14,11 +14,10 @@ API của ứng dụng CampusMate, viết bằng ASP.NET Core (.NET 10) và Post
 - Identity hỗ trợ đăng ký, xác thực email, đăng nhập bằng mật khẩu hoặc Google, đặt lại mật khẩu, làm mới phiên, đăng xuất và đọc hồ sơ. Xem [hướng dẫn thử API và máy ảo Android](../docs/IDENTITY_TESTING.md) cùng [các request mẫu](Api/CampusMate.Api.http).
 - Subjects: danh sách/chi tiết/thêm/sửa/xóa môn, ảnh hưởng khi xóa, lịch lặp theo môn và `GET /api/v1/sessions` cho buổi học. Có test API Subjects và quy tắc sinh lịch.
 - Focus: cài đặt thời lượng/điểm, ghi nhận phiên, tổng điểm, quản lý và xác nhận mốc quà. Các endpoint đã được gắn qua `Endpoints.cs`, service đã có triển khai.
+- Tasks hỗ trợ danh sách, thêm, sửa, xóa, hoàn thành, mở lại và tiến độ theo môn. `ITaskReader` cung cấp hạn chót của công việc cho Reminders.
+- Reminders — `GET /api/v1/reminders?days=14` yêu cầu đăng nhập. API trả một mảng theo thứ tự thời điểm nhắc, gồm `id`, `kind` (`task` hoặc `class`), `title`, `triggerAtUtc` và các trường tham chiếu `taskId`, `subjectId`, `scheduleId`, `occurrenceDate`. `days` mặc định là 14 và nhận giá trị từ 1 đến 14. Khoảng tính bắt đầu sau thời điểm gọi API và gồm mốc cuối khoảng. Các mốc được tính từ hạn công việc và lịch học theo múi giờ tài khoản.
 - Materials: CRUD ghi chú theo môn (`/api/v1/subjects/{id}/notes`, `/api/v1/notes/{id}`) và danh sách/tải lên/xem thông tin/tải xuống/xóa tài liệu tối đa 10 MB (`/api/v1/subjects/{id}/documents`, `/api/v1/documents/{id}`, `/api/v1/documents/{id}/download`). Tệp lưu trên đĩa theo tên máy chủ sinh trong volume `uploads_data` (`/data/uploads` trong Docker, mặc định `uploads` khi chạy `dotnet run`).
 
-**Chưa có endpoint nghiệp vụ**
-
-- Reminders. Chưa có contract `/reminders` để hoàn tất luồng đồng bộ/đặt nhắc.
 - Chưa cấu hình CORS cho trình duyệt gọi khác origin. Mobile native có thể gọi API theo cấu hình mạng; bản web cần xử lý server/proxy riêng.
 
 Trạng thái trên nói về mã hiện có, không thay thế nghiệm thu endpoint với cấu hình PostgreSQL/JWT thật hoặc kiểm tra APK/điện thoại.
@@ -242,7 +241,7 @@ Nếu dùng DBeaver hoặc tab Database của Rider: host `127.0.0.1`, port `543
 
 1. Viết mã trong `Api/Modules/<TênModule>/`.
 2. Đăng ký service: thêm `services.AddXxxModule();` vào `AddCampusMateServices` trong `Api/DependencyInjection.cs`.
-3. Gắn endpoint trong chuỗi `MapEndpoints` ở `Api/Endpoints.cs`; `Program.cs` đã gọi `app.MapEndpoints()`. Identity, Subjects và Focus hiện đã được gắn. Endpoint nghiệp vụ có `RequireAuthorization()` dùng access token hợp lệ.
+3. Gắn endpoint trong chuỗi `MapEndpoints` ở `Api/Endpoints.cs`. `Program.cs` đã gọi `app.MapEndpoints()`. Endpoint nghiệp vụ yêu cầu access token hợp lệ.
 4. Entity mới cần một lớp `IEntityTypeConfiguration<T>`. `AppDbContext` tự nhận lớp này qua `ApplyConfigurationsFromAssembly`. Sau đó báo người phụ trách migration.
 
 Quy tắc viết mã đầy đủ có trong repository: [quy tắc triển khai](../docs/rules/implementation_rules.md) và [đặc tả](../docs/rules/spec_requirements.md), ưu tiên phạm vi §9.1.
@@ -257,7 +256,6 @@ Quy tắc viết mã đầy đủ có trong repository: [quy tắc triển khai]
 | Khởi động báo `Missing Postgres connection configuration.` | Không tìm thấy `ConnectionStrings:Postgres` ở đâu cả | Kiểm tra `.env` (khi chạy Docker) hoặc biến môi trường (khi chạy `dotnet run`). |
 | Container `postgres` tắt ngay, log nhắc tới `/var/lib/postgresql/18/docker` | Volume cũ do Postgres 18 tạo, còn image hiện tại là Postgres 19 | `docker compose down -v` rồi chạy lại (mất dữ liệu cũ). |
 | `Unable to configure HTTPS endpoint` khi chạy profile `https` | Máy chưa có chứng chỉ dev | Dùng `--launch-profile http`, hoặc chạy `dotnet dev-certs https --trust`. |
-| Gọi endpoint Reminders nhận 404 | Module chưa có endpoint nghiệp vụ (xem mục 1) | Chốt contract và gắn endpoint trước khi bật thao tác ghi trên mobile. |
 | `503 email_unavailable` | API chưa gửi được thư OTP | Kiểm tra profile `dev-mail`, cổng 1025 và tên máy SMTP. Dùng `mailpit` trong Compose và `127.0.0.1` khi chạy bằng dotnet trên máy. |
 | `403 email_not_verified` | Tài khoản đang chờ xác thực | Dùng `POST /api/v1/auth/resend-verification`, lấy mã mới nhất và gọi `POST /api/v1/auth/verify-email`. |
 | Khởi động lỗi `Jwt:SigningKey` | Thiếu khóa hoặc khóa dưới 32 ký tự | Đặt `Jwt__SigningKey` hợp lệ trong `.env` Docker hoặc biến môi trường của tiến trình `dotnet run`. |

@@ -6,6 +6,7 @@ import { getTask, saveTask, type Task, type TaskPriority } from '@/api/tasks';
 import { AppText, Button, Card, InlineError, Screen, ScreenHeader, StateView, TextField, uiStyles } from '@/components/ui/app-ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { useSession } from '@/features/auth/session';
+import { refreshReminders } from '@/features/reminders/notifications';
 import { useTheme } from '@/hooks/use-theme';
 import { demoTaskList, useTaskSubjects } from './task-data';
 import { formValues, parseTaskForm, priorityLabels, type TaskFormValues } from './task-rules';
@@ -52,6 +53,7 @@ function TaskForm({ task, title }: { task?: Task; title: string }) {
     setSaving(true);
     try {
       const saved = await saveTask(parsed.input, task?.id);
+      void refreshReminders();
       if (task) router.back(); else router.replace({ pathname: '/tasks/[id]', params: { id: saved.id } });
     } catch (reason) {
       if (reason instanceof ApiError) setErrors(Object.fromEntries(Object.entries(reason.fields).map(([key, messages]) => [key, messages.join(' ')])));

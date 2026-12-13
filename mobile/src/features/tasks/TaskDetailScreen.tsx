@@ -6,6 +6,7 @@ import { completeTask, deleteTask, getTask, reopenTask, setTaskProgress, type Ta
 import { AppText, Badge, Button, Card, InlineError, ProgressBar, Screen, ScreenHeader, StateView, uiStyles } from '@/components/ui/app-ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { useSession } from '@/features/auth/session';
+import { refreshReminders } from '@/features/reminders/notifications';
 import { useResource } from '@/hooks/use-resource';
 import { useTheme } from '@/hooks/use-theme';
 import { ConfirmSheet } from './confirm-sheet';
@@ -36,6 +37,7 @@ export default function TaskDetailScreen() {
     setBusy(key); setError(undefined);
     try {
       const result = await action();
+      void refreshReminders();
       if (result) setUpdated({ base: resource.data, task: result });
       after?.(result ?? undefined);
     } catch (reason) { setError(errorMessage(reason)); }
