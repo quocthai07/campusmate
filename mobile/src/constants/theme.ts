@@ -17,7 +17,7 @@ export const Radius = tokens.radius;
 export const Typography = tokens.typography;
 export const Sizes = tokens.size;
 export const Motion = tokens.motion;
-export const SubjectColors = Object.values(tokens.subjects).map(subject => subject.color);
+export const SubjectColors = tokens.subjectPalette;
 export const Fonts = {
   sans: 'Inter_400Regular', medium: 'Inter_500Medium',
   semibold: 'Inter_600SemiBold', bold: 'Inter_700Bold',

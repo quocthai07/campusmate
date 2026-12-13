@@ -157,10 +157,13 @@ Phiên đăng nhập có dạng `{ accessToken, tokenType, expiresAt, refreshTok
 
 ### Công việc và ngày giờ
 
+Lịch học, bộ lọc công việc và biểu mẫu công việc dùng chung bộ chọn ngày. Người dùng có thể chọn trên lịch hoặc nhập `DD/MM/YYYY` hay `YYYY-MM-DD`. Trường giờ cho phép nhập tay hoặc chọn đến từng phút. Khi tạo công việc, các mẫu Hôm nay, Ngày mai, Cuối tuần và Tuần sau điền sẵn ngày giờ để người dùng chỉnh tiếp. Cảnh báo hạn đã qua dựa trên múi giờ tài khoản.
+
 Ngày dự định và hạn chót là hai trường độc lập. Ngày dự định chỉ có ngày, còn hạn chót có ngày và giờ tùy chọn. Hạn chỉ có ngày được tính lúc 23:59. Nhập giờ hạn chót cần chọn ngày (R-25, QT-28). Công việc ở mức 100% vẫn cần thao tác đánh dấu hoàn thành (QT-09). Mobile dùng tiến độ và trạng thái do API trả về (R-37).
 
 ### Focus và mốc quà
 
+- Chỉnh thời lượng và điểm ngay trên màn hình Tập trung. Chạm vòng tròn để bắt đầu, tạm dừng hoặc tiếp tục. Dùng Bỏ phiên để kết thúc sớm. Không mở phiên mới trong lúc lưu tùy chỉnh hoặc chờ máy chủ ghi nhận phiên trước.
 - Mặc định 25 phút và 5 điểm; thời lượng 5–120 phút, điểm mỗi phiên 1–100 (QT-36).
 - Tạo UUID ngẫu nhiên cho một phiên và giữ nguyên UUID đó khi gửi lại phiên đang chờ; không tạo UUID mới mỗi lần nhấn Thử lại (R-18, QT-39).
 - Khi bắt đầu, giữ thời lượng và mức điểm của phiên. Chỉ phiên chạy hết thời lượng mới được gửi để ghi nhận; bỏ phiên không có điểm (QT-37, QT-38).

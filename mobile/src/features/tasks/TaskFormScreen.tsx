@@ -1,9 +1,18 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { ApiError, errorMessage } from '@/api/client';
 import { getTask, saveTask, type Task, type TaskPriority } from '@/api/tasks';
 import { AppText, Button, Card, InlineError, Screen, ScreenHeader, StateView, TextField, uiStyles } from '@/components/ui/app-ui';
+import { DateComboField, TimeComboField } from '@/components/ui/date-time-combo';
+import {
+  TASK_TIME_PRESETS,
+  buildTaskDatePresets,
+  deadlinePassed,
+  buildTaskTemplates,
+  todayIsoInZone,
+  type TaskDateTimeTemplate,
+} from '@/components/ui/date-time-combo-helpers';
 import { Radius, Spacing } from '@/constants/theme';
 import { useSession } from '@/features/auth/session';
 import { refreshReminders } from '@/features/reminders/notifications';
@@ -35,7 +44,7 @@ export default function TaskFormScreen() {
 }
 
 function TaskForm({ task, title }: { task?: Task; title: string }) {
-  const { mode, isOnline } = useSession();
+  const { mode, isOnline, user } = useSession();
   const c = useTheme();
   const { subjects, loading: subjectsLoading, error: subjectsError, reload: reloadSubjects } = useTaskSubjects();
   const [values, setValues] = useState<TaskFormValues>(() => formValues(task));
@@ -43,8 +52,33 @@ function TaskForm({ task, title }: { task?: Task; title: string }) {
   const [error, setError] = useState<string>();
   const [saving, setSaving] = useState(false);
   const writable = mode === 'live' && isOnline;
+  const timeZone = user?.timeZoneId ?? 'Asia/Ho_Chi_Minh';
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const interval = setInterval(() => setNow(new Date()), 30000);
+    return () => clearInterval(interval);
+  }, []);
+  const todayIso = todayIsoInZone(now, timeZone);
+  const datePresets = useMemo(() => buildTaskDatePresets(todayIso), [todayIso]);
+  const templates = useMemo(() => buildTaskTemplates(todayIso), [todayIso]);
   const warning = parseTaskForm(values).warning;
+  const pastDeadline = deadlinePassed(values.dueDate, values.dueTime, now, timeZone);
   const set = (key: keyof TaskFormValues) => (value: string | null) => { setValues(old => ({ ...old, [key]: value })); setErrors(old => ({ ...old, [key]: '', ...(key === 'dueDate' ? { dueTime: '' } : {}) })); };
+
+  function applyTemplate(template: TaskDateTimeTemplate) {
+    setValues(old => ({
+      ...old,
+      plannedDate: template.plannedDate,
+      dueDate: template.dueDate,
+      dueTime: template.dueTime,
+    }));
+    setErrors(old => ({ ...old, plannedDate: '', dueDate: '', dueTime: '' }));
+  }
+
+  function clearDateTime() {
+    setValues(old => ({ ...old, plannedDate: '', dueDate: '', dueTime: '' }));
+    setErrors(old => ({ ...old, plannedDate: '', dueDate: '', dueTime: '' }));
+  }
 
   async function submit() {
     const parsed = parseTaskForm(values);
@@ -82,11 +116,63 @@ function TaskForm({ task, title }: { task?: Task; title: string }) {
       {subjectsError && !subjects.length && <View style={uiStyles.between}><AppText variant="caption" tone="error" style={styles.shrink}>Chưa tải được môn học.</AppText><Button title="Thử lại" variant="ghost" onPress={reloadSubjects} /></View>}
       {errors.subjectId ? <AppText variant="caption" tone="error">{errors.subjectId}</AppText> : null}
     </View>
-    <View style={[uiStyles.row, styles.top]}>
-      <View style={styles.half}><TextField label="Ngày dự định" helper="Ngày bạn muốn làm" value={values.plannedDate} onChangeText={set('plannedDate')} placeholder="DD/MM/YYYY" maxLength={10} error={errors.plannedDate} /></View>
-      <View style={styles.half}><TextField label="Hạn chót" helper="Ngày cần hoàn tất" value={values.dueDate} onChangeText={set('dueDate')} placeholder="DD/MM/YYYY" maxLength={10} error={errors.dueDate} /></View>
+    <View style={styles.group}>
+      <AppText variant="label">Khuôn mẫu ngày giờ nhanh</AppText>
+      <View style={styles.wrap}>
+        {templates.map(template => {
+          const active =
+            values.plannedDate === template.plannedDate &&
+            values.dueDate === template.dueDate &&
+            values.dueTime === template.dueTime;
+          return chip(template.key, template.label, active, () => applyTemplate(template));
+        })}
+        {(values.plannedDate || values.dueDate || values.dueTime) &&
+          chip('clear-datetime', 'Xóa ngày giờ', false, clearDateTime)}
+      </View>
+      <AppText variant="caption" tone="textSecondary">
+        Chọn nhanh mẫu có sẵn, bấm biểu tượng lịch/đồng hồ để chọn hoặc tự gõ tay.
+      </AppText>
     </View>
-    <TextField label="Giờ hạn chót (tuỳ chọn)" value={values.dueTime} onChangeText={set('dueTime')} placeholder="HH:mm" helper="Để trống giờ thì hạn chót là 23:59 của ngày đã chọn." maxLength={5} error={errors.dueTime} />
+    <View style={[uiStyles.row, styles.top]}>
+      <View style={styles.half}>
+        <DateComboField
+          label="Ngày dự định"
+          helper="Ngày bạn muốn làm"
+          value={values.plannedDate}
+          onChangeText={set('plannedDate')}
+          timeZone={timeZone}
+          presets={datePresets}
+          allowClear
+          error={errors.plannedDate}
+        />
+      </View>
+      <View style={styles.half}>
+        <DateComboField
+          label="Hạn chót"
+          helper="Ngày cần hoàn tất"
+          value={values.dueDate}
+          onChangeText={set('dueDate')}
+          timeZone={timeZone}
+          presets={datePresets}
+          allowClear
+          error={errors.dueDate}
+        />
+      </View>
+    </View>
+    <TimeComboField
+      label="Giờ hạn chót (tuỳ chọn)"
+      value={values.dueTime}
+      onChangeText={set('dueTime')}
+      helper="Để trống giờ thì hạn chót là 23:59 của ngày đã chọn."
+      presets={TASK_TIME_PRESETS}
+      allowClear
+      error={errors.dueTime}
+    />
+    {pastDeadline && <Card style={{ backgroundColor: c.warningSurface }}>
+      <AppText variant="bodySmall" tone="warning" accessibilityLiveRegion="polite">
+        Hạn chót đã qua. Bạn có thể đổi ngày giờ hoặc vẫn lưu công việc.
+      </AppText>
+    </Card>}
     {warning && <Card style={{ backgroundColor: c.warningSurface }}><AppText variant="bodySmall" tone="warning">{warning}</AppText></Card>}
     <View style={styles.group}>
       <AppText variant="label">Mức ưu tiên</AppText>

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { dueLabel, groupTasks, parseTaskForm, priorityTasks, shownProgress, taskProblem } from './task-rules.ts';
+import { formValues, dueLabel, groupTasks, parseTaskForm, priorityTasks, shownProgress, taskProblem } from './task-rules.ts';
 
 const base = { description: null, priority: 'Medium', subjectId: null, plannedDate: null, dueDate: null, dueTime: null, progressPercent: 0, status: 'NotStarted', isOverdue: false, completedAt: null, createdAt: '2026-12-01T00:00:00Z' };
 const task = (id, extra) => ({ ...base, id, title: id, ...extra });
@@ -53,4 +53,15 @@ test('server problems become Vietnamese messages', () => {
   assert.deepEqual(taskProblem({ code: 'validation_failed', errors: { title: ['too_long'] } }).fields, { title: ['Tiêu đề tối đa 200 ký tự.'] });
   assert.equal(taskProblem({ code: 'validation_failed', errors: { progressPercent: ['invalid_value'] } }).message, 'Tiến độ phải từ 0 đến 100%, mỗi nấc 10%.');
   assert.equal(taskProblem(null).message, undefined);
+});
+
+test('task entry, picker and edits use the same calendar and preserve seconds', () => {
+  const fields = { ...formValues(), title: 'Ôn tiếng Việt', plannedDate: '2026-12-14', dueDate: '15/12/2026', dueTime: '8:37:15' };
+  const result = parseTaskForm(fields);
+  assert.deepEqual(result.errors, {});
+  assert.equal(result.input.plannedDate, '2026-12-14');
+  assert.equal(result.input.dueDate, '2026-12-15');
+  assert.equal(result.input.dueTime, '08:37:15');
+  assert.equal(formValues(result.input).dueTime, '08:37:15');
+  assert.ok(parseTaskForm({ ...fields, dueTime: '08:37:99' }).errors.dueTime);
 });

@@ -1,3 +1,4 @@
+import { parseFlexibleDateToIso } from '../../components/ui/date-time-combo-helpers.ts';
 const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as const;
 
 export const defaultTimeZone = 'Asia/Ho_Chi_Minh';
@@ -39,14 +40,7 @@ export function initialScheduleDates(instant: Date, timeZone = defaultTimeZone) 
 }
 
 export function normalizeScheduleDate(value: string) {
-  const text = value.trim();
-  const dayFirst = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text);
-  const iso = dayFirst
-    ? dayFirst[3] + '-' + dayFirst[2].padStart(2, '0') + '-' + dayFirst[1].padStart(2, '0')
-    : text;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || iso.startsWith('0000')) return undefined;
-  const date = dateAtUtc(iso);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === iso ? iso : undefined;
+  return parseFlexibleDateToIso(value) ?? undefined;
 }
 
 export function dayOfWeekForDate(iso: string) {
