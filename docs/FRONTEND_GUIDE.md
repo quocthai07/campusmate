@@ -14,7 +14,7 @@ Tài liệu này dành cho thành viên nhóm và AI làm giao diện trong `mob
 | Subjects | Có môn học, lịch lặp và buổi học theo khoảng ngày. Giữ các chức năng đã có của module, gồm nhập theo tiết, lưới tuần và cách trình bày tham chiếu VLE. |
 | Focus | Có cài đặt tập trung, ghi nhận phiên, tổng điểm và mốc quà. Chỉ cập nhật điểm/quà sau phản hồi máy chủ. |
 | Tasks | Chưa có endpoint nghiệp vụ trong backend hiện tại. Giao diện mẫu/demo là chỉ đọc và phải được ghi nhãn; biểu mẫu không báo đã lưu giả. |
-| Materials | Chưa có endpoint ghi chú/tài liệu. Không báo tải lên hoặc lưu ghi chú thành công. Giới hạn 10 MB là yêu cầu để tích hợp sau. |
+| Materials | Backend đã có CRUD ghi chú (`/api/v1/subjects/{id}/notes`, `/api/v1/notes/{id}`) và tài liệu tối đa 10 MB (`/api/v1/subjects/{id}/documents`, `/api/v1/documents/{id}`, `/api/v1/documents/{id}/download`). Giao diện mobile hiện vẫn ở chế độ xem mẫu, chưa nối API thật; không báo tải lên hoặc lưu ghi chú thành công khi chưa gọi API. |
 | Reminders | Chưa có hợp đồng/API danh sách nhắc. Chưa thể nghiệm thu đồng bộ và đặt nhắc đúng theo dữ liệu máy chủ. Việc cài `expo-notifications` không đồng nghĩa luồng này đã hoạt động. |
 
 Các endpoint thực tế được gắn tại `backend/Api/Endpoints.cs`. Mọi thay đổi trạng thái tích hợp cần cập nhật bảng này và README; không coi một entity/database table là endpoint đã có.

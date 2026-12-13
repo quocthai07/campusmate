@@ -15,11 +15,17 @@ public sealed class GlobalExceptionHandler(IProblemDetailsService problemDetails
                 (StatusCodes.Status401Unauthorized, invalid.Code, invalid.Message),
             DomainException { Code: "email_not_verified" } unverified =>
                 (StatusCodes.Status403Forbidden, unverified.Code, unverified.Message),
+            DomainException { Code: "file_too_large" } tooLarge =>
+                (StatusCodes.Status413PayloadTooLarge, tooLarge.Code, tooLarge.Message),
             DomainException { Code: "rate_limited" } limited =>
                 (StatusCodes.Status429TooManyRequests, limited.Code, limited.Message),
             DomainException { Code: "google_unavailable" or "email_unavailable" } unavailable =>
                 (StatusCodes.Status503ServiceUnavailable, unavailable.Code, unavailable.Message),
             DomainException domain => (StatusCodes.Status400BadRequest, domain.Code, domain.Message),
+            BadHttpRequestException { StatusCode: StatusCodes.Status413PayloadTooLarge } =>
+                (StatusCodes.Status413PayloadTooLarge, "file_too_large", "File exceeds the 10 MB limit."),
+            InvalidDataException invalidData when invalidData.Message.Contains("length limit", StringComparison.OrdinalIgnoreCase) =>
+                (StatusCodes.Status413PayloadTooLarge, "file_too_large", "File exceeds the 10 MB limit."),
             BadHttpRequestException badRequest => (badRequest.StatusCode, "invalid_request_body", "The request body could not be read."),
             _ => null
         };

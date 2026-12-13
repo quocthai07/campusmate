@@ -1,5 +1,6 @@
-﻿using CampusMate.Api.Modules.Focus;
+using CampusMate.Api.Modules.Focus;
 using CampusMate.Api.Modules.Identity;
+using CampusMate.Api.Modules.Materials;
 using CampusMate.Api.Modules.Subjects;
 using CampusMate.Api.Modules.Tasks;
 
@@ -14,6 +15,7 @@ public static class Endpoints
             app
                 .MapIdentityEndpoints()
                 .MapFocusEndpoints()
+                .MapMaterialsEndpoints()
                 .MapSubjectCatalogEndpoints()
                 .MapSubjectTimetableEndpoints()
                 .MapTaskEndpoints();

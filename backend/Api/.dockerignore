@@ -4,3 +4,4 @@
 **/.pgpass
 **/http-client.private.env.json
 **/*.http.user
+uploads/

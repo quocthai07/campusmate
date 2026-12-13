@@ -99,3 +99,56 @@ Content-Type: application/json
 {
   "idToken": "{{googleIdToken}}"
 }
+
+### --- Materials (Ghi chú & Tài liệu) ---
+### Tạo môn học mẫu để lấy subjectId
+POST {{host}}/api/v1/subjects
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Phát triển ứng dụng di động",
+  "color": "#1D4ED8",
+  "code": "COMP1234",
+  "credits": 3
+}
+
+### Tạo ghi chú cho môn học. Mong đợi 201 kèm header Location
+POST {{host}}/api/v1/subjects/{{subjectId}}/notes
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "title": "Ghi chú tuần 1",
+  "content": "Tổng hợp nội dung bài giảng và bài tập cần nộp."
+}
+
+### Lấy danh sách ghi chú của môn học
+GET {{host}}/api/v1/subjects/{{subjectId}}/notes
+Authorization: Bearer {{accessToken}}
+
+### Sửa ghi chú
+PUT {{host}}/api/v1/notes/{{noteId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "title": "Ghi chú tuần 1 (đã cập nhật)",
+  "content": "Đã bổ sung ví dụ minh họa."
+}
+
+### Xóa ghi chú. Mong đợi 204
+DELETE {{host}}/api/v1/notes/{{noteId}}
+Authorization: Bearer {{accessToken}}
+
+### Lấy danh sách tài liệu của môn học (xem mục "Thử tải lên, tải xuống và xóa tài liệu" trong ../README.md)
+GET {{host}}/api/v1/subjects/{{subjectId}}/documents
+Authorization: Bearer {{accessToken}}
+
+### Tải xuống tài liệu (dùng token tài khoản khác phải nhận 404)
+GET {{host}}/api/v1/documents/{{documentId}}/download
+Authorization: Bearer {{accessToken}}
+
+### Xóa tài liệu. Mong đợi 204
+DELETE {{host}}/api/v1/documents/{{documentId}}
+Authorization: Bearer {{accessToken}}
