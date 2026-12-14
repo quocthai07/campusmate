@@ -105,7 +105,9 @@ mobile/src/
 └── theme/tokens.json           # Nguồn token Blue Study duy nhất
 ```
 
-Từ danh sách môn, chọn **Tài liệu & Ghi chú** để mở `subjects/[id]`. Khi đăng xuất, ứng dụng dọn thư mục tạm `materials` trên điện thoại và thu hồi URL tệp trên web. File route chỉ nối điều hướng với màn hình; không đặt API client, nghiệp vụ hoặc dữ liệu mẫu trong `app/`. Không tạo navigator riêng cạnh Expo Router. Các helper nhập ngày/tiết học và test của Subjects vẫn ở module Subjects.
+Từ danh sách môn, chọn **Tài liệu & Ghi chú** để mở `subjects/[id]`. Trên Android và iOS, ứng dụng đưa `File` của `expo-file-system` vào `FormData` để dùng được với `fetch` mặc định của Expo SDK 58. Bản sao trong cache của bộ chọn tệp được dọn sau khi gửi xong, khi tệp không hợp lệ hoặc khi gửi lỗi. Tệp gốc của người dùng không bị xóa. Khi đăng xuất, ứng dụng dọn cả `materials` và `DocumentPicker` trong cache riêng trên điện thoại, đồng thời thu hồi URL tệp trên web.
+
+File route chỉ nối điều hướng với màn hình. Không đặt API client, nghiệp vụ hoặc dữ liệu mẫu trong `app/`. Không tạo navigator riêng cạnh Expo Router. Các helper nhập ngày/tiết học và test của Subjects vẫn ở module Subjects.
 
 ### Theme và thiết kế dùng chung
 

@@ -4,8 +4,6 @@ import { materialsDirectory } from '@/api/material-cache.native';
 import { downloadDocumentBytes, type DocumentItem } from '@/api/materials';
 import { isImageDocument, safeLocalFileName } from './material-rules';
 
-export function localFileSize(uri: string) { return new File(uri).size; }
-
 export type CachedDocument = {
   uri: string;
   isImage: boolean;

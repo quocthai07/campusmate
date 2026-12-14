@@ -37,13 +37,12 @@ import { displayDate } from '@/features/subjects/scheduleInput';
 import TaskCard from '@/features/tasks/TaskCard';
 import { useResource } from '@/hooks/use-resource';
 import { useTheme } from '@/hooks/use-theme';
-import { localFileSize, fetchAndCacheDocument, openLocalDocument, releaseDocumentUri } from './document-viewer';
+import { fetchAndCacheDocument, openLocalDocument, releaseDocumentUri } from './document-viewer';
 import {
   fileExtensionLabel,
   formatFileSize,
   formatMaterialDate,
   validateNoteInput,
-  validateUploadAsset,
 } from './material-rules';
 
 type TabKey = 'documents' | 'notes' | 'tasks' | 'schedules';
@@ -159,9 +158,13 @@ export default function SubjectMaterialsScreen() {
 
   function handleRefresh() {
     subjectRes.reload();
-    if (tab === 'documents') documentsRes.reload();
-    else if (tab === 'notes') notesRes.reload();
-    else if (tab === 'tasks') tasksRes.reload();
+    if (tab === 'documents') {
+      setDocError('');
+      documentsRes.reload();
+    } else if (tab === 'notes') {
+      setNoteListError('');
+      notesRes.reload();
+    } else if (tab === 'tasks') tasksRes.reload();
     else schedulesRes.reload();
   }
 
@@ -176,20 +179,7 @@ export default function SubjectMaterialsScreen() {
         multiple: false,
       });
       if (picked.canceled || !picked.assets?.length) return;
-      const asset = picked.assets[0];
-      const size = asset.size ?? asset.file?.size ?? localFileSize(asset.uri);
-      const validationError = validateUploadAsset({ name: asset.name, size });
-      if (validationError) {
-        setDocError(validationError);
-        return;
-      }
-      await uploadDocument(subjectId, {
-        uri: asset.uri,
-        name: asset.name,
-        mimeType: asset.mimeType,
-        size,
-        file: asset.file,
-      });
+      await uploadDocument(subjectId, picked.assets[0]);
       documentsRes.reload();
     } catch (error) {
       setDocError(errorMessage(error));
