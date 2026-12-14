@@ -104,3 +104,13 @@ Mobile qua `npm run typecheck`, `npm run lint`, 11 bài của `npm test` và exp
 - Đổi Focus từ 25 xuống 15 phút, chạm vòng tròn để bắt đầu, tạm dừng ở 14:32, chạy tiếp 3 giây và tạm dừng ở 14:29. Đã bỏ phiên thử. Chưa chạy hết một phiên để nghiệm thu cộng điểm trong vòng này.
 - Khi API hết thời gian chờ, biểu mẫu sửa môn giữ mã vừa nhập. Bật chế độ máy bay thấy thông báo ngoại tuyến, nút Lưu môn bị khóa và bản nháp còn nguyên. Bật mạng lại và lưu thành công.
 - Phạm vi kiểm tra thủ công là máy ảo Android với APK debug. Chưa thử bản release, máy thật hoặc bàn phím khác trong vòng này.
+
+## Materials với cấu hình mặc định của Expo SDK 58 — 14/12/2026
+
+- Trong `mobile/`, `npm run typecheck`, `npm run lint` và `npm test` đều đạt. 39/39 bài chạy cục bộ, trong đó có 3 bài mới về nội dung FormData, kiểm tra kích thước và dọn bản sao khi đọc hoặc gửi lỗi.
+- Dùng APK debug trên Pixel_10_Pro_XL, Metro mặc định và API demo chạy với PostgreSQL, Mailpit cục bộ. Đã kiểm tra bundle dùng fetch mặc định của Expo. Không cần bật cờ chuyển sang React Native fetch.
+- Đăng ký trên APK, nhận OTP qua Mailpit, xác thực thành công và đăng xuất. Tài khoản A thấy 3 môn, B thấy 0 môn. Kiểm tra API riêng xác nhận làm mới phiên thành công và phiên đã thu hồi trả 401.
+- Tải `Thuc-hanh-07.pdf` (81.589 byte) từ trình chọn tệp trên Android. Xác nhận chưa có bản tải về theo ID tài liệu mới. Xóa bản gốc trong Downloads trước lần đầu mở, kiểm tra đường dẫn đã mất rồi bấm Mở tệp. Trình đọc PDF hiển thị đúng tiếng Việt và SHA-256 của bản tải về trùng bản gốc. Tài khoản B tải cùng ID nhận 404.
+- APK tải thành công tệp 10.485.760 byte và chặn tệp 10.485.761 byte. Gửi trực tiếp qua API nhận 201 và 413 tương ứng. Kéo làm mới sau lỗi dung lượng và lỗi ngoại tuyến đều xóa thông báo cũ.
+- Sau khi gửi thành công, từ chối tệp quá lớn hoặc mất mạng trong lúc chọn, cache `DocumentPicker` đều có 0 tệp. Ngoại tuyến vẫn đọc được ghi chú đã tải và nút ghi bị khóa. Trước đăng xuất có một bản PDF tải về và một tệp giả lập tải lên gián đoạn. Sau đăng xuất, cả hai thư mục cache đã được dọn. Ba tệp thử trong Downloads đã được khôi phục.
+- Kiểm tra lại CRUD ghi chú Telex, lịch ngày và tuần, hạn công việc lúc 21:03, tiến độ 100% chờ xác nhận hoàn thành và bộ lọc. Phiên Focus 5 phút được cộng 5 điểm, mở mốc 10 điểm và giữ nguyên tổng điểm sau khi xác nhận tự thưởng.

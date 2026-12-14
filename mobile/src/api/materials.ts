@@ -1,4 +1,4 @@
-import { Platform } from 'react-native';
+import { sendPickedFile } from '@/features/materials/document-upload';
 import {
   materialProblem,
   type DocumentItem,
@@ -8,6 +8,7 @@ import {
 } from '@/features/materials/material-rules';
 import { getCacheNamespace } from './cache';
 import { ApiError, apiRequest, jsonBody, parseResponse } from './client';
+import { openPickedFile, releasePickedFile } from './material-cache';
 
 export type { DocumentItem, Note, NoteInput, UploadFileAsset } from '@/features/materials/material-rules';
 
@@ -43,22 +44,9 @@ export const listDocuments = (subjectId: string, signal?: AbortSignal) =>
   send<DocumentItem[]>(`/subjects/${subjectId}/documents`, { signal });
 
 export function uploadDocument(subjectId: string, asset: UploadFileAsset): Promise<DocumentItem> {
-  const form = new FormData();
-  const mimeType = asset.mimeType || 'application/octet-stream';
-  if (Platform.OS === 'web' && asset.file) {
-    form.append('file', asset.file, asset.name);
-  } else {
-    form.append('file', {
-      uri: asset.uri,
-      name: asset.name,
-      type: mimeType,
-    } as unknown as Blob);
-  }
-  // Không đặt Content-Type thủ công để fetch tự sinh boundary hợp lệ cho multipart/form-data.
-  return send<DocumentItem>(`/subjects/${subjectId}/documents`, {
-    method: 'POST',
-    body: form,
-  });
+  return sendPickedFile(asset, openPickedFile, releasePickedFile, form =>
+    send<DocumentItem>(`/subjects/${subjectId}/documents`, { method: 'POST', body: form }),
+  );
 }
 
 export async function downloadDocumentBytes(documentId: string, signal?: AbortSignal): Promise<ArrayBuffer> {

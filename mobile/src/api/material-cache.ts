@@ -1,3 +1,13 @@
+import type { UploadFileAsset } from '@/features/materials/material-rules';
+
+export function openPickedFile(asset: UploadFileAsset) {
+  if (!asset.file) throw new Error('Không đọc được tệp. Vui lòng chọn lại.');
+  return asset.file;
+}
+
+// Browser File objects belong to the user, not to the app's cache.
+export function releasePickedFile(_uri: string) {}
+
 const urls = new Set<string>();
 
 export function createMaterialUrl(blob: Blob) {

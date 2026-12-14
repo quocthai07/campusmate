@@ -2,8 +2,6 @@ import { createMaterialUrl, releaseMaterialUrl } from '@/api/material-cache';
 import { downloadDocumentBytes, type DocumentItem } from '@/api/materials';
 import { isImageDocument } from './material-rules';
 
-export function localFileSize(_uri: string) { return undefined; }
-
 export type CachedDocument = {
   uri: string;
   isImage: boolean;
